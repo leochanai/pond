@@ -1,5 +1,6 @@
 import {
   IconCanvas,
+  IconImageSparkle,
   IconInbox,
   IconLibrary,
   IconMap,
@@ -21,6 +22,7 @@ import { UpdateButton } from "@/features/settings";
 import { useTranslate } from "@/shared/lib/i18n";
 import { preloadWhenIdle } from "@/shared/lib/lazy-with-preload";
 import { openExplore } from "@/shared/lib/open-explore";
+import { openPlayground } from "@/shared/lib/open-playground";
 import type { ShortcutId } from "@/shared/lib/shortcuts";
 import { usePrefs } from "@/shared/state/prefs";
 import { preloadLibraryNav, selectLibraryNav } from "../navigation";
@@ -31,8 +33,8 @@ import styles from "./styles.module.css";
 
 export type RailSection = "library" | "fish" | "canvases";
 export type RailPage = "inbox" | "tags" | "sources" | "downloads";
-/** Explore is a page of its own, not a section with a panel, and the rail always shows it. */
-export type RailItem = RailSection | RailPage | "explore";
+/** Explore and Playground are pages of their own, not sections with a panel, and the rail always shows them. */
+export type RailItem = RailSection | RailPage | "explore" | "playground";
 
 const SECTIONS: Array<RailSection> = ["fish", "library", "canvases"];
 const PAGES: Array<RailPage> = ["inbox", "tags", "sources", "downloads"];
@@ -42,6 +44,7 @@ const LABELS = {
   fish: "Fish",
   canvases: "Canvases",
   explore: "Explore",
+  playground: "Playground",
   inbox: "Inbox",
   tags: "Tags",
   sources: "Sources",
@@ -88,6 +91,8 @@ function icon(item: RailItem, active: boolean): ReactNode {
       return <IconCanvas />;
     case "explore":
       return <IconMap />;
+    case "playground":
+      return <IconImageSparkle />;
     case "inbox":
       return <IconInbox />;
     case "tags":
@@ -177,6 +182,13 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
             icon={icon("explore", value === "explore")}
             current={value === "explore"}
             onSelect={() => openExplore()}
+          />
+          <Item
+            value="playground"
+            label={t(LABELS.playground)}
+            icon={icon("playground", value === "playground")}
+            current={value === "playground"}
+            onSelect={() => openPlayground()}
           />
           {PAGES.flatMap((kind) =>
             sidebar.destinations[kind] ? [page(kind)] : [],

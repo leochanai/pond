@@ -53,6 +53,7 @@ import {
   preloadWhenIdle,
 } from "@/shared/lib/lazy-with-preload";
 import { EXPLORE_PATH } from "@/shared/lib/open-explore";
+import { PLAYGROUND_PATH } from "@/shared/lib/open-playground";
 import { usePrefs } from "@/shared/state/prefs";
 import { LibraryDestinations } from "./destinations";
 import { FolderTree } from "./folder-tree";
@@ -130,6 +131,7 @@ function useSidebarNav() {
   const sourceDetail = parseSourceDetailPath(pathname, detailPage);
   const settings = pathname.startsWith("/settings");
   const exploring = pathname === EXPLORE_PATH;
+  const playing = pathname === PLAYGROUND_PATH;
   const destination: LibraryNav | null = settings
     ? null
     : sourceDetail
@@ -171,9 +173,11 @@ function useSidebarNav() {
       ? null
       : exploring
         ? "explore"
-        : panel === "library"
-          ? (railPage ?? "library")
-          : panel;
+        : playing
+          ? "playground"
+          : panel === "library"
+            ? (railPage ?? "library")
+            : panel;
 
   /** A Canvas or fish route picks its own panel through `follow` when it commits, so the panel never swaps beside the outgoing page while the route loads. */
   function pickSection(next: RailSection) {
@@ -205,7 +209,13 @@ function useSidebarNav() {
     libraryChrome.setSidebarPanel(next);
     if (railPage) {
       selectLibraryNav({ kind: "all" });
-    } else if (activeCanvasId || activeFishId || canvasIntro || settings) {
+    } else if (
+      activeCanvasId ||
+      activeFishId ||
+      canvasIntro ||
+      settings ||
+      playing
+    ) {
       backToLibrary();
     }
   }

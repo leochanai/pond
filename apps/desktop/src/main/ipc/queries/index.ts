@@ -37,6 +37,7 @@ import { memoryQueries } from "./memory";
 import { notificationQueries } from "./notifications";
 import { openWithQueries } from "./open-with";
 import type { QueryHandlerMap, QueryParams } from "./params";
+import { playgroundQueries } from "./playground";
 import { queueQueries } from "./queue";
 import { rulesQueries } from "./rules";
 import { safariExtensionQueries } from "./safari-extension";
@@ -63,6 +64,7 @@ const queryRegistry = {
   ...canvasesQueries,
   ...exploreQueries,
   ...memoryQueries,
+  ...playgroundQueries,
   ...fishQueries,
   ...rulesQueries,
   ...fishMcpQueries,

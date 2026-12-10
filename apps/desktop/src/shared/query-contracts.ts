@@ -72,6 +72,10 @@ import type {
   NotificationQueryResults,
 } from "./notification-contracts";
 import type {
+  PlaygroundQueryInputs,
+  PlaygroundQueryResults,
+} from "./playground-contracts";
+import type {
   BatchRenameInput,
   CancellableResult,
   EmptyInput,
@@ -177,6 +181,7 @@ export interface QueryInputs
     CanvasQueryInputs,
     ExploreQueryInputs,
     MemoryViewQueryInputs,
+    PlaygroundQueryInputs,
     FishQueryInputs,
     RuleQueryInputs,
     FishMcpQueryInputs,
@@ -447,6 +452,7 @@ export interface QueryResults
     CanvasQueryResults,
     ExploreQueryResults,
     MemoryViewQueryResults,
+    PlaygroundQueryResults,
     FishQueryResults,
     RuleQueryResults,
     FishMcpQueryResults,

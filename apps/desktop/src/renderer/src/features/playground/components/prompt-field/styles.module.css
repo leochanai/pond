@@ -1,0 +1,45 @@
+/* The prompt and, while a rewrite arrives, a copy of it word by word in the same place. */
+.root {
+  display: grid;
+  min-width: 0;
+}
+
+.root .input,
+.reveal {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: var(--ds-space-sm);
+  font: inherit;
+  line-height: var(--ds-leading-body);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* Grows with the prompt, so a rewritten one stays readable, then scrolls. Scoped to outrank the bare field. */
+.root .input {
+  display: block;
+  width: 100%;
+  min-height: calc(2lh + 2 * var(--ds-space-sm));
+  max-height: min(40vh, 320px);
+  color: inherit;
+  field-sizing: content;
+  resize: none;
+  outline: none;
+  background: transparent;
+  border: 0;
+
+  &::placeholder {
+    color: var(--ds-foreground-tertiary);
+  }
+}
+
+.root[data-revealing] .input {
+  color: transparent;
+}
+
+.reveal {
+  max-height: min(40vh, 320px);
+  overflow: hidden;
+  color: var(--ds-foreground-primary);
+  pointer-events: none;
+}

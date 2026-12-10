@@ -1,0 +1,157 @@
+.root {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--ds-background-primary);
+}
+
+.center {
+  margin: auto;
+}
+
+.setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  width: 100%;
+  max-width: 640px;
+  padding: var(--ds-space-2xl) var(--ds-space-xl);
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-foreground-secondary);
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--ds-space-md);
+  align-items: center;
+  padding: var(--ds-space-lg) var(--ds-space-xl);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ds-text-heading);
+  font-weight: var(--ds-weight-semibold);
+  line-height: var(--ds-leading-heading);
+  color: var(--ds-foreground-primary);
+}
+
+.count {
+  font-size: var(--ds-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-foreground-tertiary);
+}
+
+.filter {
+  margin-left: auto;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--ds-space-xl)
+    calc(var(--dock-height, 140px) + 2 * var(--ds-space-xl));
+  overflow-y: auto;
+}
+
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-sm);
+
+  /** Keeps the last row at the same height instead of stretching it across. */
+  &::after {
+    flex-grow: 10000;
+    content: "";
+  }
+}
+
+.empty {
+  padding-top: 18vh;
+}
+
+.dock {
+  position: absolute;
+  bottom: var(--ds-space-xl);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+  width: min(720px, calc(100% - 2 * var(--ds-space-2xl)));
+  transform: translateX(-50%);
+}
+
+/*
+ * Positioned and isolated so the thinking glow sits behind its content, inside its corners.
+ * The reset positions every element, so the row holding the glow steps aside for the whole card,
+ * and passes the card's corners down to it.
+ */
+.composer > :has(> [data-thinking-glow]) {
+  position: static;
+  border-radius: inherit;
+}
+
+.composer {
+  position: relative;
+  box-shadow:
+    0 0 0 0.5px var(--ds-border-strong),
+    var(--ds-shadow-dialog);
+  isolation: isolate;
+}
+
+.notice {
+  margin: 0;
+  font-size: var(--ds-text-mini);
+  line-height: var(--ds-leading-mini);
+  color: var(--ds-foreground-tertiary);
+  text-align: center;
+}
+
+.credit {
+  padding-inline: var(--ds-space-xs);
+  font-size: var(--ds-text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-foreground-tertiary);
+  white-space: nowrap;
+}
+
+.reference {
+  display: flex;
+  gap: var(--ds-space-sm);
+  align-items: center;
+  min-width: 0;
+}
+
+.reference-image {
+  flex-shrink: 0;
+  width: var(--ds-size-md);
+  height: var(--ds-size-md);
+  object-fit: cover;
+  border-radius: var(--ds-radius-sm);
+  box-shadow: var(--ds-shadow-border);
+}
+
+.reference-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--ds-text-small);
+  color: var(--ds-foreground-secondary);
+  white-space: nowrap;
+}

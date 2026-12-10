@@ -1,3 +1,4 @@
+import { zhCNPlayground } from "./zh-CN-playground";
 import { zhCNSettings } from "./zh-CN-settings";
 import { zhCNUi } from "./zh-CN-ui";
 
@@ -230,4 +231,5 @@ export const zhCN = {
   ...zhCNCore,
   ...zhCNSettings,
   ...zhCNUi,
+  ...zhCNPlayground,
 } satisfies Record<string, string>;

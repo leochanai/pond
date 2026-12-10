@@ -1,0 +1,57 @@
+/* The filter's definitions take no room. */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* With no reference, the fog forms out of Pond's three accents. */
+.wash {
+  background:
+    radial-gradient(
+      circle at 22% 30%,
+      color-mix(in oklab, var(--ds-purple) 55%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 78% 38%,
+      color-mix(in oklab, var(--ds-cyan) 45%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      color-mix(in oklab, var(--ds-pink) 40%, transparent),
+      transparent 60%
+    ),
+    var(--ds-background-tertiary);
+}
+
+.fade {
+  animation: fade-in 400ms var(--ds-easing-decelerate) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

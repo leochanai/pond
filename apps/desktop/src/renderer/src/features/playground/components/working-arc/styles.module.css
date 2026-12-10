@@ -1,0 +1,30 @@
+/* Sits 3px outside its positioned parent and turns once every 1.2s. */
+.arc {
+  position: absolute;
+  inset: -3px;
+  color: var(--ds-purple);
+  pointer-events: none;
+  animation: turn 1.2s linear infinite;
+}
+
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  rotate: -90deg;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc {
+    animation: none;
+  }
+}

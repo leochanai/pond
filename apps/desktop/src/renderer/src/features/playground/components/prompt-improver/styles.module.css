@@ -1,0 +1,6 @@
+/* Holds the wand and, while it works, the arc turning around it. */
+.root {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--ds-radius-full);
+}

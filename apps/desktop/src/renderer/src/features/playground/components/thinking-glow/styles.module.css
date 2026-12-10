@@ -1,0 +1,15 @@
+/* Fills its positioned parent, behind the parent's content, clipped to its corners. */
+.box {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
