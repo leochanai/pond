@@ -35,6 +35,7 @@ import {
 import type { TextFormatType } from "lexical";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import { $inCollapsible } from "../collapsible";
 import {
@@ -166,6 +167,7 @@ const LISTS: Array<{
 ];
 
 export function FormatToolbar() {
+  const t = useTranslate();
   const [editor] = useLexicalComposerContext();
   const toolbarRef = useLexicalFocusManagerRef();
   const [rect, setRect] = useState<DOMRect | null>(null);
@@ -310,12 +312,15 @@ export function FormatToolbar() {
             <Tooltip.Group>
               <div ref={toolbarRef} className={styles.focus}>
                 {linkMode ? (
-                  <Toolbar.Root className={styles.toolbar} aria-label="Link">
+                  <Toolbar.Root
+                    className={styles.toolbar}
+                    aria-label={t("Link")}
+                  >
                     <Toolbar.Input
                       ref={urlRef}
                       className={styles.url}
-                      placeholder="Enter link URL"
-                      aria-label="Enter link URL"
+                      placeholder={t("Enter link URL")}
+                      aria-label={t("Enter link URL")}
                       value={draft}
                       onChange={(event) => setDraft(event.currentTarget.value)}
                       onKeyDown={(event) => {
@@ -371,7 +376,7 @@ export function FormatToolbar() {
                 ) : (
                   <Toolbar.Root
                     className={styles.toolbar}
-                    aria-label="Formatting"
+                    aria-label={t("Formatting")}
                   >
                     <Menu.Root
                       open={styleMenuOpen}
@@ -383,7 +388,7 @@ export function FormatToolbar() {
                             <Menu.Trigger
                               size="xs"
                               variant="ghost"
-                              aria-label="Text Style"
+                              aria-label={t("Text Style")}
                               aria-pressed={heading}
                               data-pressed={
                                 heading || styleMenuOpen || undefined
@@ -515,7 +520,7 @@ export function FormatToolbar() {
                             <Menu.Trigger
                               size="xs"
                               variant="ghost"
-                              aria-label="List"
+                              aria-label={t("List")}
                               aria-pressed={listed}
                               data-pressed={listed || listMenuOpen || undefined}
                               className={styles.list}

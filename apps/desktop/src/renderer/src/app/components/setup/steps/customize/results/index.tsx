@@ -1,5 +1,6 @@
 import { IconMagnifier, IconSparkle } from "@pond/icons";
 import type { ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Art } from "../../../demo";
 import type { ArtKind } from "../../../demo";
 import styles from "./styles.module.css";
@@ -46,11 +47,12 @@ export function Score({ children }: { children: ReactNode }) {
 }
 
 export function SearchPalette() {
+  const t = useTranslate();
   return (
     <span className={styles.palette}>
       <span className={styles.field}>
         <IconMagnifier size={12} />
-        golden hour
+        {t("golden hour")}
         <span className={styles.caret} />
       </span>
       <span className={styles.results}>

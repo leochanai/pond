@@ -2,6 +2,7 @@ import { IconFolder, IconNodes3, IconPlus } from "@pond/icons";
 import type { Source } from "@pond/schema/db";
 import { BrandTile } from "@/features/sources/components/sync-monitor-source-tile";
 import { Intro } from "@/shared/components/intro";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const ROWS: ReadonlyArray<{
@@ -18,17 +19,20 @@ const ROWS: ReadonlyArray<{
 
 /** A still of the sources list with the New Source menu open over it. */
 export function SourcesPreview() {
+  const t = useTranslate();
   return (
     <Intro.Preview>
       <Intro.Window>
-        <Intro.Heading icon={<IconNodes3 size={12} />}>Sources</Intro.Heading>
+        <Intro.Heading icon={<IconNodes3 size={12} />}>
+          {t("Sources")}
+        </Intro.Heading>
         <span className={styles.rows}>
           {ROWS.map((row) => (
             <span key={row.name} className={styles.row}>
               <BrandTile source={row.source} size={14} />
               <Intro.Label>{row.name}</Intro.Label>
-              <Intro.Label tone="faint">{row.kind}</Intro.Label>
-              <Intro.Label tone="faint">{row.status}</Intro.Label>
+              <Intro.Label tone="faint">{t(row.kind)}</Intro.Label>
+              <Intro.Label tone="faint">{t(row.status)}</Intro.Label>
             </span>
           ))}
         </span>
@@ -36,15 +40,15 @@ export function SourcesPreview() {
       <Intro.Card elevation="raised" className={styles.menu}>
         <span className={styles.item}>
           <IconPlus size={12} />
-          <Intro.Label>New Source</Intro.Label>
+          <Intro.Label>{t("New Source")}</Intro.Label>
         </span>
         <span className={styles.item} data-active="">
           <IconPlus size={12} />
-          <Intro.Label>New Watch</Intro.Label>
+          <Intro.Label>{t("New Watch")}</Intro.Label>
         </span>
         <span className={styles.item}>
           <IconFolder size={12} />
-          <Intro.Label>New Folder</Intro.Label>
+          <Intro.Label>{t("New Folder")}</Intro.Label>
         </span>
       </Intro.Card>
     </Intro.Preview>

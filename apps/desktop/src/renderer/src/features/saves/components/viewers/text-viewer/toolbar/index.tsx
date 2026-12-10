@@ -20,6 +20,7 @@ import type { RefObject } from "react";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { exportFile, openDefaultApp } from "@/features/saves/lib/actions";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
@@ -53,6 +54,7 @@ export interface NoteMenuProps {
 
 /** Linear-style chrome: everything about the Note in one ••• menu. */
 export function NoteMenu(props: NoteMenuProps) {
+  const t = useTranslate();
   const {
     save,
     title,
@@ -94,14 +96,14 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconSidebarLeft />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Show Outline</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Show Outline")}</Menu.ItemLabel>
                   <Menu.CheckboxItemIndicator />
                 </Menu.CheckboxItem>
                 <Menu.Item disabled={source} onClick={() => props.onFind()}>
                   <Menu.ItemIcon>
                     <IconMagnifier />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Find in Note</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Find in Note")}</Menu.ItemLabel>
                   <Menu.ItemKeyboard>
                     {platformGlyphs(["⌘", "F"])}
                   </Menu.ItemKeyboard>
@@ -113,7 +115,7 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconCode />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Show Markdown</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Show Markdown")}</Menu.ItemLabel>
                   <Menu.CheckboxItemIndicator />
                 </Menu.CheckboxItem>
                 {editable ? (
@@ -124,7 +126,7 @@ export function NoteMenu(props: NoteMenuProps) {
                     <Menu.ItemIcon>
                       <IconLock />
                     </Menu.ItemIcon>
-                    <Menu.ItemLabel>Lock Editing</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Lock Editing")}</Menu.ItemLabel>
                     <Menu.CheckboxItemIndicator />
                   </Menu.CheckboxItem>
                 ) : null}
@@ -135,7 +137,7 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconPinTack />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Dock Beside Library</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Dock Beside Library")}</Menu.ItemLabel>
                   <Menu.CheckboxItemIndicator />
                 </Menu.CheckboxItem>
               </Menu.Group>
@@ -166,7 +168,7 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconTextA />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Full Width</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Full Width")}</Menu.ItemLabel>
                   <Menu.CheckboxItemIndicator />
                 </Menu.CheckboxItem>
               </Menu.Group>
@@ -177,7 +179,7 @@ export function NoteMenu(props: NoteMenuProps) {
                     <Menu.ItemIcon>
                       <IconArrowAnticlockwiseText />
                     </Menu.ItemIcon>
-                    <Menu.ItemLabel>Version History</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Version History")}</Menu.ItemLabel>
                   </Menu.Item>
                 ) : null}
                 <Menu.Item
@@ -192,7 +194,7 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconCopy />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Copy Markdown</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Copy Markdown")}</Menu.ItemLabel>
                 </Menu.Item>
                 <Menu.Item
                   disabled={source}
@@ -204,7 +206,7 @@ export function NoteMenu(props: NoteMenuProps) {
                   <Menu.ItemIcon>
                     <IconPrint />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Print</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Print")}</Menu.ItemLabel>
                 </Menu.Item>
                 {fileIndex >= 0 ? (
                   <>
@@ -214,13 +216,15 @@ export function NoteMenu(props: NoteMenuProps) {
                       <Menu.ItemIcon>
                         <IconWindowShare />
                       </Menu.ItemIcon>
-                      <Menu.ItemLabel>Open in Default App</Menu.ItemLabel>
+                      <Menu.ItemLabel>
+                        {t("Open in Default App")}
+                      </Menu.ItemLabel>
                     </Menu.Item>
                     <Menu.Item onClick={() => void exportFile(save, fileIndex)}>
                       <Menu.ItemIcon>
                         <IconFileExport />
                       </Menu.ItemIcon>
-                      <Menu.ItemLabel>Export Original</Menu.ItemLabel>
+                      <Menu.ItemLabel>{t("Export Original")}</Menu.ItemLabel>
                     </Menu.Item>
                   </>
                 ) : null}
@@ -229,7 +233,7 @@ export function NoteMenu(props: NoteMenuProps) {
               <p className={styles.stats}>
                 {stats.words.toLocaleString()}{" "}
                 {stats.words === 1 ? "word" : "words"} ·{" "}
-                {stats.characters.toLocaleString()} characters
+                {stats.characters.toLocaleString()} {t("characters")}
                 {stats.minutes ? ` · ${stats.minutes} min read` : ""}
               </p>
             </Menu.List>
@@ -305,6 +309,7 @@ export function NoteFind({
   markdown: string;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const [ranges, setRanges] = useState<Array<Range>>([]);
@@ -342,8 +347,8 @@ export function NoteFind({
         <Input.Field
           autoFocus
           value={query}
-          aria-label="Find in Note"
-          placeholder="Find"
+          aria-label={t("Find in Note")}
+          placeholder={t("Find")}
           onChange={(event) => {
             setQuery(event.target.value);
             setIndex(0);

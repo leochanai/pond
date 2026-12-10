@@ -1,5 +1,6 @@
 import { Chip, FileIcon } from "@pond/ui";
 import type { AssistantFileAttachment } from "@shared/assistant";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function FileAttachments({
@@ -9,9 +10,10 @@ export function FileAttachments({
   files: Array<AssistantFileAttachment>;
   onRemove?: (id: string) => void;
 }) {
+  const t = useTranslate();
   if (files.length === 0) return null;
   return (
-    <Chip.Root className={styles.files} aria-label="Attached files">
+    <Chip.Root className={styles.files} aria-label={t("Attached files")}>
       {files.map((file) => (
         <Chip.Item
           key={file.id}

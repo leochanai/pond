@@ -1,11 +1,13 @@
 import { IconArrowDown } from "@pond/icons";
 import { Button, Empty, EmptyPreview } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export function DownloadsCompletedHidden({
   onShowCompleted,
 }: {
   onShowCompleted: () => void;
 }) {
+  const t = useTranslate();
   return (
     <Empty.Root role="status" aria-live="polite">
       <Empty.Media>
@@ -20,13 +22,13 @@ export function DownloadsCompletedHidden({
           </EmptyPreview.Row>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>No Unfinished Downloads</Empty.Title>
+      <Empty.Title>{t("No Unfinished Downloads")}</Empty.Title>
       <Empty.Description>
-        Completed downloads are hidden by the Status filter.
+        {t("Completed downloads are hidden by the Status filter.")}
       </Empty.Description>
       <Empty.Action>
         <Button variant="secondary" size="sm" onClick={onShowCompleted}>
-          Show Completed
+          {t("Show Completed")}
         </Button>
       </Empty.Action>
     </Empty.Root>

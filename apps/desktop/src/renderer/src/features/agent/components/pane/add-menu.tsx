@@ -3,6 +3,7 @@ import { Menu, Tooltip } from "@pond/ui";
 import type { AssistantFileAttachment } from "@shared/assistant";
 import { useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 
 interface AddMenuProps {
@@ -16,6 +17,7 @@ export function AddMenu({
   onAttach,
   onAddSaves,
 }: AddMenuProps) {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
   const chose = useRef(false);
 
@@ -49,7 +51,7 @@ export function AddMenu({
           size="sm"
           variant="tertiary"
           rounding="full"
-          aria-label="Add"
+          aria-label={t("Add")}
           aria-busy={busy || undefined}
           disabled={disabled || busy}
         >

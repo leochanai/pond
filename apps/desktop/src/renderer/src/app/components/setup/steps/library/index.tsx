@@ -1,6 +1,7 @@
 import { IconFolder } from "@pond/icons";
 import { Button, Field, Input, Toggle, ToggleGroup } from "@pond/ui";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { prettyPath } from "@/shared/lib/pretty-path";
 import type { StepProps } from "../../model";
 import styles from "./styles.module.css";
@@ -50,6 +51,7 @@ function savesLabel(count: number): string {
 }
 
 export function Library(props: StepProps) {
+  const t = useTranslate();
   const { profile, library, choices, update } = props;
 
   if (profile === "existing") {
@@ -61,7 +63,7 @@ export function Library(props: StepProps) {
           <span className={styles.path}>{prettyPath(library.path)}</span>
         </div>
         <ToggleGroup
-          aria-label="Library location"
+          aria-label={t("Library location")}
           className={styles.choice}
           value={[choices.moveLibrary ? "move" : "keep"]}
           onValueChange={(value) => {
@@ -75,10 +77,10 @@ export function Library(props: StepProps) {
           }}
         >
           <Toggle type="button" size="sm" value="keep">
-            Keep Here
+            {t("Keep Here")}
           </Toggle>
           <Toggle type="button" size="sm" value="move">
-            Move Library
+            {t("Move Library")}
           </Toggle>
         </ToggleGroup>
         {choices.moveLibrary ? <Location {...props} /> : null}
@@ -89,7 +91,9 @@ export function Library(props: StepProps) {
   return (
     <div className={styles.row}>
       <Field.Root className={styles.field}>
-        <Field.Label className={styles["sr-only"]}>Library Name</Field.Label>
+        <Field.Label className={styles["sr-only"]}>
+          {t("Library Name")}
+        </Field.Label>
         <Input.Root size="md" className={styles.input}>
           <Field.Control
             render={<Input.Field />}

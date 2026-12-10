@@ -2,6 +2,7 @@ import { cssVars } from "@pond/ui";
 import { useReactFlow, useStore, ViewportPortal } from "@xyflow/react";
 import type { Rect, XYPosition } from "@xyflow/react";
 import { useRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { CORNERS } from "../../lib/transform";
 import type { Corner } from "../../lib/transform";
 import styles from "./styles.module.css";
@@ -20,6 +21,7 @@ export function SelectionFrame({
   onResizeStart,
   onResize,
 }: SelectionFrameProps) {
+  const t = useTranslate();
   const flow = useReactFlow();
   const zoom = useStore((state) => state.transform[2]);
   const grabbed = useRef<Corner | null>(null);
@@ -42,7 +44,7 @@ export function SelectionFrame({
                 type="button"
                 className={styles.corner}
                 data-corner={corner}
-                aria-label="Resize Selection"
+                aria-label={t("Resize Selection")}
                 style={{ scale: `${1 / zoom}` }}
                 onPointerDown={(event) => {
                   if (event.button !== 0) return;

@@ -9,6 +9,7 @@ import {
   useSemanticQuery,
   useVisualProbe,
 } from "@/features/library/state/view-store";
+import { translateNow, useTranslate } from "@/shared/lib/i18n";
 import { FieldSubmenu, OverlaySubmenu } from "../add";
 import { FilterPopup } from "../chip";
 import { presetOptions } from "../options";
@@ -37,7 +38,7 @@ function removeItem(onRemove: () => void) {
         <Menu.ItemIcon>
           <IconFilterOff />
         </Menu.ItemIcon>
-        <Menu.ItemLabel>Remove Filter</Menu.ItemLabel>
+        <Menu.ItemLabel>{translateNow("Remove Filter")}</Menu.ItemLabel>
       </Menu.Item>
     </>
   );
@@ -49,6 +50,7 @@ export function AppliedFilters({
   onChange,
   applied,
 }: AppliedFiltersProps) {
+  const t = useTranslate();
   const semantic = useSemanticQuery();
   const visual = useVisualProbe();
   const activeViewId = useActiveViewId();
@@ -63,7 +65,10 @@ export function AppliedFilters({
       <Menu.Trigger render={<SplitButton.Action />}>{label}</Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner side="bottom" align="end" sideOffset={8}>
-          <FilterPopup className={styles.popup} aria-label="Applied Filters">
+          <FilterPopup
+            className={styles.popup}
+            aria-label={t("Applied Filters")}
+          >
             <Menu.Group>
               {applied.map((id) =>
                 id === "semantic" || id === "visual" ? (
@@ -110,7 +115,7 @@ export function AppliedFilters({
               <Menu.ItemIcon>
                 <IconFilterOff />
               </Menu.ItemIcon>
-              <Menu.ItemLabel>Clear Filters</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("Clear Filters")}</Menu.ItemLabel>
             </Menu.Item>
           </FilterPopup>
         </Menu.Positioner>

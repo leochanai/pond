@@ -2,11 +2,13 @@ import { Button, Settings } from "@pond/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { convertArenaLinks } from "@/shared/lib/arena-links";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 
 const STATUS_KEY = ["arena-links-status"];
 const LINK_SAVES = { one: "Link save", other: "Link saves" };
 
 export function ArenaLinkConversion() {
+  const t = useTranslate();
   const client = useQueryClient();
   const status = useQuery({
     queryKey: STATUS_KEY,
@@ -23,7 +25,7 @@ export function ArenaLinkConversion() {
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Convert Are.na Links</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Convert Are.na Links")}</Settings.ItemTitle>
         <Settings.ItemDescription>
           {running
             ? "Converting older Link saves into web pages."
@@ -40,7 +42,7 @@ export function ArenaLinkConversion() {
           loading={running}
           onClick={() => convert.mutate()}
         >
-          Convert
+          {t("Convert")}
         </Button>
       </Settings.ItemControl>
     </>

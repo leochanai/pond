@@ -2,6 +2,7 @@ import { Button, Checkbox, Dialog } from "@pond/ui";
 import { useEffect, useId, useMemo, useState } from "react";
 import { folders } from "@/features/library/state/folders";
 import { TagMenu } from "@/features/tags";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
@@ -18,6 +19,7 @@ export function AutomaticTagsDialog({
   folderName: string;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const checkboxId = useId();
   const [tagPicker] = usePrefs("tagPicker");
   const [selected, setSelected] = useState<Array<string>>([]);
@@ -96,7 +98,7 @@ export function AutomaticTagsDialog({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Automatic Tags</Dialog.Title>
+            <Dialog.Title>{t("Automatic Tags")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Description>
             {`Add these tags when Saves enter ${folderName} or its subfolders. Removing a Save from a folder keeps its tags.`}
@@ -117,7 +119,7 @@ export function AutomaticTagsDialog({
             </div>
             {inherited.length ? (
               <p className={styles.hint}>
-                Inherited from parent folders: {inherited.join(", ")}
+                {t("Inherited from parent folders:")} {inherited.join(", ")}
               </p>
             ) : null}
             <label className={styles.option} htmlFor={checkboxId}>
@@ -130,7 +132,7 @@ export function AutomaticTagsDialog({
                 <Checkbox.Indicator />
               </Checkbox.Root>
               <span>
-                Apply to Saves already in this folder and its subfolders
+                {t("Apply to Saves already in this folder and its subfolders")}
               </span>
             </label>
             {error ? (
@@ -148,7 +150,7 @@ export function AutomaticTagsDialog({
               loading={busy}
               onClick={() => void save()}
             >
-              Save
+              {t("Save")}
             </Button>
           </Dialog.Footer>
         </Dialog.Popup>

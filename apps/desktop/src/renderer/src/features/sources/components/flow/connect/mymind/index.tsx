@@ -7,6 +7,7 @@ import { importMymindExport } from "@/features/sources/lib/mymind-export";
 import { mymindConnectFlow } from "@/features/sources/state/mymind-connect-flow";
 import { sourceDetail } from "@/features/sources/state/source-detail";
 import { sourceFlow } from "@/features/sources/state/source-flow";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import styles from "./styles.module.css";
 
@@ -32,6 +33,7 @@ export function MymindConnectForm({
   importOlder,
   openExtensions,
 }: MymindConnectFormProps) {
+  const t = useTranslate();
   const [kid, setKid] = useState("");
   const [secret, setSecret] = useState("");
   const [busy, setBusy] = useState(false);
@@ -100,8 +102,9 @@ export function MymindConnectForm({
       <Dialog.Viewport>
         <div className={styles.body}>
           <p className={styles.description}>
-            Pond imports items you save in mymind after you connect. To import
-            older items, use your mymind export.
+            {t(
+              "Pond imports items you save in mymind after you connect. To import older items, use your mymind export.",
+            )}
           </p>
           <Button
             size="sm"
@@ -109,7 +112,7 @@ export function MymindConnectForm({
             disabled={busy}
             onClick={() => void importOlder()}
           >
-            Import mymind Export
+            {t("Import mymind Export")}
           </Button>
           <form
             id={FORM_ID}
@@ -120,18 +123,20 @@ export function MymindConnectForm({
             }}
           >
             <p className={styles.description}>
-              Create a read-only key in mymind, then enter its ID and secret.{" "}
+              {t(
+                "Create a read-only key in mymind, then enter its ID and secret.",
+              )}{" "}
               <Button
                 type="button"
                 size="xs"
                 variant="link"
                 onClick={openExtensions}
               >
-                Open mymind Extensions
+                {t("Open mymind Extensions")}
               </Button>
             </p>
             <Field.Root>
-              <Field.Label>Key ID</Field.Label>
+              <Field.Label>{t("Key ID")}</Field.Label>
               <Input.Root>
                 <Input.Field
                   autoFocus
@@ -145,7 +150,7 @@ export function MymindConnectForm({
               </Input.Root>
             </Field.Root>
             <Field.Root>
-              <Field.Label>Key Secret</Field.Label>
+              <Field.Label>{t("Key Secret")}</Field.Label>
               <Input.Root>
                 <Input.Field
                   type="password"

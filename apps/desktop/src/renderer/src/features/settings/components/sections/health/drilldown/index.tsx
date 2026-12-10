@@ -1,5 +1,6 @@
 import { Dialog } from "@pond/ui";
 import type { DownloadHealthRow } from "@/features/downloads/health";
+import { useTranslate } from "@/shared/lib/i18n";
 import { THIS_DEVICE } from "@/shared/lib/platform";
 import { categoryFact } from "../categories";
 import type { HealthCategory } from "../categories";
@@ -17,6 +18,7 @@ export function HealthDrilldown({
   onOpenChange: (open: boolean) => void;
   downloads: ReadonlyArray<DownloadHealthRow>;
 }) {
+  const t = useTranslate();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -40,7 +42,7 @@ export function HealthDrilldown({
                 <HealthReview.Note />
               </Dialog.Content>
               <Dialog.Footer>
-                <Dialog.Cancel>Close</Dialog.Cancel>
+                <Dialog.Cancel>{t("Close")}</Dialog.Cancel>
                 <HealthReview.Actions />
               </Dialog.Footer>
             </HealthReview.Root>

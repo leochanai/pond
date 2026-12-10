@@ -3,6 +3,7 @@ import { FIELD_META } from "@pond/schema/filters/meta";
 import type { FieldId, Predicate } from "@pond/schema/filters/types";
 import { Menu } from "@pond/ui";
 import { fieldIcon } from "@/features/search/query";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export function ContentFilter({
   field,
@@ -15,6 +16,7 @@ export function ContentFilter({
   search: string;
   onChange: (rows: Array<Predicate>) => void;
 }) {
+  const t = useTranslate();
   const label = FIELD_META[field].label;
   const Icon = fieldIcon(field);
   const rules = rows.filter((row) => row.field === field);
@@ -29,7 +31,7 @@ export function ContentFilter({
     ]);
   return (
     <>
-      <Menu.Input aria-label={`Search ${label}`} placeholder="Search…" />
+      <Menu.Input aria-label={`Search ${label}`} placeholder={t("Search…")} />
       <Menu.FilterList>
         {draft && draft !== phrase ? (
           <Menu.Item

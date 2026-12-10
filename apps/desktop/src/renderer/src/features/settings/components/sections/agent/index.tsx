@@ -1,6 +1,7 @@
 import { Button, Loader, Settings } from "@pond/ui";
 import log from "electron-log/renderer";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { savePrefsSection, usePrefs } from "@/shared/state/prefs";
 import {
   addedProvidersWith,
@@ -16,9 +17,12 @@ async function loadKeys(): Promise<Array<KeyRow>> {
 }
 
 function ProvidersLoading() {
+  const t = useTranslate();
   return (
     <>
-      <Loader.Root className={styles.status}>Loading providers</Loader.Root>
+      <Loader.Root className={styles.status}>
+        {t("Loading providers")}
+      </Loader.Root>
       {GROUPS.map((group) => (
         <Settings.Section key={group.title} aria-hidden="true">
           <Settings.SectionDetails>
@@ -43,6 +47,7 @@ function ProvidersLoading() {
 }
 
 export function AgentSection() {
+  const t = useTranslate();
   const [agent, , loaded] = usePrefs("agent");
   const [error, setError] = useState("");
   const [keysLoaded, setKeysLoaded] = useState(false);
@@ -75,10 +80,11 @@ export function AgentSection() {
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Providers</Settings.Title>
+          <Settings.Title>{t("Providers")}</Settings.Title>
           <Settings.Description>
-            Connect the AI providers your fish use with your keys or a local
-            host you run.
+            {t(
+              "Connect the AI providers your fish use with your keys or a local host you run.",
+            )}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
@@ -103,12 +109,14 @@ export function AgentSection() {
         <Settings.List>
           <Settings.Item>
             <Settings.ItemDetails>
-              <Settings.ItemTitle>Providers unavailable</Settings.ItemTitle>
+              <Settings.ItemTitle>
+                {t("Providers unavailable")}
+              </Settings.ItemTitle>
               <Settings.ItemDescription>{error}</Settings.ItemDescription>
             </Settings.ItemDetails>
             <Settings.ItemControl>
               <Button size="sm" onClick={() => void refresh().catch(fail)}>
-                Retry
+                {t("Retry")}
               </Button>
             </Settings.ItemControl>
           </Settings.Item>

@@ -6,6 +6,7 @@ import {
 } from "@/features/library/state/conversion-dialog";
 
 import { DialogLoadError } from "@/shared/components/dialog-load-error";
+import { translateNow } from "@/shared/lib/i18n";
 
 const ConversionDialog = lazy(() =>
   import(".")
@@ -14,7 +15,7 @@ const ConversionDialog = lazy(() =>
       default: ({ open }: { open: boolean }) => (
         <DialogLoadError
           open={open}
-          title="Couldn't Open Export"
+          title={translateNow("Couldn't Open Export")}
           onClose={closeConversionDialog}
         />
       ),

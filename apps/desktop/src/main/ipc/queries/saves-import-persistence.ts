@@ -35,6 +35,7 @@ import {
 import { readLibraryMedia } from "../../core/storage/library-media-storage";
 import { srtToVtt } from "../../core/subtitles";
 import { getDb } from "../../db";
+import { tMain } from "../../lib/i18n";
 import { saveFile } from "../../paths";
 import { resolvePondSavePath } from "../helpers";
 import {
@@ -350,7 +351,7 @@ export const savesImportPersistenceQueries = {
         extname(row.title?.trim() || file.path),
       )}.lottie`;
       const picked = await dialog.showSaveDialog({
-        title: "Export dotLottie",
+        title: tMain("Export dotLottie"),
         defaultPath: defaultName,
         filters: [{ name: "dotLottie", extensions: ["lottie"] }],
       });

@@ -1,6 +1,7 @@
 import { Button } from "@pond/ui";
 import { useEffect, useState } from "react";
 import type { RefObject } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface OutlineEntry {
@@ -36,6 +37,7 @@ export function NoteOutline({
   /** Changes whenever the text does, so the outline is read again. */
   revision: string;
 }) {
+  const t = useTranslate();
   const [entries, setEntries] = useState<Array<OutlineEntry>>([]);
   const [active, setActive] = useState(-1);
 
@@ -62,9 +64,13 @@ export function NoteOutline({
   const minLevel = Math.min(...entries.map((entry) => entry.level));
 
   return (
-    <nav className={styles.outline} aria-label="Outline" data-print-hidden="">
+    <nav
+      className={styles.outline}
+      aria-label={t("Outline")}
+      data-print-hidden=""
+    >
       {entries.length === 0 ? (
-        <p className={styles.empty}>Headings appear here.</p>
+        <p className={styles.empty}>{t("Headings appear here.")}</p>
       ) : (
         <ul className={styles.list}>
           {entries.map((entry, index) => (

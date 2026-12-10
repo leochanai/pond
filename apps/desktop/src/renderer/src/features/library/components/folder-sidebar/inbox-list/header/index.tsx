@@ -5,6 +5,7 @@ import { createElement } from "react";
 import type { InboxScope } from "@/features/library/state/inbox-review";
 import { notifications } from "@/features/notifications";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { InboxDisplayMenu } from "../display";
 
@@ -28,7 +29,8 @@ function moreItems(): Array<MenuItemSpec> {
 
 export function InboxHeader({ scope }: { scope: InboxScope }) {
   const [display, patch] = usePrefs("inboxDisplay");
-  const label = scope === "snoozed" ? "Snoozed" : "Inbox";
+  const t = useTranslate();
+  const label = scope === "snoozed" ? t("Snoozed") : t("Inbox");
 
   return (
     <Sidebar.GroupHeader>

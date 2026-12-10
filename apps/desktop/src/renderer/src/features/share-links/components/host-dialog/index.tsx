@@ -6,6 +6,7 @@ import type {
 } from "@shared/share-link-contracts";
 import { useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface ProviderPreset {
@@ -76,6 +77,7 @@ export function ShareHostDialog({
   onSaved,
   onClose,
 }: ShareHostDialogProps) {
+  const t = useTranslate();
   const [provider, setProvider] = useState<ShareHostProvider>(
     host?.provider ?? "r2",
   );
@@ -152,7 +154,7 @@ export function ShareHostDialog({
             <Dialog.Content className={styles.content}>
               <Dialog.Description>{preset.hint}</Dialog.Description>
               <Field.Root>
-                <Field.Label>Provider</Field.Label>
+                <Field.Label>{t("Provider")}</Field.Label>
                 <Select.Root
                   value={provider}
                   items={PROVIDERS}
@@ -161,7 +163,7 @@ export function ShareHostDialog({
                     if (next !== null) chooseProvider(next);
                   }}
                 >
-                  <Select.Trigger size="md" aria-label="Provider">
+                  <Select.Trigger size="md" aria-label={t("Provider")}>
                     <Select.Value />
                   </Select.Trigger>
                   <Select.Portal>
@@ -186,7 +188,7 @@ export function ShareHostDialog({
                   label="Bucket"
                   value={bucket}
                   onChange={setBucket}
-                  placeholder="pond-links"
+                  placeholder={t("pond-links")}
                   disabled={busy}
                 />
                 <TextField
@@ -224,7 +226,7 @@ export function ShareHostDialog({
                 type="password"
               />
               <Field.Root>
-                <Field.Label>New Links Expire</Field.Label>
+                <Field.Label>{t("New Links Expire")}</Field.Label>
                 <Select.Root
                   value={expiry}
                   items={EXPIRY}
@@ -233,7 +235,7 @@ export function ShareHostDialog({
                     if (next !== null) setExpiry(next);
                   }}
                 >
-                  <Select.Trigger size="md" aria-label="New Links Expire">
+                  <Select.Trigger size="md" aria-label={t("New Links Expire")}>
                     <Select.Value />
                   </Select.Trigger>
                   <Select.Portal>
@@ -245,7 +247,7 @@ export function ShareHostDialog({
                   </Select.Portal>
                 </Select.Root>
                 <Field.Description>
-                  Pond removes an expired link the next time it&apos;s open.
+                  {t("Pond removes an expired link the next time it's open.")}
                 </Field.Description>
               </Field.Root>
               {error ? (
@@ -257,7 +259,7 @@ export function ShareHostDialog({
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Dialog.Confirm type="submit" loading={busy}>
-                Check and Save
+                {t("Check and Save")}
               </Dialog.Confirm>
             </Dialog.Footer>
           </form>

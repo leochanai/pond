@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { z } from "zod";
 import { TransferJobsPanel } from "@/features/downloads/transfers";
+import { useTranslate } from "@/shared/lib/i18n";
 import { prettyPath } from "@/shared/lib/pretty-path";
 import { playUiSuccess } from "@/shared/lib/sounds";
 import styles from "./styles.module.css";
@@ -36,6 +37,7 @@ function backupError(failure: { reason?: string; error?: string }): string {
 }
 
 export function BackupSettings() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [note, setNote] = useState<string | null>(null);
   const [celebrate, setCelebrate] = useState(false);
@@ -89,9 +91,9 @@ export function BackupSettings() {
       <Settings.List>
         <Settings.Item id="setting-backups-backup">
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Back Up Library</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Back Up Library")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Copy the pond elsewhere. This library stays open.
+              {t("Copy the pond elsewhere. This library stays open.")}
               <StatusNote
                 error={backup.error?.message}
                 status={note}
@@ -107,15 +109,15 @@ export function BackupSettings() {
               loading={backup.isPending}
               onClick={() => backup.mutate()}
             >
-              Backup
+              {t("Backup")}
             </Button>
           </Settings.ItemControl>
         </Settings.Item>
         <Settings.Item id="setting-backups-restore">
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Restore Backup</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Restore Backup")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Verify a backup and open a restored copy.
+              {t("Verify a backup and open a restored copy.")}
               <StatusNote error={restore.error?.message} />
             </Settings.ItemDescription>
           </Settings.ItemDetails>
@@ -127,7 +129,7 @@ export function BackupSettings() {
               loading={restore.isPending}
               onClick={() => restore.mutate()}
             >
-              Restore
+              {t("Restore")}
             </Button>
           </Settings.ItemControl>
         </Settings.Item>

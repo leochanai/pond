@@ -10,6 +10,7 @@ import type {
 } from "react";
 import { useStickToBottom } from "use-stick-to-bottom";
 import type { ScrollToBottom } from "use-stick-to-bottom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { ComposerView } from "../composer-view";
 import styles from "./styles.module.css";
 
@@ -65,13 +66,14 @@ export function useThreadScroll(): ThreadScroll {
 }
 
 function ScrollToLatest() {
+  const t = useTranslate();
   const reduceMotion = useReducedMotionConfig();
   const { isAtBottom, scrollToBottom } = useThreadScroll();
   if (isAtBottom) return null;
   return (
     <div className={styles["scroll-action"]}>
       <Button
-        aria-label="Read Latest Response"
+        aria-label={t("Read Latest Response")}
         icon
         rounding="full"
         size="xs"

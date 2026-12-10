@@ -1,5 +1,6 @@
 import { clsx as cn } from "clsx";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 type PageProps = ComponentPropsWithoutRef<"div">;
@@ -186,6 +187,7 @@ function Pill({ variant = "outline", className, ...props }: PillProps) {
 type CursorProps = ComponentPropsWithoutRef<"span">;
 
 function Cursor({ className, ...props }: CursorProps) {
+  const t = useTranslate();
   return (
     <span className={cn(styles.cursor, className)} {...props}>
       <svg
@@ -197,7 +199,7 @@ function Cursor({ className, ...props }: CursorProps) {
       >
         <path d="M1 1v11.5l3-3 2.25 4.75 2-1-2.25-4.5H10.5z" />
       </svg>
-      <span className={styles.you}>You</span>
+      <span className={styles.you}>{t("You")}</span>
     </span>
   );
 }

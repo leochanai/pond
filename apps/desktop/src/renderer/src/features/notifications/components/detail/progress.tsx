@@ -1,6 +1,7 @@
 import { Button, Loader } from "@pond/ui";
 import { useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import type { InboxProgress } from "../../state/progress";
 import { ignoresKey, navigationKey } from "./keys";
@@ -17,6 +18,7 @@ export function ProgressDetail({
   onStep,
   onClose,
 }: ProgressDetailProps) {
+  const t = useTranslate();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export function ProgressDetail({
             variant="secondary"
             onClick={() => openSettings("health")}
           >
-            Open Library Health
+            {t("Open Library Health")}
           </Button>
         </Detail.Actions>
       ) : null}

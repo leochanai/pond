@@ -31,6 +31,7 @@ import { tagsScope, useTagsScope } from "@/features/tags/state/tags-scope";
 import { MatchesEmpty } from "@/shared/components/matches-empty";
 import { SearchChrome } from "@/shared/components/search-chrome";
 import { findScrollParent } from "@/shared/lib/dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { TagSortMenu } from "./sort-menu";
 import styles from "./styles.module.css";
@@ -227,6 +228,7 @@ function VirtualTagIndex({ lines }: { lines: Array<IndexLine> }) {
 }
 
 export function TagsPage() {
+  const t = useTranslate();
   const { q, setQ, data, namesFromIds, groupOptions, groupSummaries, total } =
     useTagsData();
   const tagsLoaded = useTagsLoaded();
@@ -442,7 +444,7 @@ export function TagsPage() {
                     icon
                     variant="ghost"
                     size="sm"
-                    aria-label="New Tag"
+                    aria-label={t("New Tag")}
                     onClick={() => beginCreate("tag")}
                   >
                     <IconPlus />
@@ -462,7 +464,7 @@ export function TagsPage() {
           <SearchChrome.Field
             value={q}
             onChange={(event) => setQ(event.target.value)}
-            aria-label="Search Tags"
+            aria-label={t("Search Tags")}
             data-tags-search=""
           />
         </SearchChrome.Root>
@@ -479,7 +481,7 @@ export function TagsPage() {
                   >
                     <Input.Field
                       value={descriptionDraft}
-                      placeholder="Add a description"
+                      placeholder={t("Add a description")}
                       aria-label={`${activeGroupRow.group.name} description`}
                       onChange={(event) =>
                         setDescriptionDraft(event.target.value)
@@ -543,9 +545,11 @@ export function TagsPage() {
                       </EmptyPreview.Row>
                     </EmptyPreview.Root>
                   </Empty.Media>
-                  <Empty.Title>No Tags Yet</Empty.Title>
+                  <Empty.Title>{t("No Tags Yet")}</Empty.Title>
                   <Empty.Description>
-                    Create your first tag to start organizing your library.
+                    {t(
+                      "Create your first tag to start organizing your library.",
+                    )}
                   </Empty.Description>
                   <Empty.Action>
                     <Button
@@ -553,7 +557,7 @@ export function TagsPage() {
                       size="sm"
                       onClick={() => beginCreate("tag")}
                     >
-                      New Tag
+                      {t("New Tag")}
                     </Button>
                   </Empty.Action>
                 </Empty.Root>
@@ -594,7 +598,9 @@ export function TagsPage() {
                       </EmptyPreview.Row>
                     </EmptyPreview.Root>
                   </Empty.Media>
-                  <Empty.Title>No Tags in {scopeLabel}</Empty.Title>
+                  <Empty.Title>
+                    {t("No Tags in")} {scopeLabel}
+                  </Empty.Title>
                   <Empty.Description>
                     {scope === "starred"
                       ? "Starred tags appear here."
@@ -611,7 +617,7 @@ export function TagsPage() {
                         }}
                       >
                         <TagPicker.Trigger variant="secondary" size="sm">
-                          Add Tags
+                          {t("Add Tags")}
                         </TagPicker.Trigger>
                         <TagPicker.Content align="center" />
                       </TagPicker.Root>
@@ -621,7 +627,7 @@ export function TagsPage() {
                         size="sm"
                         onClick={() => beginCreate("tag")}
                       >
-                        New Tag
+                        {t("New Tag")}
                       </Button>
                     ) : (
                       <Button
@@ -629,7 +635,7 @@ export function TagsPage() {
                         size="sm"
                         onClick={() => tagsScope.set("all")}
                       >
-                        View All Tags
+                        {t("View All Tags")}
                       </Button>
                     )}
                   </Empty.Action>

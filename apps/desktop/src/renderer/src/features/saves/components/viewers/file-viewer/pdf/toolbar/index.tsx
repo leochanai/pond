@@ -14,6 +14,7 @@ import { Input } from "@pond/ui";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { useState } from "react";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
+import { useTranslate } from "@/shared/lib/i18n";
 import { printPdf } from "../print-pdf";
 import { usePdfSearch } from "../use-pdf-search";
 import styles from "./styles.module.css";
@@ -45,6 +46,7 @@ export function PdfToolbar({
   onFit: (mode: "width" | "page") => void;
   onRotate: () => void;
 }) {
+  const t = useTranslate();
   const {
     searchOpen,
     setSearchOpen,
@@ -93,8 +95,8 @@ export function PdfToolbar({
             <Input.Field
               autoFocus
               value={searchQuery}
-              aria-label="Search PDF"
-              placeholder="Find"
+              aria-label={t("Search PDF")}
+              placeholder={t("Find")}
               onChange={(event) => setSearchQuery(event.target.value)}
             />
           </Input.Root>
@@ -142,7 +144,7 @@ export function PdfToolbar({
           <Input.Field
             inputMode="numeric"
             pattern="[0-9]*"
-            aria-label="Page number"
+            aria-label={t("Page number")}
             value={pageEntry}
             onChange={(event) => setPageEntry(event.target.value)}
             onBlur={() => {

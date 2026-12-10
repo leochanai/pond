@@ -8,6 +8,7 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { buildPondUrl, thumbUrlFor } from "@/features/saves/lib/media/url";
 import type { Save, SaveFile } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { supportsTransparency } from "../options";
 import type { Highlight } from "../options";
 import { clampZoom, stepZoom, ZoomBar } from "../zoom";
@@ -54,6 +55,7 @@ export function Preview({
     callback: (action: CombineImagesZoomAction) => void,
   ) => () => void;
 }) {
+  const t = useTranslate();
   const { ref, size } = useSize<HTMLDivElement>();
   const [zoom, setZoom] = useState<number | null>(null);
   const fitScale = Math.min(
@@ -99,9 +101,9 @@ export function Preview({
               </EmptyPreview.Row>
             </EmptyPreview.Root>
           </Empty.Media>
-          <Empty.Title>No Images Selected</Empty.Title>
+          <Empty.Title>{t("No Images Selected")}</Empty.Title>
           <Empty.Description>
-            Drag images from your library to add them.
+            {t("Drag images from your library to add them.")}
           </Empty.Description>
         </Empty.Root>
       ) : (

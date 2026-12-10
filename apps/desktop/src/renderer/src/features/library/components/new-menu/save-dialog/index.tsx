@@ -2,6 +2,7 @@ import { Button, Dialog, Field, Input } from "@pond/ui";
 import { useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { importLinks } from "../actions";
 import styles from "./styles.module.css";
 
@@ -15,6 +16,7 @@ export function SaveDialog({
   folderId?: string;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -66,14 +68,14 @@ export function SaveDialog({
             }}
           >
             <Dialog.Header>
-              <Dialog.Title>Import from Links</Dialog.Title>
+              <Dialog.Title>{t("Import from Links")}</Dialog.Title>
             </Dialog.Header>
             <Dialog.Content className={styles.content}>
               <Dialog.Description>
-                Add website links, one per line.
+                {t("Add website links, one per line.")}
               </Dialog.Description>
               <Field.Root>
-                <Field.Label>Links</Field.Label>
+                <Field.Label>{t("Links")}</Field.Label>
                 <Input.Root size="md" className={styles.control}>
                   <Field.Control
                     render={<Input.Textarea ref={field} />}
@@ -106,7 +108,7 @@ export function SaveDialog({
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Button type="submit" loading={busy}>
-                Import
+                {t("Import")}
               </Button>
             </Dialog.Footer>
           </form>

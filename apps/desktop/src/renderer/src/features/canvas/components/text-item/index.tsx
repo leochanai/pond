@@ -1,5 +1,6 @@
 import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { TextNode } from "../../lib/document";
 import { MIN_SIZE } from "../../lib/transform";
 import { useBoard } from "../board/context";
@@ -13,6 +14,7 @@ export function TextItem({
   selected,
   draggable,
 }: NodeProps<TextNode>) {
+  const t = useTranslate();
   const board = useBoard();
   return (
     <div className={styles.bounds}>
@@ -38,7 +40,7 @@ export function TextItem({
           id={id}
           text={data.text}
           label="Text"
-          placeholder="Type something"
+          placeholder={t("Type something")}
           hint="Double-click to type"
           variant="text"
           style={data}

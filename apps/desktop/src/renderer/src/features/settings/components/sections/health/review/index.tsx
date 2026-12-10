@@ -7,6 +7,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { DownloadHealthRow } from "@/features/downloads/health";
 import { openSave } from "@/features/saves/navigation";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { THIS_DEVICE } from "@/shared/lib/platform";
 import { healthActions } from "../actions";
 import type { HealthAction } from "../actions";
@@ -103,12 +104,13 @@ function useReview(): ReviewValue | null {
 }
 
 function Filters({ className }: { className?: string }) {
+  const t = useTranslate();
   const review = useReview();
   if (!review || review.breakdown.length < 2) return null;
   const { breakdown, filter, setFilter, category } = review;
   return (
     <ToggleGroup
-      aria-label="Status"
+      aria-label={t("Status")}
       className={className}
       value={[filter]}
       onValueChange={(value) => {
@@ -135,6 +137,7 @@ function EntryActions({
   entry: HealthEntry;
   review: ReviewValue;
 }) {
+  const t = useTranslate();
   const { busy, running, run, actionsFor, onNavigate } = review;
   return (
     <>
@@ -147,7 +150,7 @@ function EntryActions({
             openSave(entry.saveId);
           }}
         >
-          Open Save
+          {t("Open Save")}
         </Button>
       ) : null}
       {actionsFor([entry])
@@ -169,18 +172,19 @@ function EntryActions({
 }
 
 function List({ className, ...props }: ComponentPropsWithoutRef<"ul">) {
+  const t = useTranslate();
   const review = useReview();
   if (!review) return null;
   const { shown, category } = review;
   if (shown.length === 0) {
     return category.entries.length > 0 ? (
-      <p className={styles.empty}>Nothing to review.</p>
+      <p className={styles.empty}>{t("Nothing to review.")}</p>
     ) : null;
   }
   return (
     <ul
       className={cn(styles.list, className)}
-      aria-label="Affected Saves"
+      aria-label={t("Affected Saves")}
       {...props}
     >
       {shown.map((entry) => (

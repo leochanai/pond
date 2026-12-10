@@ -2,6 +2,7 @@ import { IconCircleCheck } from "@pond/icons";
 import { Badge, Button, Settings } from "@pond/ui";
 import { useState } from "react";
 import { formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { THIS_DEVICE } from "@/shared/lib/platform";
 import { categoryFact, STATUS_LABELS, statusBreakdown } from "../categories";
 import type {
@@ -59,6 +60,7 @@ function CategoryRow({
   category: HealthCategory;
   onReview: () => void;
 }) {
+  const t = useTranslate();
   const running = useCategoryRunning(category.id);
   const quiet =
     category.status === "healthy" || category.status === "unchecked";
@@ -73,7 +75,11 @@ function CategoryRow({
       {category.status === "unchecked" ? null : (
         <Settings.ItemControl className={styles.control}>
           {category.status === "healthy" ? (
-            <span className={styles.healthy} role="img" aria-label="Healthy">
+            <span
+              className={styles.healthy}
+              role="img"
+              aria-label={t("Healthy")}
+            >
               <IconCircleCheck />
             </span>
           ) : (
@@ -89,7 +95,7 @@ function CategoryRow({
               aria-label={`Review ${category.title}`}
               onClick={onReview}
             >
-              Review
+              {t("Review")}
             </Button>
           ) : null}
         </Settings.ItemControl>

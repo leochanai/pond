@@ -13,6 +13,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence } from "motion/react";
 import { useRef, useState } from "react";
 import { AnimateHeight } from "@/shared/components/animate-height";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC } from "@/shared/lib/platform";
 import { ProviderLogo } from "../icons";
 import type { AgentPrefs, KeyRow } from "../types";
@@ -54,6 +55,7 @@ export function ProviderConnection({
   onRefresh: () => Promise<void>;
   onRemoved?: () => void;
 }) {
+  const t = useTranslate();
   const connected = Boolean(row?.hasKey);
   const subscription = providerGroup(catalog.id) === "subscription";
   const apple = catalog.id === "apple";
@@ -205,7 +207,7 @@ export function ProviderConnection({
       <ProviderLogo provider={catalog.id} size={20} />
       <Settings.CardTitle>{catalog.provider}</Settings.CardTitle>
       {connected ? (
-        <span className={styles.status} role="img" aria-label="Connected">
+        <span className={styles.status} role="img" aria-label={t("Connected")}>
           <Connected size={12} aria-hidden="true" />
         </span>
       ) : null}
@@ -278,28 +280,36 @@ export function ProviderConnection({
               <Settings.CardContent className={styles.content}>
                 {apple ? (
                   <p className={styles.instructions}>
-                    Uses the model built into macOS, so nothing leaves your Mac.
-                    Turn on Apple Intelligence in System Settings, then connect
-                    here. Fish can search and read your library but can&apos;t
-                    change it.
+                    {t(
+                      "Uses the model built into macOS, so nothing leaves your Mac. Turn on Apple Intelligence in System Settings, then connect here. Fish can search and read your library but can't change it.",
+                    )}
                   </p>
                 ) : subscription ? (
                   <p className={styles.instructions}>
                     {catalog.id === "codex" ? (
                       <>
-                        Sign in with ChatGPT in{" "}
-                        {IS_MAC ? "Terminal" : "a terminal"} using{" "}
-                        <code>codex login</code>, then connect here.
+                        {t(
+                          "Sign in with ChatGPT in {terminal} using {command}, then connect here.",
+                          {
+                            terminal: IS_MAC ? t("Terminal") : t("a terminal"),
+                            command: "codex login",
+                          },
+                        )}
                       </>
                     ) : (
                       <>
-                        Sign in with your Claude plan in{" "}
-                        {IS_MAC ? "Terminal" : "a terminal"} using{" "}
-                        <code>claude auth login</code>, then connect here.
+                        {t(
+                          "Sign in with your Claude plan in {terminal} using {command}, then connect here.",
+                          {
+                            terminal: IS_MAC ? t("Terminal") : t("a terminal"),
+                            command: "claude auth login",
+                          },
+                        )}
                       </>
                     )}{" "}
-                    Uses your subscription limits. Text and Library tools are
-                    supported.
+                    {t(
+                      "Uses your subscription limits. Text and Library tools are supported.",
+                    )}
                   </p>
                 ) : (
                   <Field.Root
@@ -312,7 +322,7 @@ export function ProviderConnection({
                         autoComplete="off"
                         autoCapitalize="none"
                         spellCheck={false}
-                        aria-label="API Key"
+                        aria-label={t("API Key")}
                         disabled={saving}
                         placeholder={`Enter your ${catalog.provider} API Key`}
                         value={keyDraft}
@@ -336,7 +346,7 @@ export function ProviderConnection({
                     </Input.Root>
                     {invalid.key && missingKey ? (
                       <Field.Error match>
-                        Enter your {catalog.provider} API key.
+                        {t("Enter your")} {catalog.provider} {t("API key.")}
                       </Field.Error>
                     ) : null}
                   </Field.Root>
@@ -381,7 +391,7 @@ export function ProviderConnection({
                   disabled={saving}
                   onClick={cancel}
                 >
-                  Cancel
+                  {t("Cancel")}
                 </Button>
                 <Button type="submit" variant="secondary" disabled={saving}>
                   {subscription || apple

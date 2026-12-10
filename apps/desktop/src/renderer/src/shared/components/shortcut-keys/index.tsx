@@ -1,6 +1,7 @@
 import { Keyboard } from "@pond/ui";
 import { Fragment } from "react";
 import type { ComponentProps } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   chordGlyphs,
   shortcutChord,
@@ -19,6 +20,7 @@ export function ShortcutKeys({
   id: ShortcutId;
   density?: Density;
 }) {
+  const t = useTranslate();
   useShortcutBindings();
   const sequence = shortcutSequence(id);
   if (sequence) {
@@ -26,7 +28,7 @@ export function ShortcutKeys({
       <span className={styles.sequence} aria-hidden>
         {sequence.map((step, i) => (
           <Fragment key={step}>
-            {i > 0 ? <span className={styles.then}>then</span> : null}
+            {i > 0 ? <span className={styles.then}>{t("then")}</span> : null}
             <Keyboard.Cluster keys={chordGlyphs(step)} density={density} />
           </Fragment>
         ))}

@@ -2,6 +2,7 @@ import { IconMusicNote, IconVideo } from "@pond/icons";
 import { isElement } from "@pond/ui/dom";
 import { clsx as cn } from "clsx";
 import type { KeyboardEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Frame } from "../frame";
 import { frameAt } from "../lib/clip";
 import type { Clip } from "../lib/clip";
@@ -81,11 +82,12 @@ interface PartProps extends React.ComponentPropsWithoutRef<"div"> {
 }
 
 function Root({ editor, className, ...props }: PartProps) {
+  const t = useTranslate();
   return (
     <div
       className={cn(styles.root, className)}
       role="application"
-      aria-label="Trim"
+      aria-label={t("Trim")}
       onKeyDown={editor.onKeyDown}
       {...props}
     />

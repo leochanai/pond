@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { zoomsIn } from "@/features/explore/lib/groups";
 import type { ExploreScene } from "@/features/explore/lib/scene";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /**
@@ -16,6 +17,7 @@ export function GroupFrame({
   /** The live scene; read every frame, since a refresh can replace it. */
   scene: () => Pick<ExploreScene, "hoveredGroup" | "groupRect"> | null;
 }) {
+  const t = useTranslate();
   const frameRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -64,7 +66,7 @@ export function GroupFrame({
         <span ref={nameRef} className={styles.name} />
         <span ref={countRef} className={styles.count} />
         <span ref={hintRef} className={styles.hint} hidden>
-          Click to Zoom
+          {t("Click to Zoom")}
         </span>
       </div>
     </div>

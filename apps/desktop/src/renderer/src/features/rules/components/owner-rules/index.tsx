@@ -2,6 +2,7 @@ import { Button, Settings, Switch } from "@pond/ui";
 import type { Rule, RuleInput } from "@shared/rule-contracts";
 import { RULE_CHANNELS } from "@shared/rule-contracts";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { notify } from "@/shared/lib/toast";
 import { useRuleNames } from "../../hooks/use-rule-names";
@@ -19,6 +20,7 @@ export function OwnerRules({
   ownerId: string;
   ownerName: string;
 }) {
+  const t = useTranslate();
   const { list, loaded } = useRuleList();
   const writes = useRuleWrites();
   const names = useRuleNames();
@@ -39,7 +41,8 @@ export function OwnerRules({
   return (
     <div className={styles.root}>
       <p className={styles.intro}>
-        Rules file Saves from {ownerName} into folders and tags as they arrive.
+        {t("Rules file Saves from")} {ownerName}{" "}
+        {t("into folders and tags as they arrive.")}
       </p>
       {loaded && owned.length ? (
         <Settings.List>
@@ -59,7 +62,7 @@ export function OwnerRules({
                     setEditing({ rule: entry.rule, initial: entry.rule })
                   }
                 >
-                  Edit
+                  {t("Edit")}
                 </Button>
                 <Switch.Root
                   aria-label={`Turn ${entry.rule.name} ${entry.rule.enabled ? "Off" : "On"}`}
@@ -84,10 +87,10 @@ export function OwnerRules({
           variant="secondary"
           onClick={() => setEditing({ rule: null, initial: create() })}
         >
-          New Rule
+          {t("New Rule")}
         </Button>
         <Button size="sm" variant="ghost" onClick={() => openSettings("rules")}>
-          All Rules
+          {t("All Rules")}
         </Button>
       </div>
       {editing ? (

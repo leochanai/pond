@@ -19,6 +19,7 @@ import { z } from "zod";
 import type { Binding } from "@/features/settings/components/engine";
 import { RangeValue } from "@/features/settings/components/range-value";
 import { PresetSelect } from "@/features/settings/components/sections/theme";
+import { useTranslate } from "@/shared/lib/i18n";
 import { clamp as clampNum } from "@/shared/lib/math";
 
 const DEFAULTS = DEFAULT_PREFS.preferences;
@@ -77,13 +78,14 @@ export function customColorsVisible(side: ThemeSide) {
 }
 
 export function AppearanceRow({ binding }: { binding: Binding }) {
+  const t = useTranslate();
   const { patch, appearance } = readTheme(binding);
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Appearance</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Appearance")}</Settings.ItemTitle>
         <Settings.ItemDescription>
-          Follow the system, or lock to light or dark.
+          {t("Follow the system, or lock to light or dark.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>
@@ -258,6 +260,7 @@ export function ThemeContrastRow({
   binding: Binding;
   side: ThemeSide;
 }) {
+  const t = useTranslate();
   const state = readTheme(binding);
   const { def } = sideState(side, state);
   const contrast = Number.isFinite(def.contrast)
@@ -282,9 +285,9 @@ export function ThemeContrastRow({
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Contrast</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Contrast")}</Settings.ItemTitle>
         <Settings.ItemDescription>
-          Surfaces, borders, and text.
+          {t("Surfaces, borders, and text.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>

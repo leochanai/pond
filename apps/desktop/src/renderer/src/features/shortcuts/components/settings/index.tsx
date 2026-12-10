@@ -4,6 +4,7 @@ import log from "electron-log/renderer";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   chordGlyphs,
   isRecordable,
@@ -25,6 +26,7 @@ export function ShortcutSettings({
   disabled?: boolean;
   renderList?: (rows: ReactNode) => ReactNode;
 } = {}) {
+  const t = useTranslate();
   const [preferences, , loaded] = usePrefs("shortcuts");
   const [search, setSearch] = useState("");
   const [recording, setRecording] = useState<ShortcutId | null>(null);
@@ -113,7 +115,7 @@ export function ShortcutSettings({
           <Input.Root className={styles.recorder} variant="secondary">
             <Input.Field
               readOnly
-              placeholder="Record Shortcut"
+              placeholder={t("Record Shortcut")}
               disabled={!loaded || pending || disabled}
               aria-label={`Change ${bindings[id].label} shortcut`}
               value={
@@ -203,8 +205,8 @@ export function ShortcutSettings({
             <IconMagnifier size={12} />
           </Input.Icon>
           <Input.Field
-            aria-label="Search shortcuts"
-            placeholder="Search…"
+            aria-label={t("Search shortcuts")}
+            placeholder={t("Search…")}
             value={search}
             onValueChange={setSearch}
           />

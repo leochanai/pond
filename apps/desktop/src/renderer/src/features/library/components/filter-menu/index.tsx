@@ -22,6 +22,7 @@ import { BrandTile } from "@/features/sources";
 import { useTagGroups, useTags } from "@/features/tags";
 import { FilterToolbar } from "@/shared/components/filter-toolbar";
 import { FolderIcon } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { AddFilter } from "./add";
 import { AppliedFilters } from "./applied";
@@ -88,6 +89,7 @@ export function FilterBar() {
 }
 
 export function FilterToggleView(data: FilterBarData) {
+  const t = useTranslate();
   const { open, layout } = useFilterToolbar();
   const query = useFilterQuery();
   const semantic = useSemanticQuery();
@@ -104,7 +106,7 @@ export function FilterToggleView(data: FilterBarData) {
     ];
     const props = { choices, rows, onChange: updateLocalFilters, applied };
     return applied.length ? (
-      <SplitButton.Root variant="ghost" size="sm" aria-label="Filters">
+      <SplitButton.Root variant="ghost" size="sm" aria-label={t("Filters")}>
         <AppliedFilters {...props} />
         <AddFilter {...props} segment />
       </SplitButton.Root>
@@ -195,6 +197,7 @@ function filterChoices(
 }
 
 export function FilterBarView(data: FilterBarData) {
+  const t = useTranslate();
   const { open, layout, pinned, overlays } = useFilterToolbar();
   const query = useFilterQuery();
   const semantic = useSemanticQuery();
@@ -259,7 +262,7 @@ export function FilterBarView(data: FilterBarData) {
               icon
               size="sm"
               variant="ghost"
-              aria-label="Clear Filters"
+              aria-label={t("Clear Filters")}
               disabled={!hasActiveFilters}
               onClick={clearFilters}
             >

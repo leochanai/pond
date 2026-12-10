@@ -1,6 +1,7 @@
 import { cssVars } from "@pond/ui";
 import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { NOTE_FILL } from "../../lib/colors";
 import type { NoteNode } from "../../lib/document";
 import { MIN_SIZE } from "../../lib/transform";
@@ -15,6 +16,7 @@ export function NoteItem({
   selected,
   draggable,
 }: NodeProps<NoteNode>) {
+  const t = useTranslate();
   const board = useBoard();
   return (
     <div className={styles.bounds}>
@@ -39,7 +41,7 @@ export function NoteItem({
           id={id}
           text={data.text}
           label="Note"
-          placeholder="Write a note"
+          placeholder={t("Write a note")}
           hint="Double-click to write"
           variant="note"
           style={data}

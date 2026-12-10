@@ -4,6 +4,7 @@ import { useId } from "react";
 import type { ReactNode } from "react";
 import { LIBRARY_SAVE_RADIUS_MAX } from "@/features/library/components/layouts/save-radius";
 import { useLibraryNav } from "@/features/library/state/library-chrome";
+import { useTranslate } from "@/shared/lib/i18n";
 import { destinationControls } from "@/shared/lib/library-nav";
 import { Fields } from "../fields";
 import {
@@ -43,11 +44,12 @@ function Control({ children }: { children: ReactNode }) {
 }
 
 function Layouts() {
+  const t = useTranslate();
   const view = useViewOptions();
   return (
     <ToggleGroup
       variant="pills"
-      aria-label="Layout"
+      aria-label={t("Layout")}
       className={styles.layouts}
       value={[view.layout]}
       onValueChange={([next]) => {
@@ -66,12 +68,13 @@ function Layouts() {
 }
 
 function Presets() {
+  const t = useTranslate();
   const view = useViewOptions();
   const title = useId();
   return (
     <Section label="Presets">
       <h3 id={title} className={styles.title}>
-        Presets
+        {t("Presets")}
       </h3>
       <ToggleGroup
         variant="pills"
@@ -94,6 +97,7 @@ function Presets() {
 }
 
 function SortBy() {
+  const t = useTranslate();
   const view = useViewOptions();
   const ascending = view.sortDir === "asc";
   return (
@@ -102,7 +106,7 @@ function SortBy() {
         icon
         size="xs"
         variant="ghost"
-        aria-label="Toggle Sort Direction"
+        aria-label={t("Toggle Sort Direction")}
         onClick={() => view.setSortDir(ascending ? "desc" : "asc")}
       >
         {ascending ? <IconAscendingSorting /> : <IconDescendingSorting />}
@@ -120,10 +124,11 @@ function SortBy() {
 }
 
 function CardOptions() {
+  const t = useTranslate();
   const view = useViewOptions();
   return (
     <Section label="Card Options">
-      <h3 className={styles.title}>Card Options</h3>
+      <h3 className={styles.title}>{t("Card Options")}</h3>
       <Row label="Shown Information">
         <Control>
           <Fields.Select
@@ -171,10 +176,11 @@ function CardOptions() {
 }
 
 function DisplayProperties() {
+  const t = useTranslate();
   const view = useViewOptions();
   return (
     <Section label="Display Properties">
-      <h3 className={styles.title}>Display Properties</h3>
+      <h3 className={styles.title}>{t("Display Properties")}</h3>
       {DETAILS.map((detail) => (
         <Row key={detail.value} label={detail.label}>
           <Switch.Root
@@ -189,6 +195,7 @@ function DisplayProperties() {
 }
 
 export function ViewOptions() {
+  const t = useTranslate();
   const view = useViewOptions();
   const controls = destinationControls(useLibraryNav());
   const list = view.layout === "list";
@@ -227,10 +234,10 @@ export function ViewOptions() {
       </Section>
       {controls.subfolders ? (
         <Section label="Folders">
-          <h3 className={styles.title}>Folders</h3>
+          <h3 className={styles.title}>{t("Folders")}</h3>
           <Row label="Show Subfolder Contents">
             <Switch.Root
-              aria-label="Show Subfolder Contents"
+              aria-label={t("Show Subfolder Contents")}
               checked={view.subfolders}
               onCheckedChange={view.setSubfolders}
             />

@@ -1,6 +1,7 @@
 import { cssVars } from "@pond/ui";
 import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FIGURE_EDGE, NOTE_FILL } from "../../lib/colors";
 import type { TopicNode } from "../../lib/document";
 import { MIN_SIZE } from "../../lib/transform";
@@ -15,6 +16,7 @@ export function TopicItem({
   selected,
   draggable,
 }: NodeProps<TopicNode>) {
+  const t = useTranslate();
   const board = useBoard();
   return (
     <div className={styles.bounds}>
@@ -42,7 +44,7 @@ export function TopicItem({
           id={id}
           text={data.text}
           label="Topic"
-          placeholder="Topic"
+          placeholder={t("Topic")}
           hint="Double-click to name"
           variant="topic"
           style={data}

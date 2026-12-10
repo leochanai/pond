@@ -8,6 +8,7 @@ import { Settings, Toggle, ToggleGroup } from "@pond/ui";
 import { useId } from "react";
 import { ThemePresetSelect } from "@/features/settings";
 import { useResolvedTheme } from "@/shared/hooks/use-resolved-theme";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Demo } from "../../demo";
 import { previewThemes } from "../../model";
 import type { Appearance, StepProps } from "../../model";
@@ -23,12 +24,13 @@ const LIGHT_PRESETS = lightPresets();
 const DARK_PRESETS = darkPresets();
 
 export function ThemeOptions({ choices, update }: StepProps) {
+  const t = useTranslate();
   const modeId = useId();
   return (
     <Settings.List className={styles.list}>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle id={modeId}>Mode</Settings.ItemTitle>
+          <Settings.ItemTitle id={modeId}>{t("Mode")}</Settings.ItemTitle>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <ToggleGroup
@@ -49,14 +51,14 @@ export function ThemeOptions({ choices, update }: StepProps) {
       </Settings.Item>
       <Settings.Item disabled={choices.appearance === "dark"}>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Light Theme</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Light Theme")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Used in light mode.
+            {t("Used in light mode.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <ThemePresetSelect
-            aria-label="Light Theme"
+            aria-label={t("Light Theme")}
             presets={LIGHT_PRESETS}
             value={choices.lightPreset}
             customDef={
@@ -74,14 +76,14 @@ export function ThemeOptions({ choices, update }: StepProps) {
       </Settings.Item>
       <Settings.Item disabled={choices.appearance === "light"}>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Dark Theme</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Dark Theme")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Used in dark mode.
+            {t("Used in dark mode.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <ThemePresetSelect
-            aria-label="Dark Theme"
+            aria-label={t("Dark Theme")}
             presets={DARK_PRESETS}
             value={choices.darkPreset}
             customDef={

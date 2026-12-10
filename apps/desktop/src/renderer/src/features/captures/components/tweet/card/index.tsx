@@ -5,6 +5,7 @@ import { MediaGrid } from "@/features/captures/components/tweet/card/media-grid"
 import { Metrics } from "@/features/captures/components/tweet/card/metrics";
 import { ParentPost } from "@/features/captures/components/tweet/card/parent";
 import { QuotedCard } from "@/features/captures/components/tweet/card/quoted-card";
+import { useTranslate } from "@/shared/lib/i18n";
 import { systemLocale } from "@/shared/lib/system-locale";
 import type { TweetCardData } from "./lib/data";
 import styles from "./styles.module.css";
@@ -33,6 +34,7 @@ export function TweetCard({
   data: TweetCardData;
   scheme?: Scheme;
 }) {
+  const t = useTranslate();
   const { author, text, media, metrics, quoted, card, publishedAt, isReply } =
     data;
   const timestamp = publishedAt ? formatTimestamp(publishedAt) : null;
@@ -45,7 +47,8 @@ export function TweetCard({
 
       {isReply && data.replyingTo && !data.replyTo ? (
         <p className={styles["reply-context"]}>
-          Replying to <span className={styles.entity}>@{data.replyingTo}</span>
+          {t("Replying to")}{" "}
+          <span className={styles.entity}>@{data.replyingTo}</span>
         </p>
       ) : null}
 

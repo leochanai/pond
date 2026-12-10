@@ -10,6 +10,7 @@ import type {
   Item,
   SectionConfig,
 } from "@/features/settings/lib/engine-types";
+import { useTranslateNode } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 
 export type {
@@ -184,6 +185,7 @@ function Group({
   binding: Binding;
   sectionId?: string;
 }) {
+  const tn = useTranslateNode();
   if (group.visible && !group.visible(binding.values)) return null;
 
   const items = (group.items ?? []).filter(
@@ -201,7 +203,7 @@ function Group({
       span={group.fullWidth ? "full" : undefined}
     >
       {group.title ? (
-        <Settings.SectionTitle>{group.title}</Settings.SectionTitle>
+        <Settings.SectionTitle>{tn(group.title)}</Settings.SectionTitle>
       ) : null}
       {items.length > 0 ? (
         <GroupItems items={items} binding={binding} sectionId={sectionId} />

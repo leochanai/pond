@@ -10,6 +10,7 @@ import {
 import type { OpenWithApp } from "@/features/saves/lib/menu";
 import type { Save } from "@/features/saves/types";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export function KebabMenu({
   save,
@@ -18,6 +19,7 @@ export function KebabMenu({
   save: Save;
   fileIndex?: number | null;
 }) {
+  const t = useTranslate();
   const [openWithApps, setOpenWithApps] = useState<Array<OpenWithApp>>([]);
 
   return (
@@ -43,7 +45,12 @@ export function KebabMenu({
         });
       }}
     >
-      <Menu.Trigger variant="ghost" size="sm" icon aria-label="Save Actions">
+      <Menu.Trigger
+        variant="ghost"
+        size="sm"
+        icon
+        aria-label={t("Save Actions")}
+      >
         <Ellipsis />
       </Menu.Trigger>
     </SpecMenu>

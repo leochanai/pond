@@ -15,6 +15,7 @@ import { openSave } from "@/features/saves/navigation";
 import { useSaveLookup } from "@/features/search";
 import { getAppRouter } from "@/shared/lib/app-router";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { ResultsList } from "./results-list";
 import { SearchField } from "./search-field";
@@ -269,6 +270,7 @@ export function CommandMenuHost({
   useLookup = useSaveLookup,
   onOpenSave = openSave,
 }: Partial<MenuProps> = {}) {
+  const t = useTranslate();
   const open = useCommandMenuOpen();
   const backRef = useRef<(() => boolean) | null>(null);
 
@@ -286,8 +288,10 @@ export function CommandMenuHost({
     >
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup className={styles.popup} aria-label="Search Pond">
-          <Dialog.Title className={styles["sr-only"]}>Search Pond</Dialog.Title>
+        <Dialog.Popup className={styles.popup} aria-label={t("Search Pond")}>
+          <Dialog.Title className={styles["sr-only"]}>
+            {t("Search Pond")}
+          </Dialog.Title>
           <CommandMenu
             backRef={backRef}
             useLookup={useLookup}

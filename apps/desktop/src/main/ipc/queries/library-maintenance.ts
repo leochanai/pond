@@ -31,6 +31,7 @@ import {
 } from "../../core/web-cache";
 import { closeDb, getDb } from "../../db";
 import { showDock } from "../../dock";
+import { tMain } from "../../lib/i18n";
 import { appDataRoot, libraryRoot, thumbnailCacheRoot } from "../../paths";
 import { runtimeControls } from "../../runtime";
 import { query } from "./params";
@@ -95,7 +96,7 @@ export const libraryMaintenanceQueries = {
     QueryResult<"library.exportDebugReport">
   > {
     const picked = await dialog.showSaveDialog({
-      title: "Export Debug Report",
+      title: tMain("Export Debug Report"),
       defaultPath: `Pond Debug Report ${new Date().toISOString().slice(0, 10)}.zip`,
       filters: [{ name: "ZIP Archive", extensions: ["zip"] }],
     });

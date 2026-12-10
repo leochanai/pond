@@ -3,6 +3,7 @@ import { isGroup } from "@pond/schema/filters/types";
 import type { Query } from "@pond/schema/filters/types";
 import { Button } from "@pond/ui";
 import { useId } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Predicate } from "../predicate";
 import { RuleSelect } from "../rule-select";
 import type { ConditionOptions, RuleChoices } from "../types";
@@ -26,6 +27,7 @@ export function Group({
   path,
   options,
 }: GroupProps) {
+  const t = useTranslate();
   const labelId = useId();
   const noun = options?.noun ?? "Rule";
   const editor = useRuleGroup(query, onChange, options?.fields?.[0]);
@@ -45,7 +47,7 @@ export function Group({
           ]}
           onChange={editor.setCombinator}
         />
-        <span>of the following are</span>
+        <span>{t("of the following are")}</span>
         <RuleSelect.Single
           value={query.not ? "false" : "true"}
           label={`${path} Truth`}
@@ -69,7 +71,7 @@ export function Group({
           </Button>
         ) : null}
         <Button variant="secondary" size="sm" onClick={editor.addGroup}>
-          Add {noun} Group
+          {t("Add")} {noun} {t("Group")}
         </Button>
         <Button
           icon
@@ -108,7 +110,8 @@ export function Group({
         ))}
         {query.rules.length === 0 ? (
           <p className={styles["no-value"]}>
-            All saves match. Add a {noun.toLowerCase()} to narrow the results.
+            {t("All saves match. Add a")} {noun.toLowerCase()}{" "}
+            {t("to narrow the results.")}
           </p>
         ) : null}
       </div>

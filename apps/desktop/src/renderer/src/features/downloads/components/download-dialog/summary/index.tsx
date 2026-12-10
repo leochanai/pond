@@ -1,5 +1,6 @@
 import { Button } from "@pond/ui";
 import { clsx as cn } from "clsx";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 type RootProps = React.ComponentPropsWithoutRef<"div">;
@@ -32,6 +33,7 @@ type DownloadProps = Omit<
 >;
 
 function Download({ className, ...props }: DownloadProps) {
+  const t = useTranslate();
   return (
     <Button
       type="button"
@@ -40,7 +42,7 @@ function Download({ className, ...props }: DownloadProps) {
       className={cn(styles.download, className)}
       {...props}
     >
-      Download
+      {t("Download")}
     </Button>
   );
 }

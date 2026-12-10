@@ -3,6 +3,7 @@ import type { AssistantChange } from "@shared/assistant";
 import { review, useReview } from "@/features/agent/state/review";
 import type { ReviewPerform } from "@/features/agent/state/review";
 import { useFolders } from "@/features/library";
+import { useTranslate } from "@/shared/lib/i18n";
 import { cardKeys } from "../card-keys";
 import { QuestionCard } from "../question-card";
 import { useSourceCovers } from "../save-preview";
@@ -83,6 +84,7 @@ function LibraryReview({
   busy: boolean;
   perform?: ReviewPerform;
 }) {
+  const t = useTranslate();
   const folderName = useFolderName();
   const pending = changes.filter((change) => change.status === "pending");
   const outcome = reviewOutcome(changes);
@@ -122,7 +124,7 @@ function LibraryReview({
                   void review.run(messageId, undoable, "undo", perform)
                 }
               >
-                Undo
+                {t("Undo")}
               </Button>
             ) : null
           }
@@ -143,6 +145,7 @@ function TrashPrompt({
   busy: boolean;
   perform?: ReviewPerform;
 }) {
+  const t = useTranslate();
   const pending = change.status === "pending";
   const emptied = change.status === "applied";
   const act = (action: "apply" | "dismiss") =>
@@ -164,9 +167,9 @@ function TrashPrompt({
     );
   }
   return (
-    <QuestionCard.Root aria-label="Empty Trash?" onKeyDown={onKeyDown}>
+    <QuestionCard.Root aria-label={t("Empty Trash?")} onKeyDown={onKeyDown}>
       <QuestionCard.Header
-        title="Empty Trash?"
+        title={t("Empty Trash?")}
         description="Every Save in Trash is deleted for good. You can't undo this."
       />
       <QuestionCard.Footer>
@@ -176,7 +179,7 @@ function TrashPrompt({
           disabled={busy}
           onClick={() => act("dismiss")}
         >
-          Keep Trash
+          {t("Keep Trash")}
         </Button>
         <Button
           size="sm"
@@ -184,7 +187,7 @@ function TrashPrompt({
           disabled={busy}
           onClick={() => act("apply")}
         >
-          Empty Trash
+          {t("Empty Trash")}
         </Button>
       </QuestionCard.Footer>
     </QuestionCard.Root>

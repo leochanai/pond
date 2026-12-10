@@ -11,6 +11,7 @@ import {
 } from "@/features/saves/navigation";
 import { useSave } from "@/features/saves/pool";
 import { TextViewer } from "@/features/saves/viewers";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export { useNoteDockMemory } from "./memory";
@@ -61,6 +62,7 @@ export function NoteDock() {
 }
 
 function Pane({ children }: { children: ReactNode }) {
+  const t = useTranslate();
   const paneId = useId();
   const [pane, setPane] = useState<HTMLElement | null>(null);
   const stored = useNoteDockWidth();
@@ -75,7 +77,7 @@ function Pane({ children }: { children: ReactNode }) {
       ref={setPane}
       id={paneId}
       className={styles.dock}
-      aria-label="Docked Note"
+      aria-label={t("Docked Note")}
       tabIndex={-1}
       data-note-dock=""
       style={

@@ -6,6 +6,7 @@ import {
 import { Button, Popover, Select, Toggle, Tooltip } from "@pond/ui";
 import { clsx as cn } from "clsx";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import type {
   TableColumnLayout,
   TableColumnSpec,
@@ -26,6 +27,7 @@ export function TableOptionsMenu<Id extends string>({
   onHiddenChange: (id: Id, hidden: boolean) => void;
   onSortChange: (sort: TableSort<Id> | null) => void;
 }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const hidden = new Set(layout.hidden);
   const hideable = columns.some((column) => column.id !== lockedId);
@@ -43,14 +45,14 @@ export function TableOptionsMenu<Id extends string>({
           icon
           size="sm"
           variant="ghost"
-          aria-label="Options"
+          aria-label={t("Options")}
         >
           <IconSliders />
         </Button>
       </Tooltip>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="end" sideOffset={8}>
-          <Popover.Popup className={styles.popup} aria-label="Options">
+          <Popover.Popup className={styles.popup} aria-label={t("Options")}>
             <Select.Root
               items={sortItems}
               value={layout.sort?.id ?? null}
@@ -64,14 +66,16 @@ export function TableOptionsMenu<Id extends string>({
               }}
             >
               <div className={cn(styles.section, styles.row)}>
-                <Select.Label className={styles.label}>Sort By</Select.Label>
+                <Select.Label className={styles.label}>
+                  {t("Sort By")}
+                </Select.Label>
                 <div className={styles.controls}>
                   <Button
                     icon
                     size="sm"
                     variant="secondary"
                     disabled={!layout.sort}
-                    aria-label="Toggle Sort Direction"
+                    aria-label={t("Toggle Sort Direction")}
                     onClick={() => {
                       if (!layout.sort) return;
                       onSortChange({
@@ -87,7 +91,9 @@ export function TableOptionsMenu<Id extends string>({
                     )}
                   </Button>
                   <Select.Trigger size="sm" className={styles.select}>
-                    <Select.Value placeholder="None">{sortLabel}</Select.Value>
+                    <Select.Value placeholder={t("None")}>
+                      {sortLabel}
+                    </Select.Value>
                   </Select.Trigger>
                 </div>
               </div>
@@ -104,7 +110,7 @@ export function TableOptionsMenu<Id extends string>({
                 <hr className={styles.separator} />
                 <fieldset className={cn(styles.section, styles.fieldset)}>
                   <legend className={cn(styles.label, styles.legend)}>
-                    Display Properties
+                    {t("Display Properties")}
                   </legend>
                   <div className={styles.properties}>
                     {columns

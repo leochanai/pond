@@ -2,6 +2,7 @@ import { IconFlame } from "@pond/icons";
 import { clsx as cn } from "clsx";
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Frame } from "../frame";
 import { frameAt, percentOf, rangeStyle } from "../lib/clip";
 import type { Clip } from "../lib/clip";
@@ -64,6 +65,7 @@ export function Timeline({
   style,
   ...props
 }: TimelineProps) {
+  const t = useTranslate();
   const ruler = useRef<HTMLDivElement>(null);
   const scrubbing = useRef(false);
   const [hover, setHover] = useState<number | null>(null);
@@ -175,7 +177,7 @@ export function Timeline({
               type="button"
               className={styles.segment}
               data-active={onReplay || undefined}
-              aria-label="Most Replayed"
+              aria-label={t("Most Replayed")}
               style={{
                 left: percentOf(clip, replay.start),
                 width: `calc(${percentOf(clip, replay.end)} - ${percentOf(clip, replay.start)})`,

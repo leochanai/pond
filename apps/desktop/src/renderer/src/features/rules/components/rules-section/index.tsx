@@ -19,6 +19,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RuleSelect } from "@/shared/components/conditions-editor";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { notify } from "@/shared/lib/toast";
 import { notifyUndoable } from "@/shared/lib/undo-toast";
@@ -58,6 +59,7 @@ function report(result: { ok: true } | { ok: false; error: string }): void {
 }
 
 export function RulesSection() {
+  const t = useTranslate();
   const { list, loaded, error } = useRuleList();
   const writes = useRuleWrites();
   const names = useRuleNames();
@@ -127,10 +129,11 @@ export function RulesSection() {
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Rules</Settings.Title>
+          <Settings.Title>{t("Rules")}</Settings.Title>
           <Settings.Description>
-            Organize new Saves automatically. Rules add folders, tags, and
-            marks, and never remove anything.
+            {t(
+              "Organize new Saves automatically. Rules add folders, tags, and marks, and never remove anything.",
+            )}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
@@ -143,15 +146,15 @@ export function RulesSection() {
             <Magnifier size={12} />
           </Input.Icon>
           <Input.Field
-            aria-label="Search Rules"
-            placeholder="Search…"
+            aria-label={t("Search Rules")}
+            placeholder={t("Search…")}
             spellCheck={false}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </Input.Root>
         <ToggleGroup
-          aria-label="Show Rules"
+          aria-label={t("Show Rules")}
           value={[filter]}
           onValueChange={(next) => {
             const value = FILTERS.find((item) => item.value === next[0]);
@@ -181,20 +184,20 @@ export function RulesSection() {
           size="sm"
           onClick={() => setEditing({ rule: null, initial: emptyRule() })}
         >
-          New Rule
+          {t("New Rule")}
         </Button>
       </div>
 
       {error ? (
         <p role="alert" className={styles.empty}>
-          Rules couldn’t be read.
+          {t("Rules couldn’t be read.")}
         </p>
       ) : loaded && !list.rules.length ? (
         <div className={styles.starters}>
           <p className={styles.empty}>
-            A Rule files new Saves for you: when a Save arrives and matches its
-            conditions, Pond adds it to folders and tags. Start from one of
-            these, or make your own.
+            {t(
+              "A Rule files new Saves for you: when a Save arrives and matches its conditions, Pond adds it to folders and tags. Start from one of these, or make your own.",
+            )}
           </p>
           <div className={styles["starter-list"]}>
             {RULE_STARTERS.map((starter) => (
@@ -241,7 +244,7 @@ export function RulesSection() {
             ))}
           </AnimatePresence>
           {list.rules.length && !visible.length ? (
-            <p className={styles.empty}>No Rules match.</p>
+            <p className={styles.empty}>{t("No Rules match.")}</p>
           ) : null}
         </Settings.List>
       )}
@@ -258,10 +261,13 @@ export function RulesSection() {
       {list.autoTags.length ? (
         <Settings.Section>
           <Settings.SectionDetails>
-            <Settings.SectionTitle>Folder Auto-Tags</Settings.SectionTitle>
+            <Settings.SectionTitle>
+              {t("Folder Auto-Tags")}
+            </Settings.SectionTitle>
             <Settings.SectionDescription>
-              Tags a folder adds to every Save that enters it. Edit them from
-              the folder.
+              {t(
+                "Tags a folder adds to every Save that enters it. Edit them from the folder.",
+              )}
             </Settings.SectionDescription>
           </Settings.SectionDetails>
           <Settings.List>
@@ -272,7 +278,7 @@ export function RulesSection() {
                     {names.folder(entry.folderId) ?? "Folder"}
                   </Settings.ItemTitle>
                   <Settings.ItemDescription>
-                    Tags {joinList(entry.tags)}
+                    {t("Tags")} {joinList(entry.tags)}
                   </Settings.ItemDescription>
                 </Settings.ItemDetails>
               </Settings.Item>
@@ -318,6 +324,7 @@ function RuleRow({
   onActivity: () => void;
   onDelete: () => void;
 }) {
+  const t = useTranslate();
   const { rule, stats } = entry;
   const warn =
     entry.missingFolderIds.length > 0 ||
@@ -355,17 +362,17 @@ function RuleRow({
               <Menu.Popup>
                 <Menu.List>
                   <Menu.Item onClick={onEdit}>
-                    <Menu.ItemLabel>Edit and Test</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Edit and Test")}</Menu.ItemLabel>
                   </Menu.Item>
                   <Menu.Item onClick={() => void onDuplicate()}>
-                    <Menu.ItemLabel>Duplicate</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Duplicate")}</Menu.ItemLabel>
                   </Menu.Item>
                   <Menu.Item onClick={onActivity}>
-                    <Menu.ItemLabel>Activity</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Activity")}</Menu.ItemLabel>
                   </Menu.Item>
                   <Menu.Separator />
                   <Menu.Item onClick={onDelete}>
-                    <Menu.ItemLabel>Delete</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Delete")}</Menu.ItemLabel>
                   </Menu.Item>
                 </Menu.List>
               </Menu.Popup>
@@ -383,6 +390,7 @@ function RuleRow({
 }
 
 function ApplyProgress({ rules }: { rules: ReadonlyArray<RuleSummary> }) {
+  const t = useTranslate();
   const state = useApplyState();
   const watching = useRef(false);
   const nameOf = (ruleId: string) =>
@@ -411,14 +419,15 @@ function ApplyProgress({ rules }: { rules: ReadonlyArray<RuleSummary> }) {
   return (
     <div className={styles.progress} role="status" aria-live="polite">
       <span>
-        Applying “{nameOf(state.ruleId)}” · {state.done} of {state.total}
+        {t("Applying “")}
+        {nameOf(state.ruleId)}” · {state.done} {t("of")} {state.total}
       </span>
       <Button
         size="sm"
         variant="secondary"
         onClick={() => void window.pond.query("rules.cancelApply", {})}
       >
-        Stop
+        {t("Stop")}
       </Button>
     </div>
   );

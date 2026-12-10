@@ -45,6 +45,7 @@ import {
 } from "@/features/settings/lib/file-ring-items";
 import { createSortableAnnouncements } from "@/shared/lib/dnd-kit";
 import { FolderIcon } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
@@ -154,6 +155,7 @@ function AddItemMenu({
   disabled: boolean;
   onAdd: (item: FileRingItem) => void;
 }) {
+  const t = useTranslate();
   const [folderViews] = usePrefs("folderViews");
   const actions = FILE_RING_ACTIONS.flatMap((action) => {
     const item: FileRingItem = { kind: "action", action };
@@ -174,7 +176,7 @@ function AddItemMenu({
         size="sm"
         disabled={disabled || full || (!actions.length && !addable.length)}
       >
-        Add Item
+        {t("Add Item")}
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="start">
@@ -182,7 +184,7 @@ function AddItemMenu({
             <Menu.List>
               {actions.length ? (
                 <Menu.Group>
-                  <Menu.GroupLabel>Actions</Menu.GroupLabel>
+                  <Menu.GroupLabel>{t("Actions")}</Menu.GroupLabel>
                   {actions.map(({ action, item }) => {
                     const { label, Icon } = RING_ACTIONS[action];
                     return (
@@ -199,7 +201,7 @@ function AddItemMenu({
               {actions.length && addable.length ? <Menu.Separator /> : null}
               {addable.length ? (
                 <Menu.Group>
-                  <Menu.GroupLabel>Folders</Menu.GroupLabel>
+                  <Menu.GroupLabel>{t("Folders")}</Menu.GroupLabel>
                   {addable.map(({ folder, item }) => (
                     <Menu.Item key={folder.id} onClick={() => onAdd(item)}>
                       <Menu.ItemIcon>
@@ -228,6 +230,7 @@ function FileRingDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useTranslate();
   const [, patch, loaded] = usePrefs("fileRing");
   const [folderViews] = usePrefs("folderViews");
   const { items, customized, folders } = useFileRingItems();
@@ -290,7 +293,7 @@ function FileRingDialog({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Customize Ring</Dialog.Title>
+            <Dialog.Title>{t("Customize Ring")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Content className={styles.content}>
             <Dialog.Description>
@@ -315,7 +318,7 @@ function FileRingDialog({
                   items={ids}
                   strategy={verticalListSortingStrategy}
                 >
-                  <ol className={styles.list} aria-label="Ring Items">
+                  <ol className={styles.list} aria-label={t("Ring Items")}>
                     {order.map((item, index) => (
                       <SortableRow
                         key={fileRingItemKey(item)}
@@ -347,9 +350,9 @@ function FileRingDialog({
                     </EmptyPreview.Row>
                   </EmptyPreview.Root>
                 </Empty.Media>
-                <Empty.Title>No Ring Items</Empty.Title>
+                <Empty.Title>{t("No Ring Items")}</Empty.Title>
                 <Empty.Description>
-                  Add a folder or action to file into while you drag.
+                  {t("Add a folder or action to file into while you drag.")}
                 </Empty.Description>
               </Empty.Root>
             )}
@@ -361,7 +364,7 @@ function FileRingDialog({
                 onAdd={(item) => save(addRingItem(order, item))}
               />
               <span className={styles.capacity}>
-                {order.length} of {FILE_RING_CAPACITY}
+                {order.length} {t("of")} {FILE_RING_CAPACITY}
               </span>
             </div>
           </Dialog.Content>
@@ -371,10 +374,10 @@ function FileRingDialog({
               disabled={!loaded || !customized}
               onClick={() => void patch({ items: null })}
             >
-              Reset
+              {t("Reset")}
             </Button>
             <Button variant="secondary" onClick={() => onOpenChange(false)}>
-              Done
+              {t("Done")}
             </Button>
           </Dialog.Footer>
         </Dialog.Popup>
@@ -384,14 +387,15 @@ function FileRingDialog({
 }
 
 export function FileRingSetting() {
+  const t = useTranslate();
   const [, , loaded] = usePrefs("fileRing");
   const [customizing, setCustomizing] = useState(false);
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Ring Items</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Ring Items")}</Settings.ItemTitle>
         <Settings.ItemDescription>
-          Choose the folders and actions in the ring, and their order.
+          {t("Choose the folders and actions in the ring, and their order.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>
@@ -401,7 +405,7 @@ export function FileRingSetting() {
           disabled={!loaded}
           onClick={() => setCustomizing(true)}
         >
-          Customize
+          {t("Customize")}
         </Button>
       </Settings.ItemControl>
       <FileRingDialog open={customizing} onOpenChange={setCustomizing} />

@@ -12,6 +12,7 @@ import { importPondPackage } from "../../core/pond-package";
 import { rememberSaveDrag } from "../../core/save-drag-session";
 import { runTransferJob } from "../../core/transfer-jobs";
 import { copySaveSelectionToLibrary } from "../../core/transfer-operations";
+import { tMain } from "../../lib/i18n";
 import { libraryRoot } from "../../paths";
 import { resolveSaveDragFiles } from "../helpers";
 import { pickImportPaths } from "./import-picker";
@@ -34,8 +35,8 @@ export const savesImportTransferQueries = {
     QueryResult<"saves.importEaglePackage">
   > {
     const picked = await dialog.showOpenDialog({
-      title: "Import Eagle Package",
-      buttonLabel: "Import",
+      title: tMain("Import Eagle Package"),
+      buttonLabel: tMain("Import"),
       properties: ["openDirectory", "openFile"],
     });
     if (picked.canceled || !picked.filePaths[0]) {
@@ -70,8 +71,8 @@ export const savesImportTransferQueries = {
     z.object({ ids: StringListParam }),
     async ({ ids }): Promise<QueryResult<"saves.copyToLibrary">> => {
       const picked = await dialog.showOpenDialog({
-        title: "Copy to Library",
-        buttonLabel: "Copy",
+        title: tMain("Copy to Library"),
+        buttonLabel: tMain("Copy"),
         properties: ["openDirectory", "openFile"],
       });
       const target = picked.filePaths[0];
@@ -103,8 +104,8 @@ export const savesImportTransferQueries = {
     z.object({}),
     async (): Promise<QueryResult<"saves.importPackage">> => {
       const picked = await dialog.showOpenDialog({
-        title: "Import Pond Package",
-        buttonLabel: "Import",
+        title: tMain("Import Pond Package"),
+        buttonLabel: tMain("Import"),
         properties: ["openDirectory", "openFile"],
       });
       if (picked.canceled || !picked.filePaths[0]) {

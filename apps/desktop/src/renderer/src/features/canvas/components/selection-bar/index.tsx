@@ -11,6 +11,7 @@ import type { MenuItemSpec } from "@pond/ui";
 import type { CanvasColor } from "@shared/canvas-contracts";
 import { NodeToolbar, Position } from "@xyflow/react";
 import type { ReactElement } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { CanvasNode } from "../../lib/document";
 import { AddSaves } from "../add-saves";
 import { Bar } from "../bar";
@@ -103,6 +104,7 @@ export function SelectionBar({
   onDuplicate,
   onDelete,
 }: SelectionBarProps) {
+  const t = useTranslate();
   const colors = nodes.flatMap((node) =>
     node.type === "save" || node.type === "text" || node.type === "code"
       ? []
@@ -118,7 +120,7 @@ export function SelectionBar({
     >
       <Bar.Root hidden={hidden}>
         {lead.length || colors.length ? (
-          <Bar.Group aria-label="Kind">
+          <Bar.Group aria-label={t("Kind")}>
             {lead.map((control) => (
               <Control key={control.label} control={control} />
             ))}
@@ -128,13 +130,13 @@ export function SelectionBar({
           </Bar.Group>
         ) : null}
         {style.length ? (
-          <Bar.Group aria-label="Style">
+          <Bar.Group aria-label={t("Style")}>
             {style.map((control) => (
               <Control key={control.label} control={control} />
             ))}
           </Bar.Group>
         ) : null}
-        <Bar.Group aria-label="Actions">
+        <Bar.Group aria-label={t("Actions")}>
           {canOpen ? (
             <Bar.Action label="Open Save" shortcut={["↵"]} onClick={onOpen}>
               <IconArrowUpRight />
@@ -156,7 +158,7 @@ export function SelectionBar({
                 size="xs"
                 variant="ghost"
                 rounding="full"
-                aria-label="Replace Save"
+                aria-label={t("Replace Save")}
               >
                 <IconImage />
               </Button>

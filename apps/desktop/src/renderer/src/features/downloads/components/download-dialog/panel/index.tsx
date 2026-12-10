@@ -1,5 +1,6 @@
 import { downloadDialog } from "@/features/downloads/state/download-dialog";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { DownloadOptions } from "../export-options";
 import {
   COMPRESSION_FACTOR,
@@ -20,6 +21,7 @@ interface PanelProps {
 
 /** Every download option beside the editor, with Download at the foot. */
 export function Panel({ clip, initialSettings }: PanelProps) {
+  const t = useTranslate();
   const settings = useExportSettings(initialSettings);
   const folder = useExportFolder();
   const mode = clip.request.mode;
@@ -71,7 +73,9 @@ export function Panel({ clip, initialSettings }: PanelProps) {
       <Summary.Foot>
         <Summary.Download onClick={submit} />
         {size ? (
-          <span className={styles.estimate}>About {formatBytes(size)}</span>
+          <span className={styles.estimate}>
+            {t("About")} {formatBytes(size)}
+          </span>
         ) : null}
       </Summary.Foot>
     </Summary.Root>

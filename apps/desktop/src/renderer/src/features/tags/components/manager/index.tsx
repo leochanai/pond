@@ -12,6 +12,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useMemo, useRef } from "react";
 import { useTagCreation } from "@/features/tags/hooks/use-tag-creation";
 import { MatchesEmpty } from "@/shared/components/matches-empty";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import { useTagsData } from "../../hooks/use-tag-manager";
 import { TagsBulkActionBar } from "./bulk-actions";
@@ -24,6 +25,7 @@ import type { TagsRowData } from "./lib/types";
 import styles from "./styles.module.css";
 
 export function TagsSection() {
+  const t = useTranslate();
   const {
     q,
     setQ,
@@ -84,9 +86,9 @@ export function TagsSection() {
       <Settings.Page>
         <Settings.Header>
           <Settings.HeaderText>
-            <Settings.Title>Tags</Settings.Title>
+            <Settings.Title>{t("Tags")}</Settings.Title>
             <Settings.Description>
-              Organize saves with tags and groups.
+              {t("Organize saves with tags and groups.")}
             </Settings.Description>
           </Settings.HeaderText>
         </Settings.Header>
@@ -101,16 +103,16 @@ export function TagsSection() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 spellCheck={false}
-                placeholder="Search…"
+                placeholder={t("Search…")}
               />
             </Input.Root>
             <div className={styles.spacer} />
             <Button variant="secondary" onClick={() => startCreate("group")}>
-              New Group
+              {t("New Group")}
             </Button>
             {hasList ? (
               <Button variant="secondary" onClick={() => startCreate("tag")}>
-                New Tag
+                {t("New Tag")}
               </Button>
             ) : null}
           </DataTable.Toolbar>
@@ -175,9 +177,9 @@ export function TagsSection() {
                     </EmptyPreview.Row>
                   </EmptyPreview.Root>
                 </Empty.Media>
-                <Empty.Title>No Tags Yet</Empty.Title>
+                <Empty.Title>{t("No Tags Yet")}</Empty.Title>
                 <Empty.Description>
-                  Create your first tag to start organizing your library.
+                  {t("Create your first tag to start organizing your library.")}
                 </Empty.Description>
                 <Empty.Action>
                   <Button
@@ -185,7 +187,7 @@ export function TagsSection() {
                     size="sm"
                     onClick={() => startCreate("tag")}
                   >
-                    New Tag
+                    {t("New Tag")}
                   </Button>
                 </Empty.Action>
               </Empty.Root>

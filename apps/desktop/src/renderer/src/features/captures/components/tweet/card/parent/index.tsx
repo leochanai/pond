@@ -3,9 +3,11 @@ import { Body } from "@/features/captures/components/tweet/card/body";
 import { Avatar } from "@/features/captures/components/tweet/card/header";
 import type { TweetCardData } from "@/features/captures/components/tweet/card/lib/data";
 import { MediaGrid } from "@/features/captures/components/tweet/card/media-grid";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ParentPost({ data }: { data: TweetCardData }) {
+  const t = useTranslate();
   const { author, text, media } = data;
   return (
     <div className={styles.parent}>
@@ -21,7 +23,7 @@ export function ParentPost({ data }: { data: TweetCardData }) {
               <IconTweetVerified
                 className={styles.verified}
                 size={18}
-                title="Verified"
+                title={t("Verified")}
               />
             ) : null}
           </span>

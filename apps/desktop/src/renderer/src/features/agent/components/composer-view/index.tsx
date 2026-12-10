@@ -8,6 +8,7 @@ import type {
   ComponentPropsWithoutRef,
   ReactNode,
 } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const GLYPH_EASE = { duration: 0.3, ease: [0.22, 1, 0.36, 1] } as const;
@@ -86,6 +87,7 @@ export function ComposerView({
   empty?: boolean;
   onStop?: () => void;
 }) {
+  const t = useTranslate();
   const reduced = useReducedMotionConfig();
   return (
     <Tooltip.Provider>
@@ -94,7 +96,7 @@ export function ComposerView({
         <div className={styles.field}>
           {editor ?? (
             <Input
-              aria-label="Message"
+              aria-label={t("Message")}
               placeholder={placeholder}
               {...inputProps}
             />

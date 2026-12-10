@@ -1,5 +1,6 @@
 import { Toast } from "@pond/ui";
 import type { ReactNode } from "react";
+import { translateNow } from "@/shared/lib/i18n";
 
 export const TOAST_TIMEOUT_MS = 2500;
 
@@ -59,13 +60,15 @@ function toastOptions(
     data: {
       progress: options.progress,
       status: options.status,
-      action: options.action,
+      action: options.action
+        ? { ...options.action, label: translateNow(options.action.label) }
+        : undefined,
     },
     id: options.id,
-    title: options.title,
+    title: translateNow(options.title),
   };
   if (options.description !== undefined) {
-    toast.description = options.description;
+    toast.description = translateNow(options.description);
   }
   if (options.timeout !== undefined) {
     toast.timeout = options.timeout;
@@ -120,8 +123,8 @@ function askToast(
   const { title, description, onClose, ...data } = options;
   return {
     id,
-    title,
-    description,
+    title: translateNow(title),
+    description: translateNow(description),
     timeout: 0,
     onClose,
     data: {
@@ -129,8 +132,8 @@ function askToast(
       tone: data.tone,
       note: data.note,
       ask: {
-        cancel: data.cancel,
-        confirm: data.confirm,
+        cancel: translateNow(data.cancel),
+        confirm: translateNow(data.confirm),
         onConfirm: data.onConfirm,
       },
     },

@@ -11,6 +11,7 @@ import type {
 } from "@shared/fish-mcp-contracts";
 import { useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 type Transport = FishMcpServerConfig["transport"];
@@ -42,6 +43,7 @@ function secretProblem(rows: Array<SecretRow>): string | null {
 }
 
 export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
+  const t = useTranslate();
   const stdio = initial?.transport === "stdio" ? initial : undefined;
   const saved = new Set(initial?.secretNames ?? []);
   const [name, setName] = useState(initial?.name ?? "");
@@ -163,13 +165,13 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
             </Dialog.Header>
             <Dialog.Content className={styles.content}>
               <Field.Root invalid={nameError !== null}>
-                <Field.Label>Name</Field.Label>
+                <Field.Label>{t("Name")}</Field.Label>
                 <Input.Root size="md">
                   <Field.Control
                     render={<Input.Field />}
                     value={name}
                     onValueChange={setName}
-                    placeholder="github"
+                    placeholder={t("github")}
                     maxLength={32}
                     disabled={busy}
                     autoFocus
@@ -180,7 +182,7 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
                 </Field.Error>
               </Field.Root>
               <ToggleGroup
-                aria-label="Type"
+                aria-label={t("Type")}
                 value={[transport]}
                 onValueChange={(values) => {
                   const next = values[0];
@@ -188,46 +190,46 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
                 }}
               >
                 <Toggle type="button" size="sm" value="stdio">
-                  Command
+                  {t("Command")}
                 </Toggle>
                 <Toggle type="button" size="sm" value="http">
-                  URL
+                  {t("URL")}
                 </Toggle>
               </ToggleGroup>
               {transport === "stdio" ? (
                 <>
                   <Field.Root>
-                    <Field.Label>Command</Field.Label>
+                    <Field.Label>{t("Command")}</Field.Label>
                     <Input.Root size="md">
                       <Field.Control
                         render={<Input.Field />}
                         value={command}
                         onValueChange={setCommand}
-                        placeholder="npx"
+                        placeholder={t("npx")}
                         disabled={busy}
                       />
                     </Input.Root>
                   </Field.Root>
                   <Field.Root>
-                    <Field.Label>Arguments</Field.Label>
+                    <Field.Label>{t("Arguments")}</Field.Label>
                     <Input.Root size="md">
                       <Field.Control
                         render={<Input.Textarea rows={3} />}
                         value={args}
                         onValueChange={setArgs}
-                        placeholder="One per line"
+                        placeholder={t("One per line")}
                         disabled={busy}
                       />
                     </Input.Root>
                   </Field.Root>
                   <Field.Root>
-                    <Field.Label>Working Folder</Field.Label>
+                    <Field.Label>{t("Working Folder")}</Field.Label>
                     <Input.Root size="md">
                       <Field.Control
                         render={<Input.Field />}
                         value={cwd}
                         onValueChange={setCwd}
-                        placeholder="Optional"
+                        placeholder={t("Optional")}
                         disabled={busy}
                       />
                     </Input.Root>
@@ -235,7 +237,7 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
                 </>
               ) : (
                 <Field.Root>
-                  <Field.Label>URL</Field.Label>
+                  <Field.Label>{t("URL")}</Field.Label>
                   <Input.Root size="md">
                     <Field.Control
                       render={<Input.Field />}
@@ -249,12 +251,12 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
                 </Field.Root>
               )}
               <fieldset className={styles.secrets} disabled={busy}>
-                <legend className={styles.legend}>Secrets</legend>
+                <legend className={styles.legend}>{t("Secrets")}</legend>
                 {secrets.map((row) => (
                   <div key={row.key} className={styles.secret}>
                     <Input.Root size="md">
                       <Input.Field
-                        aria-label="Secret name"
+                        aria-label={t("Secret name")}
                         value={row.name}
                         onValueChange={(value) =>
                           editSecret(row.key, { name: value })
@@ -303,12 +305,13 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
                     }
                   >
                     <IconPlus size={12} />
-                    Add Secret
+                    {t("Add Secret")}
                   </Button>
                 </span>
                 <Dialog.Description>
-                  Pond keeps these in your keychain. Commands get them as
-                  environment variables, URLs as headers.
+                  {t(
+                    "Pond keeps these in your keychain. Commands get them as environment variables, URLs as headers.",
+                  )}
                 </Dialog.Description>
               </fieldset>
               {error ? (
@@ -320,7 +323,7 @@ export function ServerDialog({ initial, onClose, onSaved }: ServerDialogProps) {
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Dialog.Confirm type="submit" loading={busy}>
-                Save
+                {t("Save")}
               </Dialog.Confirm>
             </Dialog.Footer>
           </form>

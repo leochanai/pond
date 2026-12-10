@@ -1,5 +1,6 @@
 import { Button, Field, Input, Popover } from "@pond/ui";
 import { useRef, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function SavePreset({
@@ -11,6 +12,7 @@ export function SavePreset({
   disabled: boolean;
   onSave: (name: string) => Promise<void>;
 }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(initialName);
   const [invalid, setInvalid] = useState(false);
@@ -46,7 +48,7 @@ export function SavePreset({
       }}
     >
       <Popover.Trigger render={<Button variant="ghost" disabled={disabled} />}>
-        Save Preset
+        {t("Save Preset")}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="top" align="start">
@@ -60,7 +62,7 @@ export function SavePreset({
               }}
             >
               <Field.Root invalid={invalid || undefined}>
-                <Field.Label>Preset Name</Field.Label>
+                <Field.Label>{t("Preset Name")}</Field.Label>
                 <Input.Root size="md">
                   <Input.Field
                     ref={field}
@@ -73,15 +75,17 @@ export function SavePreset({
                   />
                 </Input.Root>
                 {invalid ? (
-                  <Field.Error match>Name the preset to save it.</Field.Error>
+                  <Field.Error match>
+                    {t("Name the preset to save it.")}
+                  </Field.Error>
                 ) : (
                   <Field.Description>
-                    Reuse these settings the next time you export.
+                    {t("Reuse these settings the next time you export.")}
                   </Field.Description>
                 )}
               </Field.Root>
               <Button type="submit" size="sm" loading={busy}>
-                Save
+                {t("Save")}
               </Button>
             </form>
           </Popover.Popup>

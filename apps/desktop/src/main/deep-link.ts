@@ -4,6 +4,7 @@ import log from "electron-log/main.js";
 import { IPC } from "../shared/constants";
 import { linkMatchesLibrary } from "../shared/library-links";
 import { handleSaveLink, parseSaveLink } from "./deep-link-save";
+import { tMain } from "./lib/i18n";
 import { libraryId } from "./paths";
 
 let pendingDeepLink: string | null = null;
@@ -46,10 +47,11 @@ export function handleDeepLink(
       if (!linkMatchesLibrary(parsed, libraryId())) {
         void dialog.showMessageBox({
           type: "info",
-          title: "Open the linked library",
-          message: "This link belongs to another Pond library.",
-          detail:
+          title: tMain("Open the linked library"),
+          message: tMain("This link belongs to another Pond library."),
+          detail: tMain(
             "Open its library from Recent Libraries, then open this link again. The current library has not changed.",
+          ),
           buttons: ["OK"],
         });
         return;

@@ -1,5 +1,6 @@
 import { Checkbox, Field, Input, Select } from "@pond/ui";
 import { useId } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function numberInRange(
@@ -73,6 +74,7 @@ function LosslessField({
   disabled: boolean;
   onChange: (checked: boolean) => void;
 }) {
+  const t = useTranslate();
   const id = useId();
   return (
     <div className={styles.check}>
@@ -84,7 +86,7 @@ function LosslessField({
       >
         <Checkbox.Indicator />
       </Checkbox.Root>
-      <label htmlFor={id}>Lossless</label>
+      <label htmlFor={id}>{t("Lossless")}</label>
     </div>
   );
 }

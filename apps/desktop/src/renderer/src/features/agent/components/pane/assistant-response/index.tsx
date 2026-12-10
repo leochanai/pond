@@ -3,6 +3,7 @@ import { Children, createContext, isValidElement, useContext } from "react";
 import type { ReactNode } from "react";
 import { defaultRemarkPlugins, Streamdown } from "streamdown";
 import type { AnimateOptions, Components } from "streamdown";
+import { translateNow } from "@/shared/lib/i18n";
 import { CodeBlock } from "../../code-block";
 import { parseSaveMentionHref, SaveMentionChip } from "../../composer/mention";
 import { remarkSaveCitations } from "../remark-save-citations";
@@ -118,7 +119,7 @@ const responseComponents: Components = {
       data-scroll-fade="horizontal"
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users need to scroll wide tables in the side pane
       tabIndex={0}
-      aria-label="Response table"
+      aria-label={translateNow("Response table")}
     >
       <table>{children}</table>
     </section>

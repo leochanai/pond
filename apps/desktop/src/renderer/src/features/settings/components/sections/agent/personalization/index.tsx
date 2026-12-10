@@ -1,5 +1,6 @@
 import { Input, Settings } from "@pond/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { savePrefsSection, usePrefs } from "@/shared/state/prefs";
 import type { AgentPrefs } from "../types";
 import styles from "./styles.module.css";
@@ -7,14 +8,15 @@ import styles from "./styles.module.css";
 type Personalization = Pick<AgentPrefs, "userProfile" | "responseInstructions">;
 
 export function PersonalizationSection() {
+  const t = useTranslate();
   const [agent, , loaded] = usePrefs("agent");
   return (
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Personalization</Settings.Title>
+          <Settings.Title>{t("Personalization")}</Settings.Title>
           <Settings.Description>
-            Give your fish context about you and how you like replies.
+            {t("Give your fish context about you and how you like replies.")}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
@@ -24,7 +26,7 @@ export function PersonalizationSection() {
           onSave={(patch) => savePrefsSection("agent", patch)}
         />
       ) : (
-        <p role="status">Loading personalization</p>
+        <p role="status">{t("Loading personalization")}</p>
       )}
     </Settings.Page>
   );
@@ -83,6 +85,7 @@ export function PersonalizationForm({
   value: Personalization;
   onSave: (patch: Personalization) => Promise<void>;
 }) {
+  const t = useTranslate();
   const [profile, setProfile] = useState(value.userProfile ?? "");
   const [instructions, setInstructions] = useState(
     value.responseInstructions ?? "",
@@ -141,9 +144,9 @@ export function PersonalizationForm({
     <div className={styles.form}>
       <GuidanceField
         id="agent-profile"
-        title="About You"
+        title={t("About You")}
         description="Share your interests, work, or context you want your fish to know."
-        placeholder="Your role, interests, and other context"
+        placeholder={t("Your role, interests, and other context")}
         value={profile}
         onValueChange={(text) => {
           setProfile(text);
@@ -154,9 +157,9 @@ export function PersonalizationForm({
       />
       <GuidanceField
         id="agent-instructions"
-        title="Response Instructions"
+        title={t("Response Instructions")}
         description="Set your preferred tone, language, and level of detail."
-        placeholder="Tone, language, and level of detail"
+        placeholder={t("Tone, language, and level of detail")}
         value={instructions}
         onValueChange={(text) => {
           setInstructions(text);

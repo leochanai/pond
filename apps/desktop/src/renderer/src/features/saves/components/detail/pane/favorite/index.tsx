@@ -3,6 +3,7 @@ import { Button, Tooltip } from "@pond/ui";
 import { toggleFavorite } from "@/features/saves/lib/triage";
 import type { Save } from "@/features/saves/types";
 import { ShortcutKeys } from "@/shared/components/shortcut-keys";
+import { useTranslate } from "@/shared/lib/i18n";
 
 /** A click toggles without taking focus, so the list or grid that had it keeps its arrow keys. */
 function keepFocus(event: React.MouseEvent) {
@@ -10,6 +11,7 @@ function keepFocus(event: React.MouseEvent) {
 }
 
 export function FavoriteButton({ saves }: { saves: ReadonlyArray<Save> }) {
+  const t = useTranslate();
   const favorited =
     saves.length > 0 && saves.every((save) => save.favorite === true);
   return (
@@ -22,7 +24,7 @@ export function FavoriteButton({ saves }: { saves: ReadonlyArray<Save> }) {
         icon
         size="xs"
         variant="ghost"
-        aria-label="Favorite"
+        aria-label={t("Favorite")}
         aria-pressed={favorited}
         disabled={saves.length === 0}
         onMouseDown={keepFocus}

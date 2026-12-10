@@ -10,6 +10,7 @@ import { useAccounts } from "@/features/sources/hooks/use-accounts";
 import { startConnect } from "@/features/sources/lib/create";
 import { sourceFlow } from "@/features/sources/state/source-flow";
 import { useWatchSource, watchFlow } from "@/features/sources/state/watch-flow";
+import { useTranslate } from "@/shared/lib/i18n";
 import { WatchTargetField } from "../target-field";
 import { watchInputSource } from "./input-source";
 import { watchTargets } from "./targets";
@@ -193,6 +194,7 @@ export function WatchTargetRoot({ children }: { children: ReactNode }) {
 }
 
 export function WatchTargetSection() {
+  const t = useTranslate();
   const {
     source,
     label,
@@ -245,7 +247,7 @@ export function WatchTargetSection() {
             ? "Paste an RSS or Atom feed URL."
             : `Enter a handle or paste a ${label} link.`}
           <br />
-          Pond adds new posts to your Library.
+          {t("Pond adds new posts to your Library.")}
         </p>
       </div>
       <div className={styles.field}>
@@ -264,7 +266,7 @@ export function WatchTargetSection() {
         ) : null}
       </div>
       <div className={styles.details}>
-        <p className={styles.heading}>You can watch</p>
+        <p className={styles.heading}>{t("You can watch")}</p>
         <ul className={styles.list}>
           {kinds.map((kind) => (
             <li key={kind.label} className={styles.kind}>
@@ -277,14 +279,16 @@ export function WatchTargetSection() {
       </div>
       {needsSession ? (
         <div className={styles.notice}>
-          <p className={styles.text}>Watching needs your {label} account.</p>
+          <p className={styles.text}>
+            {t("Watching needs your")} {label} {t("account.")}
+          </p>
           <Button
             type="button"
             size="sm"
             variant="secondary"
             onClick={() => void startConnect(source)}
           >
-            Connect
+            {t("Connect")}
           </Button>
         </div>
       ) : null}
@@ -293,6 +297,7 @@ export function WatchTargetSection() {
 }
 
 export function WatchTargetSubmit() {
+  const t = useTranslate();
   const { busy, canSubmit } = useWatchTarget();
   return (
     <Dialog.Confirm
@@ -301,7 +306,7 @@ export function WatchTargetSubmit() {
       loading={busy}
       disabled={!canSubmit}
     >
-      Watch
+      {t("Watch")}
     </Dialog.Confirm>
   );
 }

@@ -4,6 +4,7 @@ import { clsx as cn } from "clsx";
 import { useState } from "react";
 import { openSave } from "@/features/saves";
 import { formatBytes, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { labelForSource, labelForType } from "../lib/labels";
 import styles from "./styles.module.css";
 
@@ -50,6 +51,7 @@ function Selection({
   children,
   ...props
 }: SelectionProps) {
+  const t = useTranslate();
   const count = selection.chosen.length;
   const bytes = selection.chosen.reduce((sum, row) => sum + row.fileSize, 0);
   const all = rows.length > 0 && count === rows.length;
@@ -57,7 +59,7 @@ function Selection({
     <div className={cn(styles.selection, className)} {...props}>
       <Checkbox.Root
         size="sm"
-        aria-label="Select All"
+        aria-label={t("Select All")}
         checked={all}
         indeterminate={count > 0 && !all}
         disabled={!rows.length}

@@ -1,6 +1,7 @@
 import type { CaptureDraft } from "@pond/schema/capture";
 import type { QuickCaptureSubmit } from "../../../shared/quick-capture-contracts";
 import { userError } from "../../../shared/user-error";
+import { tMain } from "../../lib/i18n";
 
 export interface QuickCapturePlan {
   /** Null when everything dropped is a Save already. */
@@ -55,7 +56,7 @@ export function quickCapturePlan(
     else if (!saveIds.includes(saveId)) saveIds.push(saveId);
   }
   if (!items.length && !saveIds.length) {
-    throw userError("Add a link, some text, or a file.");
+    throw userError(tMain("Add a link, some text, or a file."));
   }
   if (!items.length) {
     return { draft: null, saveIds };

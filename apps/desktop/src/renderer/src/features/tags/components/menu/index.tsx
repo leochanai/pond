@@ -5,6 +5,7 @@ import { useTagGroups } from "@/features/tags/state/tag-groups";
 import type { TagGroupRow } from "@/features/tags/state/tag-groups";
 import { useTags } from "@/features/tags/state/tags";
 import type { TagRow } from "@/features/tags/state/tags";
+import { useTranslate } from "@/shared/lib/i18n";
 import { TagMenuRow } from "./row";
 import type { TagPickerRow } from "./types";
 import { useTagMenu } from "./use-tag-menu";
@@ -61,6 +62,7 @@ export function TagMenuView({
   showCounts = true,
   pinned = false,
 }: TagMenuViewProps) {
+  const t = useTranslate();
   const {
     query,
     setQuery,
@@ -141,7 +143,7 @@ export function TagMenuView({
       <PickerPanel.Header>
         <PickerPanel.Search
           {...cursor.inputProps}
-          aria-label="Search Tags"
+          aria-label={t("Search Tags")}
           value={query}
           placeholder={placeholder}
           autoFocus
@@ -153,21 +155,23 @@ export function TagMenuView({
         id={cursor.collectionId}
         className={styles.list}
         role={showTree ? "tree" : "listbox"}
-        aria-label="Tags"
+        aria-label={t("Tags")}
         aria-multiselectable="true"
       >
         {list ? (
           <>
             {recommendedRows.length ? (
-              <PickerPanel.Group role="group" aria-label="Recommended">
-                <PickerPanel.GroupLabel>Recommended</PickerPanel.GroupLabel>
+              <PickerPanel.Group role="group" aria-label={t("Recommended")}>
+                <PickerPanel.GroupLabel>
+                  {t("Recommended")}
+                </PickerPanel.GroupLabel>
                 {recommendedRows.map((row) =>
                   row.kind === "tag" ? renderTag(row.tag, row) : null,
                 )}
               </PickerPanel.Group>
             ) : null}
             {recommendedRows.length && listRows.length ? (
-              <PickerPanel.GroupLabel>All Tags</PickerPanel.GroupLabel>
+              <PickerPanel.GroupLabel>{t("All Tags")}</PickerPanel.GroupLabel>
             ) : null}
             {listRows.map((row) =>
               row.kind === "group"

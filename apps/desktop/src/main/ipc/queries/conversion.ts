@@ -13,6 +13,7 @@ import {
   deleteConversionPreset,
   saveConversionPreset,
 } from "../../core/conversion-jobs";
+import { tMain } from "../../lib/i18n";
 import { query } from "./params";
 
 const Id = z.object({ id: z.string().min(1) });
@@ -31,7 +32,7 @@ export const conversionQueries = {
   }),
   "conversion.start": query(ConversionRequestSchema, async (request) => {
     const picked = await dialog.showOpenDialog({
-      title: "Export Converted Files",
+      title: tMain("Export Converted Files"),
       properties: ["openDirectory", "createDirectory"],
     });
     const directory = picked.filePaths[0];

@@ -6,6 +6,7 @@ import {
   IconTrash,
 } from "@pond/icons";
 import { useStore, ViewportPortal } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   capItems,
   connectorStrokeItems,
@@ -26,6 +27,7 @@ interface ConnectorBarProps {
 }
 
 export function ConnectorBar({ id, x, y, style }: ConnectorBarProps) {
+  const t = useTranslate();
   const board = useBoard();
   const zoom = useStore((state) => state.transform[2]);
   const caps = capsOf(style);
@@ -39,7 +41,7 @@ export function ConnectorBar({ id, x, y, style }: ConnectorBarProps) {
         }}
       >
         <Bar.Root className="nodrag nopan" hidden={board.barsHidden}>
-          <Bar.Group aria-label="Line">
+          <Bar.Group aria-label={t("Line")}>
             <Bar.Colors
               value={style.color}
               onChange={(color) => board.restyle({ color })}
@@ -63,7 +65,7 @@ export function ConnectorBar({ id, x, y, style }: ConnectorBarProps) {
               <IconText />
             </Bar.Action>
           </Bar.Group>
-          <Bar.Group aria-label="Path">
+          <Bar.Group aria-label={t("Path")}>
             <Bar.Menu
               label="Start"
               buildItems={() =>
@@ -91,7 +93,7 @@ export function ConnectorBar({ id, x, y, style }: ConnectorBarProps) {
               <IconArrowRight />
             </Bar.Menu>
           </Bar.Group>
-          <Bar.Group aria-label="Actions">
+          <Bar.Group aria-label={t("Actions")}>
             <Bar.Action
               label="Delete"
               shortcut={["⌫"]}

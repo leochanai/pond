@@ -8,6 +8,7 @@ import { useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
 import { openSave, reviewDuplicates } from "@/features/saves/navigation";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { formatSnoozeTime } from "@/shared/lib/snooze";
 import { snoozeItems } from "../../lib/menu";
@@ -17,6 +18,7 @@ import { ignoresKey, navigationKey } from "./keys";
 import { Detail } from "./layout";
 
 function PrimaryAction({ target }: { target: NotificationTarget | undefined }) {
+  const t = useTranslate();
   switch (target?.type) {
     case "save":
       return (
@@ -25,7 +27,7 @@ function PrimaryAction({ target }: { target: NotificationTarget | undefined }) {
           variant="primary"
           onClick={() => openSave(target.saveId)}
         >
-          Open Save
+          {t("Open Save")}
         </Button>
       );
     case "settings":
@@ -35,7 +37,7 @@ function PrimaryAction({ target }: { target: NotificationTarget | undefined }) {
           variant="primary"
           onClick={() => openSettings(target.section)}
         >
-          Open Settings
+          {t("Open Settings")}
         </Button>
       );
     case "duplicates":
@@ -45,7 +47,7 @@ function PrimaryAction({ target }: { target: NotificationTarget | undefined }) {
           variant="primary"
           onClick={() => reviewDuplicates(target.saveIds)}
         >
-          Review Duplicates
+          {t("Review Duplicates")}
         </Button>
       );
     default:
@@ -67,6 +69,7 @@ export function NotificationDetail({
   onStep,
   onClose,
 }: DetailProps) {
+  const t = useTranslate();
   const ref = useRef<HTMLDivElement>(null);
   const snoozeRef = useRef<HTMLButtonElement>(null);
   const { id, target } = notification;
@@ -129,7 +132,7 @@ export function NotificationDetail({
       ) : null}
       {notification.snoozedUntil !== undefined ? (
         <Detail.Status>
-          Snoozed until {formatSnoozeTime(notification.snoozedUntil)}
+          {t("Snoozed until")} {formatSnoozeTime(notification.snoozedUntil)}
         </Detail.Status>
       ) : null}
       <Detail.Actions>
@@ -151,7 +154,7 @@ export function NotificationDetail({
           <Tooltip label="Snooze" shortcut={<Keyboard.Cluster keys={["H"]} />}>
             <Menu.Trigger ref={snoozeRef} size="sm" variant="secondary">
               <IconCircleDashedClock size={12} />
-              Snooze
+              {t("Snooze")}
             </Menu.Trigger>
           </Tooltip>
         </SpecMenu>
@@ -160,7 +163,7 @@ export function NotificationDetail({
             icon
             size="sm"
             variant="ghost"
-            aria-label="Delete"
+            aria-label={t("Delete")}
             onClick={remove}
           >
             <IconTrash size={12} />

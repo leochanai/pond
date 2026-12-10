@@ -1,6 +1,7 @@
 import type { Predicate, PredicateValue } from "@pond/schema/filters/types";
 import { Input } from "@pond/ui";
 import { useState } from "react";
+import { translateNow, useTranslate } from "@/shared/lib/i18n";
 import { stopMenuKeys } from "../menu-keys";
 import { useFilterDraft } from "../use-filter-draft";
 import { rangeBounds, rangePredicate } from "./";
@@ -40,7 +41,7 @@ function dimensionRow(
           step={1}
           value={minimum}
           onValueChange={setMinimum}
-          placeholder="Min"
+          placeholder={translateNow("Min")}
           aria-label={`${label === "W" ? "Width" : "Height"} Minimum`}
         />
       </Input.Root>
@@ -54,7 +55,7 @@ function dimensionRow(
           step={1}
           value={maximum}
           onValueChange={setMaximum}
-          placeholder="Max"
+          placeholder={translateNow("Max")}
           aria-label={`${label === "W" ? "Width" : "Height"} Maximum`}
         />
       </Input.Root>
@@ -70,6 +71,7 @@ export function DimensionsFilter({
   rows: Array<Predicate>;
   onChange: (rows: Array<Predicate>) => void;
 }) {
+  const t = useTranslate();
   const width = rows.find((row) => row.field === "width");
   const height = rows.find((row) => row.field === "height");
   const [widthLoValue, widthHiValue] = rangeBounds(width);
@@ -156,7 +158,7 @@ export function DimensionsFilter({
       )}
       {!valid && (widthDrafted || heightDrafted) ? (
         <p className={styles.error} role="status">
-          Enter a valid range with the minimum first.
+          {t("Enter a valid range with the minimum first.")}
         </p>
       ) : null}
     </form>

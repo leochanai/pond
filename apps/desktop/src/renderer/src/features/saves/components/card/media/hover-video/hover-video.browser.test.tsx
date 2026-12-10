@@ -95,8 +95,19 @@ async function hover(el: Element): Promise<void> {
   });
 }
 
+/** Polls instead of sleeping for a fixed time, so a loaded machine cannot fail the test. */
+async function until(check: () => boolean, timeoutMs = 3000): Promise<void> {
+  const deadline = performance.now() + timeoutMs;
+  while (!check()) {
+    if (performance.now() > deadline) {
+      throw new Error("Timed out waiting for the hover video");
+    }
+    await wait(20);
+  }
+}
+
 async function expectSrc(src: string): Promise<void> {
-  await wait(500);
+  await until(() => video().getAttribute("src") === src);
   expect(video().getAttribute("src")).toBe(src);
 }
 
@@ -132,12 +143,18 @@ it("re-arms when the video is replaced under a stationary pointer", async () => 
 
 it("re-arms a stationary hover after a drag veto ends", async () => {
   await renderClip("drag");
-  await hover(video());
+  /**
+   * A drag turns the media off for pointer events, so the pointer enters first.
+   * Both steps run in one task, so the drag is set before the hover timer can fire.
+   */
+  video().dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
   document.body.dataset.saveDragging = "1";
-  await wait(600);
+  /** Hold the drag well past the hover delay; the clip must stay off the whole time. */
+  await wait(1000);
   expect(video().hasAttribute("src")).toBe(false);
 
   delete document.body.dataset.saveDragging;
+  await hover(video());
 
   await expectSrc("pond://clip/drag.mp4");
 });

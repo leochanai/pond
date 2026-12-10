@@ -31,6 +31,7 @@ import {
   useHydrateFish,
 } from "@/features/fish";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
 import type { ComposerEditorHandle } from "../composer";
@@ -89,6 +90,7 @@ function AgentPaneContent({
   patchModelOptions: (next: AgentModelOptions) => void;
   reduceMotion: boolean;
 }) {
+  const t = useTranslate();
   const input = useRef<ComposerEditorHandle>(null);
   const draftKey = `new:${state.fishId}`;
   const chat = pondChatSession(state.chatId ?? draftKey);
@@ -238,7 +240,9 @@ function AgentPaneContent({
             className={styles.body}
             viewportProps={{ className: styles.viewport }}
             empty={
-              state.loading ? <p role="status">Loading conversation</p> : null
+              state.loading ? (
+                <p role="status">{t("Loading conversation")}</p>
+              ) : null
             }
             composer={
               <ComposeArea

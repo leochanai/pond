@@ -5,6 +5,7 @@ import type { MutableRefObject } from "react";
 import { tagOperations } from "@/features/tags/operations/tag-client";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
@@ -31,6 +32,7 @@ export function TagsBulkActionBar({
   namesFromIds: (ids: Array<string>) => Array<string>;
   clearRef: MutableRefObject<() => void>;
 }) {
+  const t = useTranslate();
   const [draft, setDraft] = useState<Draft | null>(null);
 
   async function submitDraft() {
@@ -68,7 +70,9 @@ export function TagsBulkActionBar({
         const count = names.length;
         return (
           <>
-            <span className={styles["selection-count"]}>{count} selected</span>
+            <span className={styles["selection-count"]}>
+              {count} {t("selected")}
+            </span>
             <DataTable.ActionBarDivider />
             {draft ? (
               <form
@@ -104,7 +108,7 @@ export function TagsBulkActionBar({
                   variant="secondary"
                   onClick={() => setDraft(null)}
                 >
-                  Cancel
+                  {t("Cancel")}
                 </Button>
               </form>
             ) : (
@@ -117,7 +121,7 @@ export function TagsBulkActionBar({
                     setDraft({ kind: "merge", names, value: "" });
                   }}
                 >
-                  Merge
+                  {t("Merge")}
                 </Button>
                 <Button
                   size="sm"
@@ -127,7 +131,7 @@ export function TagsBulkActionBar({
                     setDraft({ kind: "group", names, value: "" });
                   }}
                 >
-                  Group
+                  {t("Group")}
                 </Button>
               </>
             )}
@@ -139,10 +143,10 @@ export function TagsBulkActionBar({
                 confirmBulkDelete(names, () => clearRef.current());
               }}
             >
-              Delete
+              {t("Delete")}
             </Button>
             <Button size="sm" variant="secondary" onClick={selection.clear}>
-              Clear
+              {t("Clear")}
             </Button>
           </>
         );

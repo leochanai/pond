@@ -5,6 +5,7 @@ import {
   renameDialogStore,
 } from "@/features/library/state/rename-dialog";
 import { DialogLoadError } from "@/shared/components/dialog-load-error";
+import { translateNow } from "@/shared/lib/i18n";
 
 const RenameDialog = lazy(() =>
   import(".")
@@ -13,7 +14,7 @@ const RenameDialog = lazy(() =>
       default: ({ open }: { open: boolean }) => (
         <DialogLoadError
           open={open}
-          title="Couldn't Open Rename"
+          title={translateNow("Couldn't Open Rename")}
           onClose={closeRenameDialog}
         />
       ),

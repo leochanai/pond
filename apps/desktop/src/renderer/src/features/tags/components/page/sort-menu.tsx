@@ -3,6 +3,7 @@ import type { Prefs } from "@pond/schema";
 import { Menu } from "@pond/ui";
 import type { MenuItemSpec } from "@pond/ui";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 type TagSort = Prefs["allTags"]["sort"];
 type TagSortDirection = Prefs["allTags"]["sortDirection"];
@@ -48,11 +49,12 @@ export function TagSortMenu({
   direction: TagSortDirection;
   onChange: (sort: TagSort, direction: TagSortDirection) => void;
 }) {
+  const t = useTranslate();
   return (
     <SpecMenu
       buildItems={() => buildTagSortItems({ sort, direction, onChange })}
     >
-      <Menu.Trigger icon size="sm" variant="ghost" aria-label="Sort Tags">
+      <Menu.Trigger icon size="sm" variant="ghost" aria-label={t("Sort Tags")}>
         <IconSortArrows />
       </Menu.Trigger>
     </SpecMenu>

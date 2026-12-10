@@ -7,6 +7,7 @@ import {
 } from "@/features/sources/hooks/use-source-activity";
 import type { SourceRun } from "@/features/sources/hooks/use-source-activity";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
@@ -58,6 +59,7 @@ async function copyError(message: string): Promise<void> {
 }
 
 export function SourceActivity({ id, source }: { id: string; source: Source }) {
+  const t = useTranslate();
   const history = useSourceHistory(source, id);
   const runs = history.data ?? [];
   if (runs.length === 0) {
@@ -84,7 +86,7 @@ export function SourceActivity({ id, source }: { id: string; source: Source }) {
         </Empty.Title>
         {history.isPending ? null : (
           <Empty.Description>
-            Each fetch shows here with what it found.
+            {t("Each fetch shows here with what it found.")}
           </Empty.Description>
         )}
       </Empty.Root>
@@ -121,10 +123,10 @@ export function SourceActivity({ id, source }: { id: string; source: Source }) {
                 <Button
                   size="sm"
                   variant="secondary"
-                  aria-label="Copy Fetch Error"
+                  aria-label={t("Copy Fetch Error")}
                   onClick={() => void copyError(run.error?.message ?? "")}
                 >
-                  Copy
+                  {t("Copy")}
                 </Button>
               ) : null}
             </Settings.ItemControl>

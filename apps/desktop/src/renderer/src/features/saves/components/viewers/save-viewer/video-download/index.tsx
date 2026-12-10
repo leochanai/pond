@@ -4,10 +4,12 @@ import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { isHttpUrl } from "@/features/saves/lib/url-list";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
 export function VideoDownload({ save }: { save: Save }) {
+  const t = useTranslate();
   const [downloading, setDownloading] = useState(false);
   const url = isHttpUrl(save.url) ? save.url : null;
 
@@ -30,8 +32,11 @@ export function VideoDownload({ save }: { save: Save }) {
   return (
     <ChromePortal slot="bottom">
       <div className={styles.notice} data-placement="above-chrome">
-        <ViewerHud.Pill className={styles.root} aria-label="Video download">
-          <span className={styles.label}>Video not downloaded</span>
+        <ViewerHud.Pill
+          className={styles.root}
+          aria-label={t("Video download")}
+        >
+          <span className={styles.label}>{t("Video not downloaded")}</span>
           <Button
             size="sm"
             variant="primary"
@@ -48,7 +53,7 @@ export function VideoDownload({ save }: { save: Save }) {
               rounding="full"
               onClick={() => void window.pond.openExternal(url)}
             >
-              Open Original
+              {t("Open Original")}
             </Button>
           ) : null}
         </ViewerHud.Pill>

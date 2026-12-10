@@ -22,37 +22,41 @@ import type { VisualProbe } from "@/features/library/state/view-store";
 import { draggingSaveIds } from "@/features/saves";
 import { pool } from "@/features/saves/pool";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { usePrefs } from "@/shared/state/prefs";
 import { FilterChip, FilterPopup } from "../chip";
 import styles from "./styles.module.css";
 
 export function SemanticPanel({ search }: { search: string }) {
+  const t = useTranslate();
   const [ai] = usePrefs("ai");
   return ai.semanticSearch === true ? (
     <SemanticEditor search={search} />
   ) : (
     <IndexOff
-      title="Semantic Search is off"
+      title={t("Semantic Search is off")}
       hash="setting-processing-semanticSearch"
     />
   );
 }
 
 export function VisualPanel() {
+  const t = useTranslate();
   const [ai] = usePrefs("ai");
   const probe = useVisualProbe();
   return ai.enableClip === true ? (
     <VisualEditor probe={probe} />
   ) : (
     <IndexOff
-      title="Visual Similarity is off"
+      title={t("Visual Similarity is off")}
       hash="setting-processing-enableClip"
     />
   );
 }
 
 export function SemanticChip() {
+  const t = useTranslate();
   const query = useSemanticQuery();
   const { query: search, onValueChange, reset } = useMenuFilterQuery();
   const active = Boolean(query);
@@ -72,7 +76,7 @@ export function SemanticChip() {
       }}
       onOpen={reset}
     >
-      <FilterPopup layout="content" aria-label="Semantic Filter">
+      <FilterPopup layout="content" aria-label={t("Semantic Filter")}>
         <SemanticPanel search={search} />
       </FilterPopup>
     </FilterChip>
@@ -80,13 +84,14 @@ export function SemanticChip() {
 }
 
 function SemanticEditor({ search }: { search: string }) {
+  const t = useTranslate();
   const current = useSemanticQuery();
   const draft = search.trim();
   return (
     <>
       <Menu.Input
-        aria-label="Semantic Query"
-        placeholder="Describe what you're looking for"
+        aria-label={t("Semantic Query")}
+        placeholder={t("Describe what you're looking for")}
       />
       <Menu.FilterList>
         {draft && draft !== current ? (
@@ -113,7 +118,7 @@ function SemanticEditor({ search }: { search: string }) {
         {!draft && !current ? (
           <Menu.Item disabled>
             <Menu.ItemLabel>
-              For example, a black cat by a window
+              {t("For example, a black cat by a window")}
             </Menu.ItemLabel>
           </Menu.Item>
         ) : null}
@@ -123,6 +128,7 @@ function SemanticEditor({ search }: { search: string }) {
 }
 
 export function VisualChip() {
+  const t = useTranslate();
   const probe = useVisualProbe();
   const active = Boolean(probe);
   return (
@@ -134,7 +140,7 @@ export function VisualChip() {
       onClear={active ? () => setVisualProbe(null) : undefined}
       clearLabel="Clear Visual Match Filter"
     >
-      <FilterPopup layout="content" aria-label="Visual Match Filter">
+      <FilterPopup layout="content" aria-label={t("Visual Match Filter")}>
         <VisualPanel />
       </FilterPopup>
     </FilterChip>
@@ -150,6 +156,7 @@ function imageFile(data: DataTransfer | null): File | undefined {
 }
 
 function VisualEditor({ probe }: { probe: VisualProbe | null }) {
+  const t = useTranslate();
   const inputRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -167,7 +174,7 @@ function VisualEditor({ probe }: { probe: VisualProbe | null }) {
   }, []);
   return (
     <fieldset
-      aria-label="Image to Match"
+      aria-label={t("Image to Match")}
       className={styles.drop}
       data-over={over || undefined}
       onDragOver={(event) => {
@@ -237,6 +244,7 @@ function VisualEditor({ probe }: { probe: VisualProbe | null }) {
 }
 
 function IndexOff({ title, hash }: { title: string; hash: string }) {
+  const t = useTranslate();
   return (
     <>
       <Menu.Item disabled>
@@ -246,7 +254,7 @@ function IndexOff({ title, hash }: { title: string; hash: string }) {
         <Menu.ItemIcon>
           <IconNut />
         </Menu.ItemIcon>
-        <Menu.ItemLabel>Open Processing Settings</Menu.ItemLabel>
+        <Menu.ItemLabel>{t("Open Processing Settings")}</Menu.ItemLabel>
       </Menu.Item>
     </>
   );

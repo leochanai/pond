@@ -9,6 +9,7 @@ import {
 } from "@xyflow/react";
 import type { EdgeProps, XYPosition } from "@xyflow/react";
 import { clsx as cn } from "clsx";
+import { useTranslate } from "@/shared/lib/i18n";
 import { INK } from "../../lib/colors";
 import { CONNECTOR_STYLE, capsOf } from "../../lib/document";
 import type { ConnectorEdge as ConnectorEdgeType } from "../../lib/document";
@@ -170,6 +171,7 @@ export function ConnectorEdge({
   targetY,
   targetPosition,
 }: EdgeProps<ConnectorEdgeType>) {
+  const t = useTranslate();
   const board = useBoard();
   const style = { ...CONNECTOR_STYLE, ...data };
   const ends = {
@@ -225,7 +227,7 @@ export function ConnectorEdge({
               id={id}
               text={style.label}
               label="Connector Label"
-              placeholder="Add label"
+              placeholder={t("Add label")}
               hint=""
               variant="label"
             />

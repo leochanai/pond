@@ -9,6 +9,7 @@ import {
   appIconSwatch,
   listAppIconPreviews,
 } from "@/features/settings/lib/app-icon-previews";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const ICONS = listAppIconPreviews();
@@ -20,6 +21,7 @@ interface TintStyle extends CSSProperties {
 }
 
 export function AppIconRow({ binding }: { binding: Binding }) {
+  const t = useTranslate();
   const stored = StoredIconIdSchema.parse(binding.values.appIcon);
   const selected = ICONS.some((icon) => icon.id === stored)
     ? stored
@@ -42,7 +44,7 @@ export function AppIconRow({ binding }: { binding: Binding }) {
   }, [refetch]);
 
   return (
-    <fieldset className={styles.grid} aria-label="App icon">
+    <fieldset className={styles.grid} aria-label={t("App icon")}>
       {ICONS.map((icon) => {
         const isSelected = icon.id === selected;
         const tint: TintStyle | undefined = icon.tint

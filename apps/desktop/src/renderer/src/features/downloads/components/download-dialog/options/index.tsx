@@ -2,6 +2,7 @@ import { IconMusicNote, IconText, IconVideo } from "@pond/icons";
 import { Toggle, ToggleGroup } from "@pond/ui";
 import type { DownloadMode } from "@shared/downloader-contracts";
 import type { ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export const MODES: ReadonlyArray<{
@@ -20,9 +21,10 @@ interface ModeToggleProps {
 }
 
 export function ModeToggle({ value, onValueChange }: ModeToggleProps) {
+  const t = useTranslate();
   return (
     <ToggleGroup
-      aria-label="Download As"
+      aria-label={t("Download As")}
       className={styles.modes}
       value={[value]}
       onValueChange={(next) => {

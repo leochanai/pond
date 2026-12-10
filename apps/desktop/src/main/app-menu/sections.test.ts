@@ -1,4 +1,8 @@
+import { SOURCES, sourceLabel } from "@pond/schema";
+import { watchSourceLabel } from "@pond/schema/watches";
 import { describe, expect, it } from "vitest";
+import { createTranslator } from "../../shared/i18n";
+import { zhCN } from "../../shared/locale-catalogs/zh-CN";
 import { resolveShortcuts } from "../../shared/shortcuts";
 import { menuAccelerator } from "../lib/menu-accelerator";
 import { buildEditSection } from "./edit-section";
@@ -14,7 +18,7 @@ import {
   buildWindowSection,
 } from "./system-sections";
 import { buildAppMenuTemplate } from "./template";
-import type { AppMenuContext } from "./types";
+import type { AppMenuContext, AppMenuItem } from "./types";
 import { buildViewSection } from "./view-section";
 
 const noOp = () => undefined;
@@ -52,6 +56,7 @@ function createContext({
     revealLibrary: noOp,
     sendMenuAction: () => noOp,
     showLogs: noOp,
+    t: createTranslator("en"),
     verifyLibrary: noOp,
   };
 }
@@ -388,5 +393,56 @@ describe("app menu sections", () => {
     expect(edit.find((item) => item.label === "Search Pond")?.accelerator).toBe(
       "CommandOrControl+K",
     );
+  });
+});
+
+describe("app menu locale", () => {
+  it("translates menu labels into Simplified Chinese", () => {
+    const context = {
+      ...createContext({ isMac: true, isPackaged: true }),
+      t: createTranslator("zh-CN"),
+    };
+    expect(buildSettingsItem(context).label).toBe("设置");
+    expect(buildHelpSection(context).label).toBe("帮助");
+  });
+});
+
+describe("app menu coverage", () => {
+  it("has Chinese copy for every English menu label that is not a product name", () => {
+    const context = createContext({ isMac: true, isPackaged: false });
+    const labels: Array<string> = [];
+    const visit = (items: ReadonlyArray<AppMenuItem>) => {
+      for (const item of items) {
+        if (item.label) labels.push(item.label);
+        if (Array.isArray(item.submenu)) visit(item.submenu);
+      }
+    };
+    visit(buildAppMenuTemplate(context, []));
+
+    const productNames = new Set([
+      ...SOURCES.map((source) => sourceLabel(source)),
+      ...SOURCES.map((source) => watchSourceLabel(source)),
+      "Bing",
+      "Baidu",
+      "Google Lens",
+      "SauceNAO",
+      "Sogou",
+      "TinEye",
+      "Yandex",
+      "BPM",
+      "URL",
+      "Pond",
+    ]);
+    const missing = labels.filter(
+      (label) =>
+        /[A-Za-z]{3,}/.test(label) &&
+        !productNames.has(label) &&
+        // "Sync {source}" is translated as a template, so check the source name.
+        !(label.startsWith("Sync ") && productNames.has(label.slice(5))) &&
+        // The app name comes from the runtime, so the template key is checked instead.
+        !label.startsWith("About ") &&
+        !Object.hasOwn(zhCN, label),
+    );
+    expect(missing).toEqual([]);
   });
 });

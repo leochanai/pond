@@ -19,6 +19,7 @@ import {
   importPondPackage,
   runNewAction,
 } from "@/features/library/components/new-menu/actions";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface ImportSource {
@@ -77,6 +78,7 @@ const MORE: ReadonlyArray<ImportSource> = [
 ];
 
 export function Imports() {
+  const t = useTranslate();
   const [running, setRunning] = useState<ReadonlySet<string>>(new Set());
 
   const start = async ({ id, run }: ImportSource) => {
@@ -121,7 +123,7 @@ export function Imports() {
         })}
       </div>
       <div className={styles.more}>
-        <span className={styles.label}>Also from</span>
+        <span className={styles.label}>{t("Also from")}</span>
         {MORE.map((source) => (
           <Button
             key={source.id}

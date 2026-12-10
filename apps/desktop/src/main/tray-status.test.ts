@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { createTranslator } from "../shared/i18n";
 import {
   buildTrayTemplate,
   trayBadge,
@@ -8,6 +9,8 @@ import {
 } from "./tray-status";
 
 const library = { libraryName: "Pond", active: 1200 };
+const en = createTranslator("en");
+const zh = createTranslator("zh-CN");
 
 const actions = {
   onOpenDownloads: vi.fn(),
@@ -48,29 +51,29 @@ describe("trayBadge", () => {
 
 describe("traySavingLabel", () => {
   it("stays quiet when nothing is ingesting", () => {
-    expect(traySavingLabel({ ingesting: 0, inflight: 0 })).toBeNull();
+    expect(traySavingLabel({ ingesting: 0, inflight: 0 }, en)).toBeNull();
   });
 
   it("names the queue when nothing is running", () => {
-    expect(traySavingLabel({ ingesting: 248, inflight: 0 })).toBe(
+    expect(traySavingLabel({ ingesting: 248, inflight: 0 }, en)).toBe(
       "Waiting to save 248 items",
     );
-    expect(traySavingLabel({ ingesting: 1, inflight: 0 })).toBe(
+    expect(traySavingLabel({ ingesting: 1, inflight: 0 }, en)).toBe(
       "Waiting to save 1 item",
     );
   });
 
   it("separates running work from the rest of the queue", () => {
-    expect(traySavingLabel({ ingesting: 248, inflight: 4 })).toBe(
+    expect(traySavingLabel({ ingesting: 248, inflight: 4 }, en)).toBe(
       "Saving 4 of 248 items",
     );
   });
 
   it("drops the fraction when every remaining save is in flight", () => {
-    expect(traySavingLabel({ ingesting: 3, inflight: 3 })).toBe(
+    expect(traySavingLabel({ ingesting: 3, inflight: 3 }, en)).toBe(
       "Saving 3 items",
     );
-    expect(traySavingLabel({ ingesting: 1, inflight: 1 })).toBe(
+    expect(traySavingLabel({ ingesting: 1, inflight: 1 }, en)).toBe(
       "Saving 1 item",
     );
   });
@@ -78,8 +81,8 @@ describe("traySavingLabel", () => {
 
 describe("buildTrayTemplate", () => {
   it("keeps the library count while a queue is saving", () => {
-    expect(trayHeaderLabel(library)).toBe("Pond · 1200 saves");
-    expect(trayVersionLabel("0.0.1")).toBe("Pond v0.0.1");
+    expect(trayHeaderLabel(library, en)).toBe("Pond · 1200 saves");
+    expect(trayVersionLabel("0.0.1", en)).toBe("Pond v0.0.1");
   });
 
   it("groups secondary actions into task-based submenus", () => {
@@ -88,6 +91,7 @@ describe("buildTrayTemplate", () => {
       actions,
       {
         version: "0.0.1",
+        t: en,
         blankDocuments: [{ kind: "word", label: "Word Document" }],
       },
     );
@@ -136,7 +140,7 @@ describe("buildTrayTemplate", () => {
     const saving = buildTrayTemplate(
       { ...library, ingesting: 248, inflight: 4 },
       actions,
-      { version: "0.0.1" },
+      { version: "0.0.1", t: en },
     ).find((item) => item.label === "Saving 4 of 248 items");
     saving?.click?.();
     expect(actions.onOpenDownloads).toHaveBeenCalledOnce();
@@ -146,7 +150,7 @@ describe("buildTrayTemplate", () => {
     const template = buildTrayTemplate(
       { ...library, ingesting: 0, inflight: 0 },
       actions,
-      { version: "0.0.1" },
+      { version: "0.0.1", t: en },
     );
 
     template.find((item) => item.label === "Open Pond")?.click?.();
@@ -163,6 +167,7 @@ describe("buildTrayTemplate", () => {
       actions,
       {
         version: "0.0.1",
+        t: en,
         blankDocuments: [{ kind: "word", label: "Word Document" }],
       },
     );
@@ -186,5 +191,15 @@ describe("buildTrayTemplate", () => {
     expect(actions.onMenuAction).toHaveBeenCalledWith("library.watch-web");
     expect(actions.onMenuAction).toHaveBeenCalledWith("library.search");
     expect(actions.onMenuAction).toHaveBeenCalledWith("nav.sources");
+  });
+});
+
+describe("tray locale", () => {
+  it("translates the header, the saving line and the version line", () => {
+    expect(trayHeaderLabel(library, zh)).toBe("Pond · 1200 个保存项目");
+    expect(traySavingLabel({ ingesting: 248, inflight: 4 }, zh)).toBe(
+      "正在保存第 4 个，共 248 个",
+    );
+    expect(trayVersionLabel("0.0.1", zh)).toBe("Pond v0.0.1");
   });
 });

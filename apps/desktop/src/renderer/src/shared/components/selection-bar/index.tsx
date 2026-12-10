@@ -4,6 +4,7 @@ import type { ButtonProps } from "@pond/ui";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import styles from "./styles.module.css";
 
@@ -21,6 +22,7 @@ interface RootProps {
 
 /** Floats over the bottom of the nearest positioned ancestor while rows are selected, the count just above it. */
 function Root({ label, count, onClear, children, layoutId }: RootProps) {
+  const t = useTranslate();
   const reduceMotion = useReducedMotion();
   const morph = layoutId !== undefined && !reduceMotion;
   const settle = morph
@@ -53,7 +55,7 @@ function Root({ label, count, onClear, children, layoutId }: RootProps) {
                 aria-live="polite"
                 {...settle}
               >
-                {count.toLocaleString()} Selected
+                {count.toLocaleString()} {t("Selected")}
               </motion.span>
               <motion.div
                 role="toolbar"
@@ -79,7 +81,7 @@ function Root({ label, count, onClear, children, layoutId }: RootProps) {
                     icon
                     size="sm"
                     variant="ghost"
-                    aria-label="Clear Selection"
+                    aria-label={t("Clear Selection")}
                     onClick={onClear}
                   >
                     <IconXmark size={12} />

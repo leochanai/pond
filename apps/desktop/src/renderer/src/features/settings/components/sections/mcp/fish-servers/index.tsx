@@ -11,6 +11,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { ServerDialog } from "./server-dialog";
 import { ToolList } from "./tool-list";
@@ -33,6 +34,7 @@ function statusLine({ state, error, tools }: FishMcpServerStatus) {
 }
 
 export function FishServersSection() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [editing, setEditing] = useState<Editing | null>(null);
   const [toolsFor, setToolsFor] = useState<string | null>(null);
@@ -51,10 +53,11 @@ export function FishServersSection() {
   return (
     <Settings.Section>
       <Settings.SectionDetails>
-        <Settings.SectionTitle>Tools for Fish</Settings.SectionTitle>
+        <Settings.SectionTitle>{t("Tools for Fish")}</Settings.SectionTitle>
         <Settings.SectionDescription>
-          Your fish can call tools from these servers. Changes wait for your
-          review.
+          {t(
+            "Your fish can call tools from these servers. Changes wait for your review.",
+          )}
         </Settings.SectionDescription>
         <Settings.SectionAction>
           <Button
@@ -62,7 +65,7 @@ export function FishServersSection() {
             variant="secondary"
             onClick={() => setEditing({ kind: "new" })}
           >
-            Add Server
+            {t("Add Server")}
           </Button>
         </Settings.SectionAction>
       </Settings.SectionDetails>
@@ -84,7 +87,7 @@ export function FishServersSection() {
                 {servers.isPending ? "Loading servers" : "No servers"}
               </Settings.ItemTitle>
               <Settings.ItemDescription>
-                Add a server to give your fish its tools.
+                {t("Add a server to give your fish its tools.")}
               </Settings.ItemDescription>
             </Settings.ItemDetails>
           </Settings.Item>

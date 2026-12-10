@@ -1,17 +1,19 @@
 import { IconArrowRight, IconLayers } from "@pond/icons";
 import { BrandTile } from "@/features/sources";
 import { Intro } from "@/shared/components/intro";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const PIECES = [1, 2, 3, 4] as const;
 
 /** A still of one gallery post and the four Saves it splits into. */
 export function SplitPostsPreview() {
+  const t = useTranslate();
   return (
     <Intro.Preview>
       <Intro.Window>
         <Intro.Heading icon={<IconLayers size={12} />}>
-          Split Posts
+          {t("Split Posts")}
         </Intro.Heading>
         <span className={styles.flow}>
           <Intro.Card elevation="raised" className={styles.post}>
@@ -25,7 +27,7 @@ export function SplitPostsPreview() {
                 <span key={piece} data-active={piece === 1 || undefined} />
               ))}
             </span>
-            <Intro.Label>Studio visit</Intro.Label>
+            <Intro.Label>{t("Studio visit")}</Intro.Label>
           </Intro.Card>
           <span className={styles.arrow}>
             <IconArrowRight size={12} />

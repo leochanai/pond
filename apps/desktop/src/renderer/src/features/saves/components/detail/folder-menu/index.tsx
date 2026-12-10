@@ -9,6 +9,7 @@ import type { CSSProperties, KeyboardEvent } from "react";
 import { FolderIcon, folderColorCss } from "@/shared/lib/folder-icons";
 import type { FolderIconId } from "@/shared/lib/folder-icons";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { chordGlyphs } from "@/shared/lib/shortcuts";
 import styles from "./styles.module.css";
 
@@ -154,6 +155,7 @@ export function FolderMenu({
   onStartBatch,
   batch,
 }: FolderMenuProps) {
+  const t = useTranslate();
   const single = selection === "single";
   const search = useRef<HTMLInputElement>(null);
   const tree = useMemo(() => buildTree(folders), [folders]);
@@ -251,8 +253,8 @@ export function FolderMenu({
           {...cursor.inputProps}
           ref={search}
           onKeyDown={onSearchKeyDown}
-          aria-label="Search Folders"
-          placeholder="Search…"
+          aria-label={t("Search Folders")}
+          placeholder={t("Search…")}
           value={query}
           autoFocus
           onChange={(event) => setQuery(event.target.value)}
@@ -263,7 +265,7 @@ export function FolderMenu({
         id={cursor.collectionId}
         className={styles.list}
         role={showTree ? "tree" : "listbox"}
-        aria-label="Folders"
+        aria-label={t("Folders")}
         aria-multiselectable={!single}
       >
         {rows.map((row) => {
@@ -281,7 +283,8 @@ export function FolderMenu({
                   <Plus />
                 </PickerPanel.ItemIcon>
                 <PickerPanel.ItemLabel title={`Create “${row.name}”`}>
-                  Create “{row.name}”
+                  {t("Create “")}
+                  {row.name}”
                 </PickerPanel.ItemLabel>
               </PickerPanel.Item>
             );
@@ -368,14 +371,14 @@ export function FolderMenu({
         <PickerPanel.Footer className={styles.footer}>
           <PickerPanel.Hint>
             <Keyboard.Cluster keys={chordGlyphs(APPLY_CHORD)} density="flat" />
-            Add
+            {t("Add")}
           </PickerPanel.Hint>
           <Button
             size="xs"
             variant="ghost"
             onClick={() => switchMode(batch.onCancel)}
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             size="xs"
@@ -397,7 +400,7 @@ export function FolderMenu({
             variant="ghost"
             onClick={() => switchMode(onStartBatch)}
           >
-            Select Multiple
+            {t("Select Multiple")}
           </Button>
         </PickerPanel.Footer>
       ) : null}

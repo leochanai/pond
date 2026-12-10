@@ -23,6 +23,7 @@ import {
 } from "@/features/library/lib/library-location";
 import { useSidebarWidth } from "@/features/library/state/library-chrome";
 import defaultAppIcon from "@/generated/app-icon-previews/aqua.png";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { FILE_MANAGER } from "@/shared/lib/platform";
 import styles from "./styles.module.css";
@@ -92,6 +93,7 @@ function LibraryMenuContent({
   onCustomize: () => void;
   onRemove: (path: string) => void;
 }) {
+  const t = useTranslate();
   return (
     <>
       <Menu.Group>
@@ -122,7 +124,7 @@ function LibraryMenuContent({
                   {entry.active ? (
                     <Menu.SecondaryLabel
                       className={styles.label}
-                      aria-label="Current Library"
+                      aria-label={t("Current Library")}
                     >
                       <IconCheck size={12} />
                     </Menu.SecondaryLabel>
@@ -133,7 +135,7 @@ function LibraryMenuContent({
             ))
           ) : (
             <Menu.Item disabled>
-              <Menu.ItemLabel>No Recent Libraries</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("No Recent Libraries")}</Menu.ItemLabel>
             </Menu.Item>
           )}
         </Menu.List>
@@ -144,19 +146,19 @@ function LibraryMenuContent({
           <Menu.ItemIcon>
             <IconFolderPlus />
           </Menu.ItemIcon>
-          <Menu.ItemLabel>Create Library</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Create Library")}</Menu.ItemLabel>
         </Menu.Item>
         <Menu.Item onClick={() => void openLibrary()}>
           <Menu.ItemIcon>
             <IconFolderOpen />
           </Menu.ItemIcon>
-          <Menu.ItemLabel>Open Library</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Open Library")}</Menu.ItemLabel>
         </Menu.Item>
         <Menu.Item onClick={() => void mergeLibrary()}>
           <Menu.ItemIcon>
             <IconMerge />
           </Menu.ItemIcon>
-          <Menu.ItemLabel>Merge Library</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Merge Library")}</Menu.ItemLabel>
         </Menu.Item>
       </Menu.Group>
       <Menu.Separator />
@@ -165,13 +167,13 @@ function LibraryMenuContent({
           <Menu.ItemIcon>
             <IconFaceSmile />
           </Menu.ItemIcon>
-          <Menu.ItemLabel>Customize Library</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Customize Library")}</Menu.ItemLabel>
         </Menu.Item>
         <Menu.Item onClick={() => openSettings("library")}>
           <Menu.ItemIcon>
             <IconNut />
           </Menu.ItemIcon>
-          <Menu.ItemLabel>Library Settings</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Library Settings")}</Menu.ItemLabel>
         </Menu.Item>
       </Menu.Group>
     </>

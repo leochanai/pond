@@ -1,14 +1,16 @@
 import { IconVolume } from "@pond/icons";
 import { Logo } from "@pond/ui";
 import appIcon from "@/assets/setup/app-icon.png";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function SoundToast() {
+  const t = useTranslate();
   return (
     <span className={styles.toasts}>
       <span className={styles.toast} data-ghost />
       <span className={styles.toast}>
-        Moved to Trash
+        {t("Moved to Trash")}
         <IconVolume size={12} className={styles.accent} />
       </span>
     </span>
@@ -28,6 +30,7 @@ export function LoginDock() {
 }
 
 export function MenuBarStatus() {
+  const t = useTranslate();
   return (
     <span className={styles.status}>
       <span className={styles.menubar}>
@@ -35,12 +38,12 @@ export function MenuBarStatus() {
           <Logo size={12} aria-hidden />
         </span>
         <IconVolume size={12} />
-        <span className={styles.clock}>Sun 9:41</span>
+        <span className={styles.clock}>{t("Sun 9:41")}</span>
       </span>
       <span className={styles.menu}>
-        <span>New</span>
-        <span>Import</span>
-        <span>Sources</span>
+        <span>{t("New")}</span>
+        <span>{t("Import")}</span>
+        <span>{t("Sources")}</span>
       </span>
     </span>
   );

@@ -1,10 +1,12 @@
 import { Input } from "@pond/ui";
 import { useState } from "react";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
 export function ExtensionField({ ids }: { ids: Array<string> }) {
+  const t = useTranslate();
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -37,8 +39,8 @@ export function ExtensionField({ ids }: { ids: Array<string> }) {
     >
       <Input.Root size="sm">
         <Input.Field
-          aria-label="Extension"
-          placeholder="png"
+          aria-label={t("Extension")}
+          placeholder={t("png")}
           value={value}
           disabled={busy}
           onValueChange={setValue}

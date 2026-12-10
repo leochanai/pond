@@ -33,6 +33,7 @@ import {
 } from "@/features/saves";
 import { useSave } from "@/features/saves/pool";
 import { formatDayMonth } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { compactAge } from "@/shared/lib/relative-time";
 import { InboxHeader } from "./header";
 import { SourceMark } from "./source-mark";
@@ -276,7 +277,8 @@ export function InboxList() {
   const collapsed = useCollapsedInboxSections();
   const navigation = useInboxNavigation();
   const menuNotification = useRef<InboxNotification | null>(null);
-  const label = scope === "snoozed" ? "Snoozed" : "Inbox";
+  const t = useTranslate();
+  const label = scope === "snoozed" ? t("Snoozed") : t("Inbox");
 
   /** The group itself is the menu trigger, so its header stays the first child the sidebar pins as the panel header. */
   return (
@@ -325,7 +327,9 @@ export function InboxList() {
         })}
         {queue && items.length === 0 ? (
           <Sidebar.Empty>
-            {scope === "snoozed" ? "Nothing snoozed" : "Nothing to review"}
+            {scope === "snoozed"
+              ? t("Nothing snoozed")
+              : t("Nothing to review")}
           </Sidebar.Empty>
         ) : null}
       </Sidebar.Group>

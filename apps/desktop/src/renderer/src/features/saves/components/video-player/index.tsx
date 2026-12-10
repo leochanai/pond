@@ -26,6 +26,7 @@ import type { ChapterCue } from "@/features/saves/lib/media/chapters-vtt";
 import { buildPondUrl } from "@/features/saves/lib/media/url";
 import { viewerMemory } from "@/features/saves/lib/viewer-memory";
 import { cardThumbnailFor } from "@/features/saves/state/card-thumbnails";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { videoScaleForRotation } from "./geometry";
 import { MediaBridge } from "./media-bridge";
@@ -254,6 +255,7 @@ export function VideoPlayer({
   renderToolbar,
   measure = measureViewer,
 }: VideoPlayerProps) {
+  const t = useTranslate();
   const save = useSave(saveId);
   const [viewer] = usePrefs("viewer");
   const chromeRoot = useViewerChromeRoot();
@@ -384,10 +386,10 @@ export function VideoPlayer({
         <Poster.End src={posterIsCrossFile ? undefined : poster} />
       </VideoSurface>
       {active && !chrome ? (
-        <Video.Controls role="toolbar" aria-label="Playback">
+        <Video.Controls role="toolbar" aria-label={t("Playback")}>
           <Video.Row>
             <Video.PlayButton />
-            <Video.CurrentTime aria-label="Elapsed time" />
+            <Video.CurrentTime aria-label={t("Elapsed time")} />
             <div className={styles.timeline}>
               <Video.Scrubber
                 renderPreview={(time) => (
@@ -395,7 +397,7 @@ export function VideoPlayer({
                 )}
               />
             </div>
-            <Video.Duration aria-label="Duration" />
+            <Video.Duration aria-label={t("Duration")} />
             <Video.MuteButton />
           </Video.Row>
         </Video.Controls>
@@ -415,7 +417,7 @@ export function VideoPlayer({
               <Video.Controls
                 className={styles.controls}
                 role="toolbar"
-                aria-label="Playback"
+                aria-label={t("Playback")}
               >
                 <Video.Row className={styles.row}>
                   <ViewerHud.Pill>
@@ -427,7 +429,7 @@ export function VideoPlayer({
                   <ViewerHud.Pill className={styles.scrub}>
                     <Video.CurrentTime
                       className={styles["current-time"]}
-                      aria-label="Elapsed time"
+                      aria-label={t("Elapsed time")}
                     />
                     <div className={styles.timeline}>
                       <Video.Scrubber
@@ -438,7 +440,7 @@ export function VideoPlayer({
                     </div>
                     <Video.Duration
                       className={styles.duration}
-                      aria-label="Duration"
+                      aria-label={t("Duration")}
                     />
                   </ViewerHud.Pill>
                   <ViewerHud.Pill className={styles.speed}>

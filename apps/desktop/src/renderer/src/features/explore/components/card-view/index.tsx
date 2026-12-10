@@ -12,6 +12,7 @@ import { readCard } from "@/features/explore/lib/thumbnails";
 import { MediaViewer } from "@/features/saves";
 import type { Save } from "@/features/saves/types";
 import { isEditableTarget } from "@/shared/lib/editable-target";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /** The floating Details pane's width, and the room kept round it and the picture. */
@@ -76,6 +77,7 @@ export function CardView({
   /** The Save's Details pane, floated on the right. */
   details?: (id: string) => ReactNode;
 }) {
+  const t = useTranslate();
   const rootRef = useRef<HTMLDivElement>(null);
   const pictureRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<HTMLElement>(null);
@@ -226,7 +228,7 @@ export function CardView({
           ref={paneRef}
           data-rise
           className={styles.pane}
-          aria-label="Details"
+          aria-label={t("Details")}
         >
           {details(card.id)}
         </aside>

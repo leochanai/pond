@@ -10,6 +10,7 @@ import {
 import type { SaveTagPickerRequest } from "@/features/saves/state/tag-picker";
 import type { Save } from "@/features/saves/types";
 import { TagMenu } from "@/features/tags";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 
 function savesFor(ids: ReadonlyArray<string>): Array<Save> {
@@ -80,6 +81,7 @@ function SaveTagPicker({
   session: SaveTagPickerRequest;
   open: boolean;
 }) {
+  const t = useTranslate();
   const [preferences] = usePrefs("tagPicker");
   const fallbackRef = useRef<HTMLDivElement>(null);
   const saves = useSelector(savesStore, (state) =>
@@ -142,7 +144,7 @@ function SaveTagPicker({
             sideOffset={6}
             collisionPadding={{ top: 48 }}
           >
-            <PickerPanel.Popup aria-label="Add Tags">
+            <PickerPanel.Popup aria-label={t("Add Tags")}>
               <TagMenu
                 appliedKeys={applied}
                 mixedKeys={mixed}

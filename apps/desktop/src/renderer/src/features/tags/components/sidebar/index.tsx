@@ -15,6 +15,7 @@ import { useTags } from "@/features/tags/state/tags";
 import { tagsScope, useTagsScope } from "@/features/tags/state/tags-scope";
 import type { TagsScope } from "@/features/tags/state/tags-scope";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 function Row({
   scope,
@@ -62,6 +63,7 @@ function moreItems(): Array<MenuItemSpec> {
 }
 
 export function TagsSidebar() {
+  const t = useTranslate();
   const tags = useTags();
   const groups = useTagGroups();
   const scope = useTagsScope();
@@ -85,28 +87,28 @@ export function TagsSidebar() {
     <>
       <Sidebar.Group>
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Tags</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Tags")}</Sidebar.GroupLabel>
           <SpecMoreMenu label="More Tag Actions" buildItems={moreItems} />
         </Sidebar.GroupHeader>
-        <Sidebar.GroupContent aria-label="Tag Collections">
+        <Sidebar.GroupContent aria-label={t("Tag Collections")}>
           <Row
             scope="all"
             current={scope}
-            label="All"
+            label={t("All")}
             icon={<IconTag />}
             count={tags.length}
           />
           <Row
             scope="ungrouped"
             current={scope}
-            label="Uncategorized"
+            label={t("Uncategorized")}
             icon={<IconFolder />}
             count={ungrouped}
           />
           <Row
             scope="starred"
             current={scope}
-            label="Starred"
+            label={t("Starred")}
             icon={<IconStar />}
             count={starred}
           />
@@ -114,13 +116,13 @@ export function TagsSidebar() {
       </Sidebar.Group>
       <Sidebar.Group>
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Groups</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Groups")}</Sidebar.GroupLabel>
           <Tooltip label="New Group" side="right">
             <Button
               icon
               variant="ghost"
               size="xs"
-              aria-label="New Group"
+              aria-label={t("New Group")}
               onClick={() => tagCreation.request("group")}
             >
               <IconPlus size={12} />
@@ -128,7 +130,7 @@ export function TagsSidebar() {
           </Tooltip>
         </Sidebar.GroupHeader>
         {groups.length > 0 ? (
-          <Sidebar.GroupContent aria-label="Tag Groups">
+          <Sidebar.GroupContent aria-label={t("Tag Groups")}>
             {groups.map((group) => (
               <Row
                 key={group.id}

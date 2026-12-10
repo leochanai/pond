@@ -2,6 +2,7 @@ import { saves } from "@pond/schema/db";
 import { count, isNull } from "drizzle-orm";
 import { app, Menu } from "electron";
 import { blankDocumentDef } from "../shared/blank-documents";
+import { createTranslator, resolveAppLocale } from "../shared/i18n";
 import { resolveShortcuts } from "../shared/shortcuts";
 import { listInstalledBlankDocuments } from "./core/blank-documents";
 import { readLibraryIdentity } from "./core/library-identity";
@@ -9,6 +10,7 @@ import { readQueueSummary } from "./core/pipeline/queue-summary";
 import { getPrefs } from "./core/prefs";
 import { getDb } from "./db";
 import { menuAccelerator } from "./lib/menu-accelerator";
+import { systemLocale } from "./lib/system-locale";
 import { libraryRoot } from "./paths";
 import type { TrayOptions } from "./tray";
 import { buildTrayTemplate, trayHeaderLabel } from "./tray-status";
@@ -31,6 +33,9 @@ export async function buildMenu(
     loadTrayStatus(inflight),
     getPrefs().catch(() => null),
   ]);
+  const t = createTranslator(
+    resolveAppLocale(prefs?.preferences.locale ?? "system", systemLocale()),
+  );
   const template = buildTrayTemplate(
     status,
     {
@@ -42,11 +47,12 @@ export async function buildMenu(
       version: app.getVersion(),
       accelerators: await loadTrayAccelerators(prefs?.shortcuts),
       blankDocuments: loadTrayBlankDocuments(),
+      t,
     },
   );
   return {
     menu: Menu.buildFromTemplate(template),
-    tooltip: trayHeaderLabel(status),
+    tooltip: trayHeaderLabel(status, t),
     ingesting: status.ingesting,
     inflight: status.inflight,
   };

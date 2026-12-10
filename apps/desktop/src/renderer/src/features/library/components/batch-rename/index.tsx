@@ -16,6 +16,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface BatchRenameItem {
@@ -89,6 +90,7 @@ export function BatchRenameDialog({
   onRename: (request: BatchRenameRequest) => Promise<void>;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const id = useId();
   const patternRef = useRef<HTMLInputElement>(null);
   const findRef = useRef<HTMLInputElement>(null);
@@ -219,10 +221,10 @@ export function BatchRenameDialog({
             </Dialog.Header>
             <div className={styles.body}>
               <fieldset className={styles.options} disabled={busy}>
-                <legend className={styles.hidden}>Options</legend>
+                <legend className={styles.hidden}>{t("Options")}</legend>
                 <ToggleGroup
                   className={styles.segment}
-                  aria-label="Rename mode"
+                  aria-label={t("Rename mode")}
                   value={[mode]}
                   onValueChange={(value) => {
                     const next = value[0];
@@ -230,10 +232,10 @@ export function BatchRenameDialog({
                   }}
                 >
                   <Toggle type="button" size="sm" value="format">
-                    Format
+                    {t("Format")}
                   </Toggle>
                   <Toggle type="button" size="sm" value="replace">
-                    Replace Text
+                    {t("Replace Text")}
                   </Toggle>
                 </ToggleGroup>
                 {mode === "format" ? (
@@ -242,7 +244,7 @@ export function BatchRenameDialog({
                       className={styles.field}
                       invalid={(missing && !filled) || undefined}
                     >
-                      <Field.Label>Name</Field.Label>
+                      <Field.Label>{t("Name")}</Field.Label>
                       <Input.Root size="sm">
                         <Field.Control
                           render={
@@ -257,11 +259,13 @@ export function BatchRenameDialog({
                         />
                       </Input.Root>
                       {missing && !filled ? (
-                        <Field.Error match>Enter a name format.</Field.Error>
+                        <Field.Error match>
+                          {t("Enter a name format.")}
+                        </Field.Error>
                       ) : null}
                       <fieldset className={styles.tokens}>
                         <legend className={styles.hidden}>
-                          Insert into Name
+                          {t("Insert into Name")}
                         </legend>
                         {tokens.map(({ token, label }) => (
                           <Button
@@ -283,7 +287,7 @@ export function BatchRenameDialog({
                     </Field.Root>
                     {numbered ? (
                       <Field.Root className={styles.field}>
-                        <Field.Label>Start Numbering At</Field.Label>
+                        <Field.Label>{t("Start Numbering At")}</Field.Label>
                         <Input.Root size="sm">
                           <Field.Control
                             render={
@@ -306,7 +310,7 @@ export function BatchRenameDialog({
                       className={styles.field}
                       invalid={(missing && !filled) || undefined}
                     >
-                      <Field.Label>Find</Field.Label>
+                      <Field.Label>{t("Find")}</Field.Label>
                       <Input.Root size="sm">
                         <Field.Control
                           render={
@@ -322,11 +326,13 @@ export function BatchRenameDialog({
                         />
                       </Input.Root>
                       {missing && !filled ? (
-                        <Field.Error match>Enter the text to find.</Field.Error>
+                        <Field.Error match>
+                          {t("Enter the text to find.")}
+                        </Field.Error>
                       ) : null}
                     </Field.Root>
                     <Field.Root className={styles.field}>
-                      <Field.Label>Replace With</Field.Label>
+                      <Field.Label>{t("Replace With")}</Field.Label>
                       <Input.Root size="sm">
                         <Field.Control
                           render={
@@ -341,7 +347,7 @@ export function BatchRenameDialog({
                 )}
                 <div className={styles.field}>
                   <span id={`${id}-case`} className={styles.label}>
-                    Text Case
+                    {t("Text Case")}
                   </span>
                   <ToggleGroup
                     className={styles.segment}
@@ -378,11 +384,11 @@ export function BatchRenameDialog({
                     <Table.Row className={styles.head}>
                       {previews ? (
                         <Table.Head className={styles.thumb}>
-                          <span className={styles.hidden}>Preview</span>
+                          <span className={styles.hidden}>{t("Preview")}</span>
                         </Table.Head>
                       ) : null}
-                      <Table.Head>Current Name</Table.Head>
-                      <Table.Head>New Name</Table.Head>
+                      <Table.Head>{t("Current Name")}</Table.Head>
+                      <Table.Head>{t("New Name")}</Table.Head>
                     </Table.Row>
                   </Table.Header>
                   <Table.Body>
@@ -426,7 +432,7 @@ export function BatchRenameDialog({
             >
               <Dialog.Cancel disabled={busy} />
               <Button type="submit" loading={busy}>
-                Rename
+                {t("Rename")}
               </Button>
             </Dialog.Footer>
           </form>

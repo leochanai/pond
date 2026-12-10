@@ -1,5 +1,6 @@
 import { Button, Settings } from "@pond/ui";
 import { useQueryClient } from "@tanstack/react-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { savePrefsSection, usePrefs } from "@/shared/state/prefs";
 import { ModelCatalogTable } from "./catalog-table";
 import { ModelsLoading } from "./loading";
@@ -16,16 +17,17 @@ function CatalogUnavailable({
   message: string;
   onRetry: () => void;
 }) {
+  const t = useTranslate();
   return (
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Models unavailable</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Models unavailable")}</Settings.ItemTitle>
           <Settings.ItemDescription>{message}</Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <Button size="sm" onClick={onRetry}>
-            Retry
+            {t("Retry")}
           </Button>
         </Settings.ItemControl>
       </Settings.Item>
@@ -34,6 +36,7 @@ function CatalogUnavailable({
 }
 
 export function ModelsSection() {
+  const t = useTranslate();
   const [agent, , loaded] = usePrefs("agent");
   const client = useQueryClient();
   const { connectionsPending, pending, models, errors, loadError, retry } =
@@ -42,9 +45,9 @@ export function ModelsSection() {
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Models</Settings.Title>
+          <Settings.Title>{t("Models")}</Settings.Title>
           <Settings.Description>
-            Choose which models your fish can use.
+            {t("Choose which models your fish can use.")}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
@@ -62,7 +65,7 @@ export function ModelsSection() {
                   : "Some providers could not load models. Try again."}
               </span>
               <Button size="xs" variant="ghost" onClick={retry}>
-                Retry
+                {t("Retry")}
               </Button>
             </div>
           ) : null}

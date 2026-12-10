@@ -30,6 +30,7 @@ import {
   useSourcesFilters,
 } from "@/features/sources/state/sources-filters";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 const STATUS_ICONS = {
   active: <IconCircleCheck />,
@@ -87,6 +88,7 @@ function show(statuses: Array<SourceStatusId>, types: Array<string>): void {
 }
 
 export function SourcesSidebar() {
+  const t = useTranslate();
   const { rows } = useSourceTableRows();
   const filters = useSourcesFilters();
   const typeCounts = useMemo(() => {
@@ -103,7 +105,7 @@ export function SourcesSidebar() {
     <>
       <Sidebar.Group>
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Sources</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Sources")}</Sidebar.GroupLabel>
           <SpecMoreMenu
             label="More Source Actions"
             buildItems={() =>
@@ -118,9 +120,9 @@ export function SourcesSidebar() {
             }
           />
         </Sidebar.GroupHeader>
-        <Sidebar.GroupContent aria-label="Status">
+        <Sidebar.GroupContent aria-label={t("Status")}>
           <Row
-            label="All"
+            label={t("All")}
             icon={<IconNodes3 />}
             count={rows.length}
             active={unfiltered}
@@ -129,7 +131,7 @@ export function SourcesSidebar() {
           {SOURCE_STATUS_OPTIONS.map((status) => (
             <Row
               key={status.id}
-              label={status.label}
+              label={t(status.label)}
               icon={STATUS_ICONS[status.id]}
               count={rows.filter((row) => row.statusId === status.id).length}
               active={
@@ -142,13 +144,13 @@ export function SourcesSidebar() {
       </Sidebar.Group>
       <Sidebar.Group>
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Type</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Type")}</Sidebar.GroupLabel>
         </Sidebar.GroupHeader>
-        <Sidebar.GroupContent aria-label="Type">
+        <Sidebar.GroupContent aria-label={t("Type")}>
           {TYPES.map((type) => (
             <Row
               key={type.label}
-              label={type.label}
+              label={t(type.label)}
               icon={type.icon}
               count={typeCounts.get(type.label) ?? 0}
               active={

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
+import { useTranslate } from "@/shared/lib/i18n";
 import { parseMhtml } from "./mhtml";
 import type { MhtmlPage } from "./mhtml";
 import { sanitizeOfflineHtml } from "./sanitize";
@@ -28,6 +29,7 @@ export function SafeWebViewer({
   toolbarStart,
   toolbarActions,
 }: SafeWebViewerProps) {
+  const t = useTranslate();
   const [loaded, setLoaded] = useState<string | null>(null);
   const [pages, setPages] = useState<Array<MhtmlPage>>([]);
   const [pageIndex, setPageIndex] = useState(0);
@@ -111,7 +113,9 @@ export function SafeWebViewer({
           end={
             <>
               <span className={styles.hint}>
-                Scripts, forms, embeds, and network requests are disabled.
+                {t(
+                  "Scripts, forms, embeds, and network requests are disabled.",
+                )}
               </span>
               {pages.length > 1
                 ? pages.map((page, index) => (
@@ -130,12 +134,12 @@ export function SafeWebViewer({
         />
       </ChromePortal>
       {source === null ? (
-        <div className={styles.status}>Reading page</div>
+        <div className={styles.status}>{t("Reading page")}</div>
       ) : null}
       {source !== null && mode === "rendered" ? (
         <iframe
           className={styles.frame}
-          title="Offline HTML preview"
+          title={t("Offline HTML preview")}
           sandbox=""
           srcDoc={safeHtml}
         />

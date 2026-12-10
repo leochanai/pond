@@ -6,6 +6,7 @@ import { conversationMarkdown } from "../../../shared/conversation-markdown";
 import { FishIdSchema } from "../../../shared/fish-contracts";
 import { MCP_HOST_IDS, MCP_INSTALL_HOSTS } from "../../../shared/mcp-hosts";
 import type { QueryResult } from "../../../shared/query-contracts";
+import { tMain } from "../../lib/i18n";
 import { query } from "./params";
 import type { QueryHandlerMap } from "./params";
 
@@ -128,10 +129,10 @@ export const agentQueries = {
         await listMessages(chatId),
       );
       const picked = await dialog.showSaveDialog({
-        title: "Export Conversation",
+        title: tMain("Export Conversation"),
         defaultPath: "Conversation.md",
         filters: [{ name: "Markdown", extensions: ["md"] }],
-        buttonLabel: "Export",
+        buttonLabel: tMain("Export"),
       });
       if (picked.canceled || !picked.filePath) {
         return { ok: false, reason: "cancelled" };

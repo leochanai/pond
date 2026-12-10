@@ -8,6 +8,7 @@ import type {
 import { Input } from "@pond/ui";
 import { useId, useState } from "react";
 import { z } from "zod";
+import { useTranslate } from "@/shared/lib/i18n";
 import { stopMenuKeys } from "../menu-keys";
 import { FilterSelect } from "../select";
 import { useFilterDraft } from "../use-filter-draft";
@@ -150,6 +151,7 @@ export function CustomFilter({
   onApply: (predicate: Predicate) => void;
   onClear?: () => void;
 }) {
+  const t = useTranslate();
   const date = FIELD_META[field].type === "date";
   const startingUnit =
     initialUnit ?? (field === "fileSize" ? "kilobytes" : "seconds");
@@ -201,7 +203,7 @@ export function CustomFilter({
       {date ? (
         <div className={styles.row} data-date>
           <label className={styles.field} htmlFor={startId}>
-            From
+            {t("From")}
             <Input.Root size="sm">
               <Input.Field
                 id={startId}
@@ -212,7 +214,7 @@ export function CustomFilter({
             </Input.Root>
           </label>
           <label className={styles.field} htmlFor={endId}>
-            To
+            {t("To")}
             <Input.Root size="sm">
               <Input.Field
                 id={endId}
@@ -233,7 +235,7 @@ export function CustomFilter({
               step={field === "fileCount" ? 1 : "any"}
               value={start}
               onValueChange={(value) => edit(value, end)}
-              placeholder="Min"
+              placeholder={t("Min")}
               aria-label={
                 unchanged && current?.operator === "gt"
                   ? "More Than"
@@ -252,7 +254,7 @@ export function CustomFilter({
               step={field === "fileCount" ? 1 : "any"}
               value={end}
               onValueChange={(value) => edit(start, value)}
-              placeholder="Max"
+              placeholder={t("Max")}
               aria-label={
                 unchanged && current?.operator === "lt"
                   ? "Less Than"
@@ -289,7 +291,7 @@ export function CustomFilter({
       )}
       {(start || end) && !predicate ? (
         <p className={styles.error} role="status">
-          Enter a valid range with the minimum first.
+          {t("Enter a valid range with the minimum first.")}
         </p>
       ) : null}
     </form>

@@ -10,6 +10,7 @@ import {
 } from "@/features/saves";
 import type { ListColumnKey } from "@/features/saves";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { destinationControls } from "@/shared/lib/library-nav";
 import styles from "./styles.module.css";
 
@@ -58,6 +59,7 @@ export function buildListColumnItems(
 }
 
 export function ListHeader() {
+  const t = useTranslate();
   const columns = useListColumns();
   const { state, actions } = useView();
   const sortable = destinationControls(useLibraryNav()).sort;
@@ -76,7 +78,7 @@ export function ListHeader() {
       buildItems={() => buildListColumnItems(columns, setListColumn)}
     >
       <div className={styles.header}>
-        <span className={styles.preview}>Preview</span>
+        <span className={styles.preview}>{t("Preview")}</span>
         {LIST_COLUMN_OPTIONS.filter(({ key }) => columns[key]).map(
           ({ key, label }) => {
             const sortKey = sortable ? sortKeyFor(key) : null;

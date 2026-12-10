@@ -1,6 +1,7 @@
 import { Settings, Switch } from "@pond/ui";
 import { MCP_HOST_CATALOG } from "@shared/mcp-hosts";
 import type { McpHostDefinition } from "@shared/mcp-hosts";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { FishServersSection } from "./fish-servers";
 import { HostPopover } from "./host-popover";
@@ -32,14 +33,16 @@ const ACCESS = [
 ] as const;
 
 export function McpSection() {
+  const t = useTranslate();
   return (
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Model Context Protocol</Settings.Title>
+          <Settings.Title>{t("Model Context Protocol")}</Settings.Title>
           <Settings.Description>
-            Let Cursor and Claude search this library, and give your fish tools
-            from servers you run.
+            {t(
+              "Let Cursor and Claude search this library, and give your fish tools from servers you run.",
+            )}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
@@ -51,10 +54,11 @@ export function McpSection() {
 }
 
 function AccessSection() {
+  const t = useTranslate();
   const [agent, patch] = usePrefs("agent");
   return (
     <Settings.Section>
-      <Settings.SectionTitle>Access</Settings.SectionTitle>
+      <Settings.SectionTitle>{t("Access")}</Settings.SectionTitle>
       <Settings.List>
         {ACCESS.map((item) => (
           <Settings.Item key={item.key}>
@@ -81,9 +85,10 @@ function AccessSection() {
 }
 
 function AgentsSection() {
+  const t = useTranslate();
   return (
     <Settings.Section>
-      <Settings.SectionTitle>Agents</Settings.SectionTitle>
+      <Settings.SectionTitle>{t("Agents")}</Settings.SectionTitle>
       <Settings.List>
         {MCP_HOST_CATALOG.map((host) => (
           <HostRow key={host.id} host={host} />

@@ -1,26 +1,29 @@
 import { IconScanImage, IconSparkle } from "@pond/icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Art } from "../../../demo";
 import { Score, Thumb } from "../results";
 import styles from "./styles.module.css";
 
 export function ScannedText() {
+  const t = useTranslate();
   return (
     <span className={styles.scan}>
       <span className={styles.panel} data-tilt>
-        <span className={styles.found}>Spring Menu</span>
+        <span className={styles.found}>{t("Spring Menu")}</span>
         <span className={styles.bar} />
         <span className={styles.bar} />
         <span className={styles.bar} data-short />
       </span>
       <span className={styles.pill}>
         <IconScanImage size={12} />
-        Spring Menu
+        {t("Spring Menu")}
       </span>
     </span>
   );
 }
 
 export function CaptionedPhoto() {
+  const t = useTranslate();
   return (
     <span className={styles.captioned}>
       <span className={styles.frame}>
@@ -28,7 +31,7 @@ export function CaptionedPhoto() {
       </span>
       <span className={styles.pill}>
         <IconSparkle size={10} className={styles.accent} />
-        Boats at sunset
+        {t("Boats at sunset")}
       </span>
     </span>
   );

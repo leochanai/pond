@@ -34,6 +34,7 @@ import { resultNavigation } from "@/features/saves/navigation";
 import { useSavePaging } from "@/features/saves/pool";
 import type { Save } from "@/features/saves/types";
 import { MatchesEmpty } from "@/shared/components/matches-empty";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { LibraryNav } from "@/shared/lib/library-nav";
 import { usePrefs } from "@/shared/state/prefs";
 import { buildEmptyGalleryMenu } from "./empty-gallery-menu";
@@ -97,6 +98,7 @@ function LibraryEmptyState({
 }
 
 export function LibraryView() {
+  const t = useTranslate();
   const data = useLibraryState();
   const marquee = useRectangleSelection();
   const nav = useLibraryNav() ?? ALL;
@@ -230,7 +232,7 @@ export function LibraryView() {
               variant="text"
               onClick={() => void data.paging.retry()}
             >
-              Try Again
+              {t("Try Again")}
             </Button>
           </div>
         ) : !data.bootReady ||

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
 import { EnumSelect } from "@/shared/components/enum-select";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Frame } from "../frame";
 import {
   estimateByDuration,
@@ -41,6 +42,7 @@ export function ListPage({
   request,
   onRequestChange,
 }: ListPageProps) {
+  const t = useTranslate();
   const reduceMotion = useReducedMotion() ?? false;
   const id = useId();
   const selectable = rows.filter((row) => row.state !== "failed");
@@ -55,7 +57,7 @@ export function ListPage({
       {request.mode === "video" ? (
         <OptionRow label="Quality" hint="Each download uses the closest match.">
           <EnumSelect
-            aria-label="Quality"
+            aria-label={t("Quality")}
             value={request.maxHeight ?? 1080}
             onValueChange={(maxHeight) => onRequestChange({ maxHeight })}
             options={LIST_HEIGHTS.map((height) => ({
@@ -68,7 +70,7 @@ export function ListPage({
       ) : request.mode === "audio" ? (
         <OptionRow label="Format">
           <EnumSelect
-            aria-label="Format"
+            aria-label={t("Format")}
             value={request.audioFormat}
             onValueChange={(audioFormat) => onRequestChange({ audioFormat })}
             options={[
@@ -96,7 +98,7 @@ export function ListPage({
             <Checkbox.Indicator />
           </Checkbox.Root>
           <span>
-            {selected} of {selectable.length} selected
+            {selected} {t("of")} {selectable.length} {t("selected")}
           </span>
         </label>
         <ul className={styles.rows}>

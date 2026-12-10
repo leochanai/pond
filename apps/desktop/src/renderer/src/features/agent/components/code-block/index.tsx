@@ -3,6 +3,7 @@ import { Button } from "@pond/ui";
 import { clsx as cn } from "clsx";
 import { useState } from "react";
 import type { ComponentPropsWithoutRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface HeaderProps extends ComponentPropsWithoutRef<"div"> {
@@ -11,6 +12,7 @@ interface HeaderProps extends ComponentPropsWithoutRef<"div"> {
 }
 
 function Header({ code, language, className, ...props }: HeaderProps) {
+  const t = useTranslate();
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const copied = copiedCode === code;
   const [error, setError] = useState(false);
@@ -30,12 +32,12 @@ function Header({ code, language, className, ...props }: HeaderProps) {
         size="xs"
         variant="ghost"
         onClick={() => void copy()}
-        aria-label="Copy Code"
+        aria-label={t("Copy Code")}
       >
         {copied ? <IconCheck /> : <IconCopy />}
         {copied ? "Copied" : "Copy"}
       </Button>
-      {error && <span role="status">Select the code to copy it</span>}
+      {error && <span role="status">{t("Select the code to copy it")}</span>}
     </div>
   );
 }

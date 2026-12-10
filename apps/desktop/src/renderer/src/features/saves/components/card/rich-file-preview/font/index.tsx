@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { LibraryCardView } from "@/features/saves/components/card/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function FontCardPreview({
@@ -11,6 +12,7 @@ export function FontCardPreview({
   saveId: string;
   view?: LibraryCardView;
 }) {
+  const t = useTranslate();
   const family = useMemo(
     () => `pond-card-${saveId.replaceAll(/[^a-zA-Z0-9_-]/g, "")}`,
     [saveId],
@@ -45,7 +47,7 @@ export function FontCardPreview({
       data-loaded={loaded || undefined}
     >
       <span>ABCDEFG</span>
-      <span>abcdefg</span>
+      <span>{t("abcdefg")}</span>
       <span>0123456</span>
     </div>
   );

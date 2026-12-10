@@ -1,5 +1,6 @@
 import type { MenuItemConstructorOptions } from "electron";
 import type { MenuActionId } from "../../shared/constants";
+import type { Translate } from "../../shared/i18n";
 import type { ShortcutId } from "../../shared/shortcuts";
 
 export type AppMenuItem = MenuItemConstructorOptions;
@@ -33,5 +34,7 @@ export interface AppMenuContext {
     id: MenuActionId,
   ) => NonNullable<MenuItemConstructorOptions["click"]>;
   showLogs: () => void;
+  /** Translates English menu copy into the app locale. */
+  t: Translate;
   verifyLibrary: () => void;
 }

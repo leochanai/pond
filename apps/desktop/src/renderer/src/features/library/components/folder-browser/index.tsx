@@ -32,6 +32,7 @@ import { useResolvedTheme } from "@/shared/hooks/use-resolved-theme";
 import { FolderIcon } from "@/shared/lib/folder-icons";
 import type { FolderIconId } from "@/shared/lib/folder-icons";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { onSyncRefetch } from "@/shared/lib/sync-refetch";
 import { usePrefs } from "@/shared/state/prefs";
 import { useOrganizationTree } from "../../hooks/use-organization-tree";
@@ -253,6 +254,7 @@ export function FolderBrowser({
   /** Receives the Contents header when it sits inside the grid, between pinned Saves and the rest. */
   children?: (divider: ReactNode) => ReactNode;
 }) {
+  const t = useTranslate();
   const folders = useFolders();
   const [folderViews] = usePrefs("folderViews");
   const [viewer] = usePrefs("viewer");
@@ -314,12 +316,15 @@ export function FolderBrowser({
   const divided = pinned !== undefined && !pinned.collapsed && showContents;
   const contentsHeader = (
     <div className={styles.header}>
-      <h2 id="contents-title">Contents ({formatNumber(contentCount)})</h2>
+      <h2 id="contents-title">
+        {t("Contents (")}
+        {formatNumber(contentCount)})
+      </h2>
       {downloading > 0 ? (
         <span className={styles.downloading} role="status">
           {`Downloading ${formatPlural(downloading, SAVES)}`}
           <ButtonLink to="/downloads" size="xs" variant="text">
-            Open Downloads
+            {t("Open Downloads")}
           </ButtonLink>
         </span>
       ) : null}
@@ -334,20 +339,25 @@ export function FolderBrowser({
       {children.length > 0 ? (
         <section className={styles.section} aria-labelledby="subfolders-title">
           <div className={styles.header}>
-            <h2 id="subfolders-title">Subfolders ({children.length})</h2>
+            <h2 id="subfolders-title">
+              {t("Subfolders (")}
+              {children.length})
+            </h2>
           </div>
           {organization.selected.length ? (
             <fieldset
               className={styles.selection}
-              aria-label="Selected folders"
+              aria-label={t("Selected folders")}
             >
-              <span>{organization.selected.length} folders selected</span>
+              <span>
+                {organization.selected.length} {t("folders selected")}
+              </span>
               <Button
                 size="sm"
                 variant="ghost"
                 onClick={() => enterFolders(organization.selected, true)}
               >
-                Open Selected
+                {t("Open Selected")}
               </Button>
               <SpecMenu
                 search
@@ -355,7 +365,7 @@ export function FolderBrowser({
                 buildItems={() => buildMoveFolderItems(organization.selected)}
               >
                 <Menu.Trigger size="sm" variant="ghost">
-                  Move
+                  {t("Move")}
                 </Menu.Trigger>
               </SpecMenu>
               <Button
@@ -365,14 +375,14 @@ export function FolderBrowser({
                   openOrganizationRenameDialog("folders", organization.selected)
                 }
               >
-                Rename
+                {t("Rename")}
               </Button>
             </fieldset>
           ) : null}
           <div
             ref={treeRoot}
             role="tree"
-            aria-label="Subfolders"
+            aria-label={t("Subfolders")}
             aria-multiselectable
           >
             <ul className={styles.grid} style={{ gap }}>
@@ -418,7 +428,8 @@ export function FolderBrowser({
                   onClick={pinned.onToggle}
                 >
                   <IconChevronRight size={12} />
-                  Pinned ({formatNumber(pinned.count)})
+                  {t("Pinned (")}
+                  {formatNumber(pinned.count)})
                 </Button>
               </h2>
             </div>

@@ -11,6 +11,7 @@ import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-
 import type { ChapterCue } from "@/features/saves/lib/media/chapters-vtt";
 import { beginSaveDrag } from "@/features/saves/lib/start-drag";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface MediaSlide {
@@ -229,12 +230,13 @@ function VideoSlide({
 }
 
 function PosterSlide({ slide, saveId }: { slide: MediaSlide; saveId: string }) {
+  const t = useTranslate();
   if (!slide.posterUrl) return <div className={styles["media-shell"]} />;
   return (
     <button
       type="button"
       className={styles["media-shell"]}
-      aria-label="Drag save"
+      aria-label={t("Drag save")}
       draggable
       onDragStart={(event) => {
         beginSaveDrag(saveId, event);

@@ -2,6 +2,7 @@ import { IconBarsFilter, IconMerge, IconPencil, IconTrash } from "@pond/icons";
 import { Button, Chip } from "@pond/ui";
 import type { MenuItemSpec } from "@pond/ui";
 import { FOLDER_SWATCHES } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { shortcutGlyphs } from "@/shared/lib/shortcuts";
 import styles from "./styles.module.css";
 
@@ -23,8 +24,9 @@ function ColorSwatches({
   color: string | null;
   onChange: (color: string | null) => void;
 }) {
+  const t = useTranslate();
   return (
-    <fieldset className={styles.palette} aria-label="Group Color">
+    <fieldset className={styles.palette} aria-label={t("Group Color")}>
       {FOLDER_SWATCHES.map((swatch) => (
         <Button
           key={swatch.label}

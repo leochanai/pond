@@ -2,15 +2,16 @@ import { DEFAULT_PREFS, PrefsSchema } from "@pond/schema";
 import type { Prefs } from "@pond/schema";
 import type { WirePrefsPatch } from "@shared/wire";
 import { useSelector } from "@tanstack/react-store";
-import { Store } from "@tanstack/store";
 import { useEffect } from "react";
 import { notify } from "@/shared/lib/toast";
+import type { PrefsState } from "./prefs-store";
+import {
+  getPrefsSnapshot,
+  prefsStore,
+  subscribePrefsSnapshot,
+} from "./prefs-store";
 
-interface PrefsState {
-  readonly value: Prefs | null;
-}
-
-const prefsStore = new Store<PrefsState>({ value: null });
+export { getPrefsSnapshot, subscribePrefsSnapshot };
 
 function isSection(prefs: Prefs, key: string): key is keyof Prefs {
   return Object.hasOwn(prefs, key);
@@ -111,15 +112,6 @@ export function usePrefs<K extends keyof Prefs>(
   };
 
   return [value ?? DEFAULT_PREFS[section], patch, value !== null];
-}
-
-export function getPrefsSnapshot(): Prefs | null {
-  return prefsStore.state.value;
-}
-
-export function subscribePrefsSnapshot(listener: () => void): () => void {
-  const subscription = prefsStore.subscribe(listener);
-  return () => subscription.unsubscribe();
 }
 
 let saveQueue = Promise.resolve();

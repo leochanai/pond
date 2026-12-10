@@ -2,6 +2,7 @@ import { Button, Keyboard, PickerPanel } from "@pond/ui";
 import { useEffect, useId, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { FolderIcon, folderColorCss } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { FolderMenuItem } from "../folder-menu";
 import styles from "./styles.module.css";
 
@@ -28,6 +29,7 @@ export function RecentFolderMenu({
   onPick,
   onShowAll,
 }: RecentFolderMenuProps) {
+  const t = useTranslate();
   const listId = useId();
   const shown = folders.slice(0, RECENT_FOLDER_LIMIT);
   const [active, setActive] = useState(0);
@@ -72,13 +74,13 @@ export function RecentFolderMenu({
   return (
     <PickerPanel.Surface className={styles.root}>
       <PickerPanel.Header className={styles.header}>
-        <span className={styles.title}>Add to Recent Folder</span>
+        <span className={styles.title}>{t("Add to Recent Folder")}</span>
       </PickerPanel.Header>
       <PickerPanel.Collection
         id={listId}
         className={styles.list}
         role="listbox"
-        aria-label="Recent Folders"
+        aria-label={t("Recent Folders")}
         aria-activedescendant={activeOption}
         tabIndex={0}
         onKeyDown={onKeyDown}
@@ -112,13 +114,13 @@ export function RecentFolderMenu({
         })}
         {!shown.length ? (
           <PickerPanel.Empty>
-            Folders you add Saves to show up here.
+            {t("Folders you add Saves to show up here.")}
           </PickerPanel.Empty>
         ) : null}
       </PickerPanel.Collection>
       <PickerPanel.Footer className={styles.footer}>
         <Button size="xs" variant="ghost" onClick={onShowAll}>
-          All Folders
+          {t("All Folders")}
         </Button>
       </PickerPanel.Footer>
     </PickerPanel.Surface>

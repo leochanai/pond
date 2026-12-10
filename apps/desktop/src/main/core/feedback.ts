@@ -1,5 +1,6 @@
 import { Notification, shell } from "electron";
 import type { FeedbackEvent } from "../../shared/feedback";
+import { tMain } from "../lib/i18n";
 import { getPrefs } from "./prefs";
 
 interface FeedbackMessage {
@@ -60,7 +61,8 @@ const service = createFeedbackService({
     };
   },
   notificationsSupported: () => Notification.isSupported(),
-  showNotification: (title) => new Notification({ title, silent: true }).show(),
+  showNotification: (title) =>
+    new Notification({ title: tMain(title), silent: true }).show(),
 });
 
 export function emitFeedback(event: FeedbackEvent): Promise<void> {

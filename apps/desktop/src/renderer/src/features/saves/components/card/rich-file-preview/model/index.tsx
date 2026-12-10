@@ -15,6 +15,7 @@ import {
 import type { Material, Mesh, Object3D, Texture } from "three";
 import type { LibraryCardView } from "@/features/saves/components/card/types";
 import { loadModel } from "@/features/saves/components/viewers/model-viewer/load-model";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ModelCardPreview({
@@ -26,6 +27,7 @@ export function ModelCardPreview({
   path: string;
   view?: LibraryCardView;
 }) {
+  const t = useTranslate();
   const rootRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
@@ -108,11 +110,11 @@ export function ModelCardPreview({
   return (
     <div className={styles.model} data-view={view} data-status={status}>
       <div ref={rootRef} className={styles.canvas} />
-      {status === "loading" ? <span>Loading model</span> : null}
+      {status === "loading" ? <span>{t("Loading model")}</span> : null}
       {status === "failed" ? (
         <div className={styles.fallback}>
           <strong>3D</strong>
-          <span>Interactive model</span>
+          <span>{t("Interactive model")}</span>
         </div>
       ) : null}
     </div>

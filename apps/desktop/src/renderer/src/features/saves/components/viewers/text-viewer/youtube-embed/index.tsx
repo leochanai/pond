@@ -12,6 +12,7 @@ import type { LexicalEditor } from "lexical";
 import { useMemo } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   $createYouTubeNode,
   parseYouTubeId,
@@ -87,8 +88,9 @@ export function YouTubeEmbed() {
 }
 
 function EmbedMenu({ children }: { children: React.ReactNode }) {
+  const t = useTranslate();
   return (
-    <Menu.Surface className={styles.slash} aria-label="Embed">
+    <Menu.Surface className={styles.slash} aria-label={t("Embed")}>
       <div className={styles.commands} data-scroll-fade="vertical">
         <Menu.Group>{children}</Menu.Group>
       </div>

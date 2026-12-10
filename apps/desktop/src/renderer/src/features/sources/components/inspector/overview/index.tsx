@@ -15,6 +15,7 @@ import {
 } from "@/features/sources/hooks/use-source-activity";
 import { getSourceDef } from "@/features/sources/lib/registry";
 import { formatBytes, formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const RECENT_COUNT = 8;
@@ -44,6 +45,7 @@ export function SourceOverview({
   identity: SourceIdentity;
   model: CardModel;
 }) {
+  const t = useTranslate();
   const overview = useSourceOverview(id);
   const recentSaves = useSourceRecent(id);
   const history = useSourceHistory(source, id);
@@ -110,7 +112,7 @@ export function SourceOverview({
 
       <Settings.Section>
         <Settings.SectionDetails>
-          <Settings.SectionTitle>Recent Saves</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Recent Saves")}</Settings.SectionTitle>
           <Settings.SectionAction>
             <Button
               size="sm"
@@ -118,7 +120,7 @@ export function SourceOverview({
               disabled={recent.length === 0}
               onClick={() => viewAccountItems(id)}
             >
-              Show All
+              {t("Show All")}
             </Button>
           </Settings.SectionAction>
         </Settings.SectionDetails>

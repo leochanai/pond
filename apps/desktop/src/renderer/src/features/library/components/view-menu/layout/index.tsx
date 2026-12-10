@@ -1,6 +1,7 @@
 import { Select } from "@pond/ui";
 import { useView } from "@/features/library/hooks/use-view";
 import type { LayoutValue } from "@/features/library/lib/view-prefs";
+import { useTranslate } from "@/shared/lib/i18n";
 import { ViewMenuRow } from "../row";
 
 const OPTIONS: Array<{ value: LayoutValue; label: string }> = [
@@ -11,6 +12,7 @@ const OPTIONS: Array<{ value: LayoutValue; label: string }> = [
 ];
 
 export function LayoutSection() {
+  const t = useTranslate();
   const { state, actions } = useView();
 
   return (
@@ -22,7 +24,7 @@ export function LayoutSection() {
       }}
     >
       <ViewMenuRow.Root>
-        <Select.Label className={ViewMenuRow.Label}>Layout</Select.Label>
+        <Select.Label className={ViewMenuRow.Label}>{t("Layout")}</Select.Label>
         <Select.Trigger size="sm" className={ViewMenuRow.Select}>
           <Select.Value />
         </Select.Trigger>

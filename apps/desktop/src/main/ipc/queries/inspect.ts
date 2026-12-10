@@ -5,6 +5,7 @@ import { readAutoImportLog, startAutoImport } from "../../core/auto-import";
 import { saveCropCopy } from "../../core/crop-copy";
 import { applyImageTransformToFile } from "../../core/image-transform";
 import { getPrefs, setPrefs } from "../../core/prefs";
+import { tMain } from "../../lib/i18n";
 import { probeVideoDims } from "../../lib/video-dims";
 import { resolveSaveFilePath } from "../helpers";
 import { query } from "./params";
@@ -85,11 +86,11 @@ export const inspectQueries = {
     const result = win
       ? await dialog.showOpenDialog(win, {
           properties: ["openDirectory"],
-          message: "Choose a folder to watch",
+          message: tMain("Choose a folder to watch"),
         })
       : await dialog.showOpenDialog({
           properties: ["openDirectory"],
-          message: "Choose a folder to watch",
+          message: tMain("Choose a folder to watch"),
         });
     if (result.canceled || !result.filePaths[0]) {
       return { ok: false, reason: "cancelled" };

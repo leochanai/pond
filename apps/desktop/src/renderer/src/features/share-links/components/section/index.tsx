@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { copyShareLink, openShareLink } from "@/features/share-links/lib/share";
 import { formatBytes, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { ShareHostDialog } from "../host-dialog";
 
@@ -24,6 +25,7 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
 });
 
 export function ShareLinksSection() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [editing, setEditing] = useState(false);
   const host = useQuery({
@@ -49,17 +51,17 @@ export function ShareLinksSection() {
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Share Links</Settings.Title>
+          <Settings.Title>{t("Share Links")}</Settings.Title>
           <Settings.Description>
-            Publish read-only pages of Saves and Folders to storage you own.
-            There is no Pond server: anyone with a link reads it from your Share
-            Host.
+            {t(
+              "Publish read-only pages of Saves and Folders to storage you own. There is no Pond server: anyone with a link reads it from your Share Host.",
+            )}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
       <Settings.Section>
         <Settings.SectionDetails>
-          <Settings.SectionTitle>Share Host</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Share Host")}</Settings.SectionTitle>
         </Settings.SectionDetails>
         <Settings.List>
           <HostRow
@@ -72,7 +74,7 @@ export function ShareLinksSection() {
       </Settings.Section>
       <Settings.Section>
         <Settings.SectionDetails>
-          <Settings.SectionTitle>Links</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Links")}</Settings.SectionTitle>
         </Settings.SectionDetails>
         <Settings.List>
           {links.data?.length ? (
@@ -91,8 +93,9 @@ export function ShareLinksSection() {
                   {links.isPending ? "Loading Share Links" : "No Share Links"}
                 </Settings.ItemTitle>
                 <Settings.ItemDescription>
-                  Choose Create Share Link from a Save&apos;s or Folder&apos;s
-                  Export menu.
+                  {t(
+                    "Choose Create Share Link from a Save's or Folder's Export menu.",
+                  )}
                 </Settings.ItemDescription>
               </Settings.ItemDetails>
             </Settings.Item>
@@ -121,6 +124,7 @@ function HostRow({
   onEdit: () => void;
   onRemoved: () => Promise<void>;
 }) {
+  const t = useTranslate();
   if (!host) {
     return (
       <Settings.Item>
@@ -129,7 +133,7 @@ function HostRow({
             {loading ? "Loading" : "No Share Host"}
           </Settings.ItemTitle>
           <Settings.ItemDescription>
-            A bucket you own, such as Cloudflare R2.
+            {t("A bucket you own, such as Cloudflare R2.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
@@ -139,7 +143,7 @@ function HostRow({
             disabled={loading}
             onClick={onEdit}
           >
-            Set Up
+            {t("Set Up")}
           </Button>
         </Settings.ItemControl>
       </Settings.Item>
@@ -160,7 +164,7 @@ function HostRow({
       </Settings.ItemDetails>
       <Settings.ItemControl>
         <Button size="sm" variant="secondary" onClick={onEdit}>
-          Edit
+          {t("Edit")}
         </Button>
         <Button
           size="sm"
@@ -179,7 +183,7 @@ function HostRow({
             })
           }
         >
-          Remove
+          {t("Remove")}
         </Button>
       </Settings.ItemControl>
     </Settings.Item>
@@ -210,6 +214,7 @@ function LinkRow({
   canChange: boolean;
   onChanged: () => Promise<void>;
 }) {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
 
   async function update() {
@@ -256,10 +261,10 @@ function LinkRow({
               variant="ghost"
               onClick={() => openShareLink(link.url)}
             >
-              Open
+              {t("Open")}
             </Button>
             <Button size="sm" variant="ghost" onClick={() => void copy()}>
-              Copy Link
+              {t("Copy Link")}
             </Button>
           </>
         ) : null}
@@ -291,7 +296,7 @@ function LinkRow({
             })
           }
         >
-          Stop Sharing
+          {t("Stop Sharing")}
         </Button>
       </Settings.ItemControl>
     </Settings.Item>

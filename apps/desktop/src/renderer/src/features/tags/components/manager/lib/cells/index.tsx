@@ -3,6 +3,7 @@ import { Menu } from "@pond/ui";
 import type { MouseEvent } from "react";
 import { InlineNameEditor } from "@/shared/components/inline-name-editor";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { useTagRow } from "../row-context";
 import styles from "./styles.module.css";
 
@@ -38,6 +39,7 @@ export function NameCell({ index = false }: { index?: boolean }) {
 }
 
 export function ActionsCell() {
+  const t = useTranslate();
   const { renaming, buildMenuItems } = useTagRow();
   if (renaming) return null;
   return (
@@ -47,7 +49,7 @@ export function ActionsCell() {
         size="xs"
         variant="text"
         className={styles.action}
-        aria-label="More Actions"
+        aria-label={t("More Actions")}
         onClick={stop}
       >
         <Dots size={12} />

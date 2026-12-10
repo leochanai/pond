@@ -3,6 +3,8 @@ import type { WebContents } from "electron";
 import log from "electron-log/main.js";
 import { IPC } from "../../shared/constants";
 import type { MenuActionEvent, MenuActionId } from "../../shared/constants";
+import type { AppLocale } from "../../shared/i18n";
+import { createTranslator } from "../../shared/i18n";
 import { resolveShortcuts } from "../../shared/shortcuts";
 import type { ShortcutId, ShortcutPreferences } from "../../shared/shortcuts";
 import { routeCombineImagesZoom } from "../core/combine-images-window";
@@ -19,6 +21,7 @@ import type { AppMenuContext } from "./types";
 
 export interface AppMenuRuntimeDeps {
   focusedOrMain: () => BrowserWindow | null;
+  locale: AppLocale;
   /** Resolves after a recreated Library window finishes loading, so callers can send it IPC. */
   openLibraryWindow: () => Promise<void>;
   shortcuts: ShortcutPreferences;
@@ -108,6 +111,7 @@ export function createAppMenuContext(deps: AppMenuRuntimeDeps): AppMenuContext {
     showLogs: () => {
       void shell.openPath(app.getPath("logs"));
     },
+    t: createTranslator(deps.locale),
     verifyLibrary: () => {
       void verifyLibrary();
     },

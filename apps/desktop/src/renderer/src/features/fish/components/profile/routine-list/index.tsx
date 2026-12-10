@@ -2,6 +2,7 @@ import { Badge, Empty, Switch } from "@pond/ui";
 import type { FishRoutine, FishSummary } from "@shared/fish-contracts";
 import { describeWhen, isRoutineDue } from "@shared/fish-routine";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { routineItems, setRoutinePaused } from "../../../lib/menu";
 import { useNow } from "../../../lib/use-now";
 import styles from "./styles.module.css";
@@ -38,11 +39,12 @@ export function RoutineList({
   fish: FishSummary;
   onEditRoutine?: (routine: FishRoutine) => void;
 }) {
+  const t = useTranslate();
   const now = useNow();
   if (!fish.routines.length) {
     return (
       <Empty.Root size="inline" variant="dashed">
-        <Empty.Description>No Routines Yet</Empty.Description>
+        <Empty.Description>{t("No Routines Yet")}</Empty.Description>
       </Empty.Root>
     );
   }

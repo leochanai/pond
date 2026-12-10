@@ -34,6 +34,7 @@ import { pool } from "@/features/saves/state/pool";
 import type { Save } from "@/features/saves/types";
 import { stopAppHotkeysFromEditable } from "@/shared/lib/editable-target";
 import { formatAbsolute } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
@@ -372,6 +373,7 @@ function NoteEditor({
   /** Lets a read-only Note tick its checklist items. */
   onTick?: (() => void) | null;
 }) {
+  const t = useTranslate();
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
   const attach = useCallback(
     (node: HTMLDivElement | null) => {
@@ -403,7 +405,7 @@ function NoteEditor({
             {writable ? (
               <ContentEditable
                 className={styles.editor}
-                aria-label="Note"
+                aria-label={t("Note")}
                 aria-placeholder={NOTE_BODY_PLACEHOLDER}
                 placeholder={
                   <div className={styles.placeholder}>
@@ -415,7 +417,7 @@ function NoteEditor({
             ) : (
               <ContentEditable
                 className={styles.editor}
-                aria-label="Note"
+                aria-label={t("Note")}
                 onKeyDown={stopAppHotkeysFromEditable}
               />
             )}
@@ -465,6 +467,7 @@ function SourceEditor({
   writable: boolean;
   onChange: (text: string) => void;
 }) {
+  const t = useTranslate();
   const [text, setText] = useState(initial);
   const persist = useMemo(
     () =>
@@ -488,7 +491,7 @@ function SourceEditor({
         value={text}
         readOnly={!writable}
         spellCheck={false}
-        aria-label="Markdown"
+        aria-label={t("Markdown")}
         onChange={(event) => {
           const next = event.target.value;
           setText(next);
@@ -522,10 +525,11 @@ async function writeNoteSource(id: string, source: string): Promise<void> {
 
 /** Linear's quiet line under the title: when the Note was made. */
 function NoteMeta({ save }: { save: Save }) {
+  const t = useTranslate();
   const created = new Date(save.savedAt);
   return (
     <p className={styles.meta}>
-      Created{" "}
+      {t("Created")}{" "}
       <time
         dateTime={created.toISOString()}
         title={formatAbsolute(save.savedAt)}
@@ -545,6 +549,7 @@ function TitleField({
   title: string;
   autoFocus: boolean;
 }) {
+  const t = useTranslate();
   const [editor] = useLexicalComposerContext();
   const [draft, setDraft] = useState(title);
   const [syncedTitle, setSyncedTitle] = useState(title);
@@ -589,7 +594,7 @@ function TitleField({
       className={styles.title}
       value={draft}
       placeholder={NOTE_TITLE_PLACEHOLDER}
-      aria-label="Title"
+      aria-label={t("Title")}
       onChange={(event) => {
         const next = event.target.value;
         setDraft(next);

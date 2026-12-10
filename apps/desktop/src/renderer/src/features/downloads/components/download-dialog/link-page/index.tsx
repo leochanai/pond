@@ -2,6 +2,7 @@ import { IconLink2 } from "@pond/icons";
 import { Button, Dialog, Input, Reveal, Shimmer } from "@pond/ui";
 import { extractLinks } from "@shared/downloader-contracts";
 import { clsx as cn } from "clsx";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface LinkError {
@@ -24,6 +25,7 @@ export function LinkField({
   autoFocus,
   className,
 }: LinkFieldProps) {
+  const t = useTranslate();
   return (
     <Input.Root className={cn(styles.input, className)}>
       <Input.Icon>
@@ -35,7 +37,7 @@ export function LinkField({
         inputMode="url"
         autoComplete="off"
         spellCheck={false}
-        aria-label="Link"
+        aria-label={t("Link")}
         aria-invalid={error ? true : undefined}
         placeholder="https://"
         value={value}
@@ -59,13 +61,16 @@ interface LinkStatusProps {
 
 /** Reading row or the reason a link failed, under the link field. */
 export function LinkStatus({ busy = false, error }: LinkStatusProps) {
+  const t = useTranslate();
   return (
     <div role="status" className={styles.status}>
       <Reveal visible={busy} initial={false}>
         <div className={styles.skeleton}>
           <span className={styles.poster} />
           <span className={styles.lines}>
-            <Shimmer.Root className={styles.reading}>Reading link</Shimmer.Root>
+            <Shimmer.Root className={styles.reading}>
+              {t("Reading link")}
+            </Shimmer.Root>
             <span className={styles.line} />
           </span>
         </div>
@@ -97,11 +102,13 @@ interface LinkPageProps {
 }
 
 export function LinkPage({ value, onValueChange, busy, error }: LinkPageProps) {
+  const t = useTranslate();
   return (
     <div className={styles.page}>
       <Dialog.Description className={styles.description}>
-        Paste a link to a video, post, page, file or playlist. Pond saves it to
-        your library.
+        {t(
+          "Paste a link to a video, post, page, file or playlist. Pond saves it to your library.",
+        )}
       </Dialog.Description>
       <LinkField
         autoFocus

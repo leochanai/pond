@@ -2,6 +2,7 @@ import { IconGrid, IconMagnifier } from "@pond/icons";
 import type { Source } from "@pond/schema/db";
 import { BrandTile } from "@/features/sources";
 import { Intro } from "@/shared/components/intro";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const COLUMNS: ReadonlyArray<
@@ -15,14 +16,17 @@ const COLUMNS: ReadonlyArray<
 
 /** A still of a filled grid, searched in plain words, with one Save lifted. */
 export function LibraryPreview() {
+  const t = useTranslate();
   return (
     <Intro.Preview>
       <Intro.Window>
         <span className={styles.header}>
-          <Intro.Heading icon={<IconGrid size={12} />}>Library</Intro.Heading>
+          <Intro.Heading icon={<IconGrid size={12} />}>
+            {t("Library")}
+          </Intro.Heading>
           <Intro.Pill>
             <IconMagnifier size={12} />
-            chairs by a window
+            {t("chairs by a window")}
           </Intro.Pill>
         </span>
         <span className={styles.grid}>

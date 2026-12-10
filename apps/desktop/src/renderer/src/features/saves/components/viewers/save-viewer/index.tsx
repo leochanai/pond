@@ -30,6 +30,7 @@ import type { ViewerItem } from "@/features/saves/lib/media/viewer-item";
 import { openSave } from "@/features/saves/lib/save-nav";
 import type { Save } from "@/features/saves/types";
 import { useResolvedTheme } from "@/shared/hooks/use-resolved-theme";
+import { useTranslate } from "@/shared/lib/i18n";
 import { bindingKeys, useShortcutBindings } from "@/shared/lib/shortcuts";
 import { VideoDownload } from "./video-download";
 import styles from "./styles.module.css";
@@ -89,6 +90,7 @@ function ViewerItemContent({
   onNavigate,
   chapters,
 }: ViewerItemContentProps) {
+  const t = useTranslate();
   const file = save.files[item.fileIndex];
   if (!file) return null;
 
@@ -112,7 +114,7 @@ function ViewerItemContent({
   }
 
   return (
-    <Suspense fallback={<div role="status">Loading preview</div>}>
+    <Suspense fallback={<div role="status">{t("Loading preview")}</div>}>
       <StoredFileContent
         save={save}
         file={file}

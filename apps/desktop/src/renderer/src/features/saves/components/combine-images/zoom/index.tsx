@@ -1,6 +1,7 @@
 import { IconArrowsExpandDiagonal, IconMinus, IconPlus } from "@pond/icons";
 import { Button, Menu, Slider } from "@pond/ui";
 import type { MenuItemSpec } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import styles from "./styles.module.css";
 
@@ -55,6 +56,7 @@ export function ZoomBar({
   onZoom: (scale: number) => void;
   onFit: () => void;
 }) {
+  const t = useTranslate();
   const items: Array<MenuItemSpec> = [
     ...PRESETS.map((preset): MenuItemSpec => ({
       type: "checkbox",
@@ -87,7 +89,7 @@ export function ZoomBar({
         icon
         size="xs"
         variant="ghost"
-        aria-label="Zoom Out"
+        aria-label={t("Zoom Out")}
         onClick={() => onZoom(stepZoom(scale, -1))}
       >
         <IconMinus size={12} />
@@ -104,7 +106,7 @@ export function ZoomBar({
         <Slider.Control>
           <Slider.Track>
             <Slider.Indicator />
-            <Slider.Thumb aria-label="Zoom" />
+            <Slider.Thumb aria-label={t("Zoom")} />
           </Slider.Track>
         </Slider.Control>
       </Slider.Root>
@@ -112,7 +114,7 @@ export function ZoomBar({
         icon
         size="xs"
         variant="ghost"
-        aria-label="Zoom In"
+        aria-label={t("Zoom In")}
         onClick={() => onZoom(stepZoom(scale, 1))}
       >
         <IconPlus size={12} />
@@ -123,7 +125,7 @@ export function ZoomBar({
           className={styles.percent}
           size="xs"
           variant="ghost"
-          aria-label="Zoom Level"
+          aria-label={t("Zoom Level")}
         >
           {percent(scale)}
         </Menu.Trigger>
@@ -140,7 +142,7 @@ export function ZoomBar({
         icon
         size="xs"
         variant="ghost"
-        aria-label="Zoom to Fit"
+        aria-label={t("Zoom to Fit")}
         aria-pressed={fit}
         onClick={onFit}
       >

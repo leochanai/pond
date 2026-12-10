@@ -7,6 +7,7 @@ import log from "electron-log/main.js";
 import { DEFAULT_APP_ICON } from "../shared/app-icons";
 import { IPC } from "../shared/constants";
 import type { RecentMenuEntry } from "../shared/constants";
+import { resolveAppLocale } from "../shared/i18n";
 import type { ShortcutId } from "../shared/shortcuts";
 import { sandboxAppPaths } from "./app-paths";
 import { fishMcp } from "./core/agent/fish-mcp/live";
@@ -86,6 +87,7 @@ import { ensureIngestToken } from "./keychain";
 import { broadcast } from "./lib/broadcast";
 import { applyChromiumMemoryLimits } from "./lib/chromium-memory";
 import { armExitWatchdog } from "./lib/exit-watchdog";
+import { setMainLocalePreference } from "./lib/i18n";
 import { rotateBundleBackups } from "./lib/library-config";
 import { LibraryMetadataError } from "./lib/library-id";
 import { readLibraryPointer } from "./lib/library-pointer";
@@ -94,6 +96,7 @@ import { openAppInstance } from "./lib/open-app-instance";
 import { killTrackedProcessTrees } from "./lib/process-tree";
 import { RELAUNCH_ARG } from "./lib/relaunch";
 import { limitSharpMemory } from "./lib/sharp-memory";
+import { systemLocale } from "./lib/system-locale";
 import {
   recoverMissingLibrary,
   recoverUnreadableLibrary,
@@ -389,12 +392,17 @@ void app
     if (!process.env.POND_SANDBOX) {
       registerAutoUpdater();
     }
-    subscribePrefs((prefs) => broadcast(IPC.prefsChanged, prefs));
+    subscribePrefs((prefs) => {
+      setMainLocalePreference(prefs.preferences.locale);
+      broadcast(IPC.prefsChanged, prefs);
+    });
     registerCombineImagesWindowIpc();
     registerFileRingOverlayIpc();
     registerQuickCaptureIpc();
     const menuPrefs = await getPrefs();
+    setMainLocalePreference(menuPrefs.preferences.locale);
     installAppMenu({
+      locale: resolveAppLocale(menuPrefs.preferences.locale, systemLocale()),
       shortcuts: menuPrefs.shortcuts,
       focusedOrMain,
       openLibraryWindow,

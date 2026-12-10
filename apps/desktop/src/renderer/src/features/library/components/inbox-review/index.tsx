@@ -27,6 +27,7 @@ import {
 import { useOpenSaveId } from "@/features/saves/navigation";
 import { ensureSaves } from "@/features/saves/pool";
 import { getAppHistory } from "@/shared/lib/app-router";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function leaveInbox() {
@@ -62,6 +63,7 @@ function InboxPage({
   scope: InboxScope;
   queue: ReviewQueue | null;
 }) {
+  const t = useTranslate();
   const counts = useSidebarCounts();
   const navigation = useInboxNavigation();
   const selectedId = useInboxSelection();
@@ -149,17 +151,19 @@ function InboxPage({
             </Empty.Media>
             <Empty.Title>
               {scope === "snoozed"
-                ? "No Snoozed Saves"
-                : "You're All Caught Up"}
+                ? t("No Snoozed Saves")
+                : t("You're All Caught Up")}
             </Empty.Title>
             <Empty.Description>
               {scope === "snoozed"
-                ? "Snoozed saves come back to the Inbox when their time is up."
-                : "New saves and library notifications land here."}
+                ? t(
+                    "Snoozed saves come back to the Inbox when their time is up.",
+                  )
+                : t("New saves and library notifications land here.")}
             </Empty.Description>
             <Empty.Action>
               <Button variant="secondary" size="sm" onClick={leaveInbox}>
-                Back to Library
+                {t("Back to Library")}
               </Button>
             </Empty.Action>
           </Empty.Root>

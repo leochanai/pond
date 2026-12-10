@@ -18,6 +18,7 @@ import { WorkspaceMenu } from "@/features/library/components/workspace-menu";
 import { useSidebarCounts } from "@/features/library/hooks/use-sidebar-counts";
 import { useInboxSignal } from "@/features/notifications";
 import { UpdateButton } from "@/features/settings";
+import { useTranslate } from "@/shared/lib/i18n";
 import { preloadWhenIdle } from "@/shared/lib/lazy-with-preload";
 import { openExplore } from "@/shared/lib/open-explore";
 import type { ShortcutId } from "@/shared/lib/shortcuts";
@@ -99,6 +100,7 @@ function icon(item: RailItem, active: boolean): ReactNode {
 }
 
 export function Rail({ value, sections, onSectionChange }: RailProps) {
+  const t = useTranslate();
   const [sidebar] = usePrefs("sidebar");
   const counts = useSidebarCounts();
   const inbox = useInboxSignal();
@@ -132,7 +134,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
       <Item
         key={kind}
         value={kind}
-        label={LABELS[kind]}
+        label={t(LABELS[kind])}
         icon={icon(kind, value === kind)}
         shortcut={SHORTCUTS.get(kind)}
         count={badges.get(kind)}
@@ -144,7 +146,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
   }
 
   return (
-    <nav className={styles.rail} aria-label="Sidebar Sections">
+    <nav className={styles.rail} aria-label={t("Sidebar Sections")}>
       <Tooltip.Group>
         <WorkspaceMenu />
         <hr className={styles.divider} />
@@ -152,7 +154,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
           className={styles.items}
           variant="rail"
           orientation="vertical"
-          aria-label="Section"
+          aria-label={t("Section")}
           value={value ? [value] : []}
         >
           {SECTIONS.flatMap((section) =>
@@ -161,7 +163,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
                   <Item
                     key={section}
                     value={section}
-                    label={LABELS[section]}
+                    label={t(LABELS[section])}
                     icon={icon(section, value === section)}
                     shortcut={SHORTCUTS.get(section)}
                     onSelect={() => onSectionChange(section)}
@@ -171,7 +173,7 @@ export function Rail({ value, sections, onSectionChange }: RailProps) {
           )}
           <Item
             value="explore"
-            label={LABELS.explore}
+            label={t(LABELS.explore)}
             icon={icon("explore", value === "explore")}
             current={value === "explore"}
             onSelect={() => openExplore()}

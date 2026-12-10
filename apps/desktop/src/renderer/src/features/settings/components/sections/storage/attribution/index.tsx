@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { showFolderInLibrary, showMatchingInLibrary } from "@/features/saves";
 import { getSourceDefForIdentity } from "@/features/sources";
 import { formatBytes, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { formatShare, labelForExtension, labelForType } from "../lib/labels";
 import { STORAGE_INSIGHTS_KEY } from "../lib/queries";
 import { ListEmpty } from "../list-empty";
@@ -105,6 +106,7 @@ function ShareList({
 }
 
 export function StorageAttribution() {
+  const t = useTranslate();
   const query = useQuery({
     queryKey: [...STORAGE_INSIGHTS_KEY, "attribution"],
     queryFn: () => window.pond.query("storage.attribution", {}),
@@ -131,7 +133,9 @@ export function StorageAttribution() {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Save-Attributed Storage</Settings.ItemTitle>
+          <Settings.ItemTitle>
+            {t("Save-Attributed Storage")}
+          </Settings.ItemTitle>
           <Settings.ItemDescription>
             {`${formatBytes(total)} across ${formatPlural(data.saves, { one: "Save", other: "Saves" })}, not counting caches or the database.`}
             {data.unsizedFiles
@@ -142,11 +146,11 @@ export function StorageAttribution() {
       </Settings.Item>
       <Settings.Item>
         <Tabs.Root className={styles.tabs} defaultValue="type">
-          <Tabs.List aria-label="Storage Views">
-            <Tabs.Tab value="type">Media Type</Tabs.Tab>
-            <Tabs.Tab value="source">Source</Tabs.Tab>
-            <Tabs.Tab value="extension">Extension</Tabs.Tab>
-            <Tabs.Tab value="folder">Folder</Tabs.Tab>
+          <Tabs.List aria-label={t("Storage Views")}>
+            <Tabs.Tab value="type">{t("Media Type")}</Tabs.Tab>
+            <Tabs.Tab value="source">{t("Source")}</Tabs.Tab>
+            <Tabs.Tab value="extension">{t("Extension")}</Tabs.Tab>
+            <Tabs.Tab value="folder">{t("Folder")}</Tabs.Tab>
           </Tabs.List>
           <Tabs.Panel value="type">
             <ShareList
@@ -174,8 +178,9 @@ export function StorageAttribution() {
           </Tabs.Panel>
           <Tabs.Panel value="folder">
             <p className={styles.note}>
-              A Save in more than one folder counts toward each. Subfolders
-              count toward their top-level folder.
+              {t(
+                "A Save in more than one folder counts toward each. Subfolders count toward their top-level folder.",
+              )}
             </p>
             <ShareList
               label="Storage by Folder"

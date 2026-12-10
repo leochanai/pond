@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 import { SaveTile } from "@/features/saves";
 import { ensureSaves, useSave } from "@/features/saves/pool";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const LIMIT = 48;
@@ -36,6 +37,7 @@ export function AddSaves({
   children,
   label = "Add Saves",
 }: AddSavesProps) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -44,7 +46,7 @@ export function AddSaves({
       </Tooltip>
       <Popover.Portal>
         <Popover.Positioner side="top" align="center" sideOffset={10}>
-          <Popover.Popup className={styles.popup} aria-label="Add Saves">
+          <Popover.Popup className={styles.popup} aria-label={t("Add Saves")}>
             <Picker
               onCanvas={onCanvas}
               onAdd={(ids) => {
@@ -60,6 +62,7 @@ export function AddSaves({
 }
 
 function Picker({ onCanvas, onAdd }: PickerProps) {
+  const t = useTranslate();
   const [query, setQuery] = useState("");
   const [ids, setIds] = useState<Array<string> | null>(null);
   const [picked, setPicked] = useState<Array<string>>([]);
@@ -99,8 +102,8 @@ function Picker({ onCanvas, onAdd }: PickerProps) {
         </Input.Icon>
         <Input.Field
           autoFocus
-          aria-label="Search saves"
-          placeholder="Search…"
+          aria-label={t("Search saves")}
+          placeholder={t("Search…")}
           value={query}
           onChange={(event) => setQuery(event.currentTarget.value)}
         />

@@ -4,6 +4,7 @@ import type { ConversionPreset } from "@shared/conversion-contracts";
 import { typeLabelForPath } from "@shared/file-format";
 import { CardThumb } from "@/features/saves";
 import type { Save, SaveFile } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { fitInside } from "../export-plan";
 import type { Dimensions } from "../export-plan";
 import styles from "./styles.module.css";
@@ -108,6 +109,7 @@ export function FileList({
   disabled: boolean;
   onRemove: (id: string) => void;
 }) {
+  const t = useTranslate();
   if (rows.length === 0) {
     return (
       <div className={styles.empty}>
@@ -124,7 +126,7 @@ export function FileList({
               </EmptyPreview.Row>
             </EmptyPreview.Root>
           </Empty.Media>
-          <Empty.Title>No Saves to Export</Empty.Title>
+          <Empty.Title>{t("No Saves to Export")}</Empty.Title>
         </Empty.Root>
       </div>
     );
@@ -132,7 +134,7 @@ export function FileList({
   return (
     <ul
       className={styles.list}
-      aria-label="Saves to export"
+      aria-label={t("Saves to export")}
       data-scroll-fade="vertical"
     >
       {rows.map((row) => (

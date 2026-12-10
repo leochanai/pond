@@ -1,9 +1,11 @@
 import { IconGift } from "@pond/icons";
 import { Badge, Button, Tooltip } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import { useWhatsNewOffered, whatsNewDialog } from "@/shared/state/whats-new";
 import styles from "./styles.module.css";
 
 export function WhatsNewButton() {
+  const t = useTranslate();
   const offered = useWhatsNewOffered();
   if (!offered) return null;
 
@@ -14,7 +16,7 @@ export function WhatsNewButton() {
         icon
         variant="ghost"
         rounding="rounded"
-        aria-label="What's New"
+        aria-label={t("What's New")}
         onClick={() => whatsNewDialog.openOffer()}
       >
         <span className={styles.cutout}>

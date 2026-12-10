@@ -4,6 +4,7 @@ import type {
   ConversionPreset,
 } from "@shared/conversion-contracts";
 import type { Dispatch, SetStateAction } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   boxForMode,
   formatLabel,
@@ -41,6 +42,7 @@ export function ExportSettings({
   disabled,
   showErrors,
 }: ExportSettingsProps) {
+  const t = useTranslate();
   const selectedCapability = capabilities.find(
     (capability) => capability.format === preset.format,
   );
@@ -110,7 +112,7 @@ export function ExportSettings({
           }))
         }
       >
-        <Slider.Label>Quality</Slider.Label>
+        <Slider.Label>{t("Quality")}</Slider.Label>
         <Slider.Control>
           <Slider.Track>
             <Slider.Indicator />

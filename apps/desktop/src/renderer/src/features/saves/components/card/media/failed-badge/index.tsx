@@ -1,8 +1,10 @@
 import { IconCircleWarning } from "@pond/icons";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function FailedBadge({ save }: { save: Save }) {
+  const t = useTranslate();
   if (save.status !== "failed") return null;
   const lastError =
     save.tasks?.find((t) => t.status === "dead" || t.status === "blocked")
@@ -11,7 +13,7 @@ export function FailedBadge({ save }: { save: Save }) {
     <span
       className={styles.indicator}
       role="status"
-      aria-label="Ingest failed"
+      aria-label={t("Ingest failed")}
       title={lastError}
     >
       <IconCircleWarning size={12} />

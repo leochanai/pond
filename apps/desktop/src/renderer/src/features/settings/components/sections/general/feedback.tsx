@@ -1,5 +1,6 @@
 import { Button, Settings, Switch } from "@pond/ui";
 import { useEffect, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC } from "@/shared/lib/platform";
 import { usePrefs } from "@/shared/state/prefs";
 
@@ -27,6 +28,7 @@ function permissionStatus(): NotificationPermission | "unsupported" {
 }
 
 export function SoundPreferences() {
+  const t = useTranslate();
   const [preferences, patchPreferences, preferencesLoaded] =
     usePrefs("preferences");
   const [feedback, patchFeedback, feedbackLoaded] = usePrefs("feedback");
@@ -35,14 +37,14 @@ export function SoundPreferences() {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>All Sounds</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("All Sounds")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Control all sound feedback in Pond.
+            {t("Control all sound feedback in Pond.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <Switch.Root
-            aria-label="All Sounds"
+            aria-label={t("All Sounds")}
             checked={preferences.soundsEnabled}
             disabled={!preferencesLoaded}
             onCheckedChange={(soundsEnabled) =>
@@ -54,8 +56,10 @@ export function SoundPreferences() {
       {SOUND_ROWS.map(([key, title, description]) => (
         <Settings.Item key={key}>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>{title}</Settings.ItemTitle>
-            <Settings.ItemDescription>{description}</Settings.ItemDescription>
+            <Settings.ItemTitle>{t(title)}</Settings.ItemTitle>
+            <Settings.ItemDescription>
+              {t(description)}
+            </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>
             <Switch.Root
@@ -76,6 +80,7 @@ export function SoundPreferences() {
 }
 
 export function NotificationPreferences() {
+  const t = useTranslate();
   const [feedback, patch, loaded] = usePrefs("feedback");
   const [permission, setPermission] = useState(permissionStatus);
 
@@ -89,7 +94,7 @@ export function NotificationPreferences() {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>System Permission</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("System Permission")}</Settings.ItemTitle>
           <Settings.ItemDescription>
             {permission === "granted"
               ? "Notifications are allowed."
@@ -129,8 +134,10 @@ export function NotificationPreferences() {
       {NOTIFICATION_ROWS.map(([key, title, description]) => (
         <Settings.Item key={key}>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>{title}</Settings.ItemTitle>
-            <Settings.ItemDescription>{description}</Settings.ItemDescription>
+            <Settings.ItemTitle>{t(title)}</Settings.ItemTitle>
+            <Settings.ItemDescription>
+              {t(description)}
+            </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>
             <Switch.Root

@@ -1,9 +1,11 @@
 import { PrefsSchema } from "@pond/schema";
 import { Settings } from "@pond/ui";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { systemLocale } from "@/shared/lib/system-locale";
 
 export function BackupSummary() {
+  const t = useTranslate();
   const backup = useQuery({
     queryKey: ["storage-backup"],
     queryFn: async () =>
@@ -21,7 +23,7 @@ export function BackupSummary() {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Last Backup</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Last Backup")}</Settings.ItemTitle>
           <Settings.ItemDescription>
             {lastBackup
               ? `${new Date(lastBackup.completedAt).toLocaleString(systemLocale)} · ${lastBackup.path}`

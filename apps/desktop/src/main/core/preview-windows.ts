@@ -38,6 +38,7 @@ import {
   detachedWindowTitle,
 } from "../lib/detached-window-chrome";
 import { followInterfaceZoom } from "../lib/follow-interface-zoom";
+import { tMain } from "../lib/i18n";
 import { openSavedFile } from "../lib/open-saved-file";
 import { resolveMainOut, resolvePreload } from "../lib/resolve-preload";
 import { mainWindowState } from "../window-state";
@@ -181,10 +182,10 @@ async function resolvePreviewTarget(
 ): Promise<PreviewTarget> {
   const db = await getDb();
   const row = db.select().from(saves).where(eq(saves.id, saveId)).get();
-  if (!row) throw userError("The Save no longer exists.");
+  if (!row) throw userError(tMain("The Save no longer exists."));
   const save = toWireSave(row);
   const file = save.files[fileIndex];
-  if (!file) throw userError("The file no longer exists.");
+  if (!file) throw userError(tMain("The file no longer exists."));
   const previewTarget = previewTargetForFile({
     saveId,
     title: save.title,
@@ -192,10 +193,10 @@ async function resolvePreviewTarget(
     kind,
   });
   if (!previewTarget) {
-    throw userError("This file cannot open in a preview window.");
+    throw userError(tMain("This file cannot open in a preview window."));
   }
   const target = await resolveSaveFilePath(saveId, fileIndex);
-  if (!target.ok) throw userError("The original file is unavailable.");
+  if (!target.ok) throw userError(tMain("The original file is unavailable."));
   return previewTarget;
 }
 
@@ -215,7 +216,8 @@ async function createPreviewWindow(
     input.kind,
   );
   const prefs = await getPrefs();
-  if (generation !== libraryGeneration) throw userError("The Library changed.");
+  if (generation !== libraryGeneration)
+    throw userError(tMain("The Library changed."));
   const presentation = input.kind === "presentation";
   const options: BrowserWindowConstructorOptions = {
     title: detachedWindowTitle(target.title),
@@ -297,7 +299,7 @@ async function createPreviewWindow(
 function configurePreviewWindow(input: PreviewWindowConfigure): void {
   const entry = entries.get(input.windowId);
   if (!entry || entry.window.isDestroyed()) {
-    throw userError("The preview window closed.");
+    throw userError(tMain("The preview window closed."));
   }
   const { videoMuted, ...appearance } = input;
   const previousMuted = entry.state.videoMuted;
@@ -369,7 +371,7 @@ async function navigatePreviewWindow(
 ): Promise<void> {
   const entry = entries.get(input.windowId);
   if (!entry || entry.window.isDestroyed()) {
-    throw userError("The preview window closed.");
+    throw userError(tMain("The preview window closed."));
   }
   const target = await resolvePreviewTarget(
     input.saveId,
@@ -407,7 +409,7 @@ async function runPreviewFileAction(
     entry.window.isDestroyed() ||
     event.sender.id !== entry.window.webContents.id
   ) {
-    throw userError("The preview window closed.");
+    throw userError(tMain("The preview window closed."));
   }
   const target = await resolveSaveFilePath(
     entry.state.saveId,
@@ -465,7 +467,7 @@ function requestPreviewNeighbor(
     entry.window.isDestroyed() ||
     event.sender.id !== entry.window.webContents.id
   ) {
-    throw userError("The preview window closed.");
+    throw userError(tMain("The preview window closed."));
   }
   mainWindowState.current?.webContents.send(IPC.previewNeighborRequest, {
     ...input,

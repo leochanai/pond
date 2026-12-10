@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface LivePhotoMedia {
@@ -24,6 +25,7 @@ export function LivePhotoViewer({
   toolbarStart?: ReactNode;
   toolbarActions?: ReactNode;
 }) {
+  const t = useTranslate();
   const [media, setMedia] = useState<LivePhotoMedia>({
     image: null,
     video: null,
@@ -95,7 +97,7 @@ export function LivePhotoViewer({
       controls
       autoPlay={motion}
       loop={motion}
-      aria-label="Live Photo motion"
+      aria-label={t("Live Photo motion")}
     >
       {media.captions ? (
         <track kind="captions" src={media.captions} label="Captions" default />
@@ -111,7 +113,7 @@ export function LivePhotoViewer({
         <img className={styles.media} src={media.image} alt="" />
       ) : (
         <div className={styles.status} role="status">
-          Reading Live Photo
+          {t("Reading Live Photo")}
         </div>
       )}
       {media.image || media.video || toolbarStart || toolbarActions ? (

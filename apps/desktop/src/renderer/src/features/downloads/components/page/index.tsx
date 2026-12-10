@@ -49,6 +49,7 @@ import {
   TableFilterToggle,
 } from "@/shared/components/table-filters";
 import { uniqueFilterOptions } from "@/shared/components/table-filters/chip-label";
+import { useTranslate } from "@/shared/lib/i18n";
 import { shortcutGlyphs } from "@/shared/lib/shortcuts";
 import { useDownloadActivity } from "../../hooks/use-download-activity";
 import { useSourceGates } from "../../hooks/use-source-gates";
@@ -64,6 +65,7 @@ const initialHistoryCursor: HistoryCursor = null;
 const NO_GATES: ReadonlyArray<QueueSourceGate> = [];
 
 export function DownloadsPage() {
+  const t = useTranslate();
   const saves = useSaves();
   useLiveDownloadHydration();
   const filters = useDownloadsFilters();
@@ -208,7 +210,7 @@ export function DownloadsPage() {
               icon
               size="sm"
               variant="ghost"
-              aria-label="Download Video or Audio"
+              aria-label={t("Download Video or Audio")}
               onClick={() => downloadDialog.open()}
             >
               <IconArchiveDownload />
@@ -224,9 +226,9 @@ export function DownloadsPage() {
           <Tooltip
             label={
               <>
-                Move every unfinished download to Trash.
+                {t("Move every unfinished download to Trash.")}
                 <br />
-                Finished saves stay in the Library.
+                {t("Finished saves stay in the Library.")}
               </>
             }
             side="bottom"
@@ -235,7 +237,7 @@ export function DownloadsPage() {
               icon
               size="sm"
               variant="ghost"
-              aria-label="Clear Unfinished"
+              aria-label={t("Clear Unfinished")}
               disabled={
                 !live.some(canTrashDownload) || clearUnfinished.isPending
               }
@@ -293,7 +295,7 @@ export function DownloadsPage() {
       <SearchChrome.Field
         value={filters.q}
         onChange={(e) => downloadsFilters.setQ(e.target.value)}
-        aria-label="Search Downloads"
+        aria-label={t("Search Downloads")}
         data-downloads-search=""
       />
     </SearchChrome.Root>
@@ -303,14 +305,14 @@ export function DownloadsPage() {
       {toolbar}
       {activity.isError ? (
         <p className={styles["activity-error"]} role="status">
-          Live activity is unavailable.{" "}
+          {t("Live activity is unavailable.")}{" "}
           <Button
             type="button"
             size="xs"
             variant="text"
             onClick={() => void activity.refetch()}
           >
-            Try Again
+            {t("Try Again")}
           </Button>
         </p>
       ) : null}

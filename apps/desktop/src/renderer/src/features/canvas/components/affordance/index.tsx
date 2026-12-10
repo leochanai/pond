@@ -1,6 +1,7 @@
 import { useReactFlow, useStore, ViewportPortal } from "@xyflow/react";
 import { useRef } from "react";
 import type { PointerEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { turnOf } from "../../lib/edit";
 import {
   CORNERS,
@@ -33,6 +34,7 @@ export function Affordance({
   onRotate,
   onResize,
 }: AffordanceProps) {
+  const t = useTranslate();
   const flow = useReactFlow();
   const zoom = useStore((state) => state.transform[2]);
   const grab = useRef<Grab | null>(null);
@@ -105,7 +107,7 @@ export function Affordance({
             key={`turn-${corner}`}
             type="button"
             className={styles.turn}
-            aria-label="Rotate"
+            aria-label={t("Rotate")}
             style={{
               transform: `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) scale(${1 / zoom})`,
             }}
@@ -130,7 +132,7 @@ export function Affordance({
                 key={`size-${corner}`}
                 type="button"
                 className={styles.size}
-                aria-label="Resize"
+                aria-label={t("Resize")}
                 style={{
                   cursor: cursorFor(corner, angle),
                   transform: `translate(${point.x}px, ${point.y}px) translate(-50%, -50%) scale(${1 / zoom}) rotate(${angle}deg)`,

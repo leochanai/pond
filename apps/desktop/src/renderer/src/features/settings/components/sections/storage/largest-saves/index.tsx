@@ -4,6 +4,7 @@ import type { StorageOrder } from "@shared/storage-insights";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { showInLibrary } from "@/features/saves";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FilterSelect } from "../filter-select";
 import { labelForSource, labelForType } from "../lib/labels";
 import { ORDER_OPTIONS } from "../lib/order";
@@ -17,6 +18,7 @@ const LIMIT = 50;
 const ALL = "all";
 
 export function LargestSaves() {
+  const t = useTranslate();
   const [search, setSearch] = useState("");
   const [mediaType, setMediaType] = useState(ALL);
   const [source, setSource] = useState(ALL);
@@ -58,8 +60,8 @@ export function LargestSaves() {
         <div className={styles.filters}>
           <Input.Root size="sm" className={styles.search}>
             <Input.Field
-              aria-label="Search Largest Saves"
-              placeholder="Search…"
+              aria-label={t("Search Largest Saves")}
+              placeholder={t("Search…")}
               value={search}
               onChange={(event) => setSearch(event.currentTarget.value)}
             />
@@ -104,14 +106,14 @@ export function LargestSaves() {
             disabled={!selection.chosen.length}
             onClick={() => showInLibrary(selection.chosen.map((row) => row.id))}
           >
-            Show in Library
+            {t("Show in Library")}
           </Button>
         </SaveList.Selection>
       </Settings.Item>
       <Settings.Item>
         {rows.length ? (
           <SaveList.Items
-            aria-label="Largest Saves"
+            aria-label={t("Largest Saves")}
             rows={rows}
             selection={selection}
           />

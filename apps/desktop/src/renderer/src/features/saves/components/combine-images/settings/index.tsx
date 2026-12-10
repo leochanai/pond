@@ -24,6 +24,7 @@ import type { CombineImagesOptions } from "@shared/combine-images-contracts";
 import type { CombineLayout } from "@shared/combine-images-layout";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { clamp } from "@/shared/lib/math";
 import {
   LIMITS,
@@ -108,6 +109,7 @@ export function CombineSettings({
   onSubmit: () => void;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const id = useId();
   const update = <Key extends keyof CombineImagesOptions>(
     key: Key,
@@ -118,13 +120,13 @@ export function CombineSettings({
   return (
     <section className={styles.settings}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Combine Images</h1>
+        <h1 className={styles.title}>{t("Combine Images")}</h1>
         <Button
           className={styles.close}
           icon
           size="sm"
           variant="ghost"
-          aria-label="Close Combine Images"
+          aria-label={t("Close Combine Images")}
           onClick={onClose}
         >
           <IconXmark />
@@ -133,7 +135,7 @@ export function CombineSettings({
       <div className={styles.scroll} data-scroll-fade="vertical">
         <div className={styles.group}>
           <ToggleGroup
-            aria-label="Output"
+            aria-label={t("Output")}
             className={styles.output}
             value={[options.output]}
             onValueChange={(value) => {
@@ -217,7 +219,7 @@ export function CombineSettings({
           ) : null}
           <Row label="Background Color">
             <ColorField.Root
-              aria-label="Background Color"
+              aria-label={t("Background Color")}
               className={styles.color}
               value={options.background}
               onChange={(hex) => update("background", hex)}
@@ -248,7 +250,7 @@ export function CombineSettings({
           <div className={styles.group}>
             <Row label="Move Originals to Trash" compact>
               <Switch.Root
-                aria-label="Move Originals to Trash"
+                aria-label={t("Move Originals to Trash")}
                 checked={options.deleteOriginals}
                 onCheckedChange={(value) => update("deleteOriginals", value)}
               />
@@ -347,6 +349,7 @@ function PixelField({
   onFocus?: () => void;
   onBlur?: () => void;
 }) {
+  const t = useTranslate();
   const [draft, setDraft] = useState<string | null>(null);
   return (
     <Input.Root size="sm">
@@ -367,7 +370,7 @@ function PixelField({
           }
         }}
       />
-      <Input.Suffix>px</Input.Suffix>
+      <Input.Suffix>{t("px")}</Input.Suffix>
     </Input.Root>
   );
 }

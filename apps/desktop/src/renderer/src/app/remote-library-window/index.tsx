@@ -7,6 +7,7 @@ import type {
 import { MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { RemoteLibrary } from "./library";
 import styles from "./styles.module.css";
 
@@ -22,6 +23,7 @@ interface ConnectFormProps {
 }
 
 function ConnectForm({ api, onConnected }: ConnectFormProps) {
+  const t = useTranslate();
   const [address, setAddress] = useState("");
   const [token, setToken] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -44,14 +46,15 @@ function ConnectForm({ api, onConnected }: ConnectFormProps) {
 
   return (
     <Empty.Root className={styles.empty}>
-      <Empty.Title>Connect to Server</Empty.Title>
+      <Empty.Title>{t("Connect to Server")}</Empty.Title>
       <Empty.Description>
-        Browse and save to a Library that Pond serves from another computer.
-        Your own Library stays as it is.
+        {t(
+          "Browse and save to a Library that Pond serves from another computer. Your own Library stays as it is.",
+        )}
       </Empty.Description>
       <form className={styles.form} onSubmit={submit} noValidate>
         <Field.Root>
-          <Field.Label>Address</Field.Label>
+          <Field.Label>{t("Address")}</Field.Label>
           <Input.Root>
             <Field.Control
               render={<Input.Field />}
@@ -67,7 +70,7 @@ function ConnectForm({ api, onConnected }: ConnectFormProps) {
           </Input.Root>
         </Field.Root>
         <Field.Root>
-          <Field.Label>Token</Field.Label>
+          <Field.Label>{t("Token")}</Field.Label>
           <Input.Root>
             <Field.Control
               render={<Input.Field />}
@@ -81,8 +84,9 @@ function ConnectForm({ api, onConnected }: ConnectFormProps) {
             />
           </Input.Root>
           <Field.Description>
-            The server prints where its token is when it starts. It&apos;s in
-            the server-token file, or POND_SERVER_TOKEN if you set one.
+            {t(
+              "The server prints where its token is when it starts. It's in the server-token file, or POND_SERVER_TOKEN if you set one.",
+            )}
           </Field.Description>
         </Field.Root>
         <p className={styles.error} role="alert">
@@ -90,7 +94,7 @@ function ConnectForm({ api, onConnected }: ConnectFormProps) {
         </p>
         <Empty.Action>
           <Button type="submit" loading={busy} disabled={busy}>
-            Connect
+            {t("Connect")}
           </Button>
         </Empty.Action>
       </form>
@@ -111,6 +115,7 @@ function Unreachable({
   onRetry,
   onForget,
 }: UnreachableProps) {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
   const act = async (run: () => Promise<void>) => {
     setBusy(true);
@@ -119,20 +124,20 @@ function Unreachable({
   };
   return (
     <Empty.Root className={styles.empty}>
-      <Empty.Title>Server Not Reachable</Empty.Title>
+      <Empty.Title>{t("Server Not Reachable")}</Empty.Title>
       <Empty.Description aria-live="polite">
         <span className={styles.address}>{address}</span> {message}
       </Empty.Description>
       <Empty.Action>
         <Button loading={busy} disabled={busy} onClick={() => act(onRetry)}>
-          Try Again
+          {t("Try Again")}
         </Button>
         <Button
           variant="secondary"
           disabled={busy}
           onClick={() => act(onForget)}
         >
-          Forget Server
+          {t("Forget Server")}
         </Button>
       </Empty.Action>
     </Empty.Root>

@@ -1,5 +1,6 @@
 import { Badge, Button } from "@pond/ui";
 import { useId, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { cardKeys } from "../card-keys";
 import { QuestionCard } from "../question-card";
 import styles from "./styles.module.css";
@@ -19,6 +20,7 @@ export function KoiQuestion({
   disabled?: boolean;
   onAnswer: (answer: string) => Promise<void>;
 }) {
+  const t = useTranslate();
   const [choice, setChoice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -83,7 +85,7 @@ export function KoiQuestion({
               variant="secondary"
               onClick={() => setLater(false)}
             >
-              Answer
+              {t("Answer")}
             </Button>
           }
         />
@@ -101,7 +103,7 @@ export function KoiQuestion({
                 disabled={locked}
                 aside={
                   index === recommended ? (
-                    <Badge.Root>Recommended</Badge.Root>
+                    <Badge.Root>{t("Recommended")}</Badge.Root>
                   ) : null
                 }
                 onClick={() => setChoice(option)}
@@ -129,7 +131,7 @@ export function KoiQuestion({
               disabled={locked}
               onClick={() => setLater(true)}
             >
-              Later
+              {t("Later")}
             </Button>
             <Button
               size="sm"
@@ -138,7 +140,7 @@ export function KoiQuestion({
               loading={busy}
               onClick={() => void submit()}
             >
-              Continue
+              {t("Continue")}
             </Button>
           </QuestionCard.Footer>
         </QuestionCard.Root>

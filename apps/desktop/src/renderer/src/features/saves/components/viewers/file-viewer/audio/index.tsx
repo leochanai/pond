@@ -15,12 +15,14 @@ import { ViewerFallback } from "@/features/saves/components/viewers/viewer-fallb
 import { estimateBpm } from "@/features/saves/lib/media/audio-bpm";
 import { downsamplePeaks } from "@/features/saves/lib/media/audio-peaks";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FileBar } from "../file-bar";
 import { FileMark } from "../file-card";
 import type { ViewerProps } from "../types";
 import styles from "./styles.module.css";
 
 export function AudioViewer(props: ViewerProps & { url: string }) {
+  const t = useTranslate();
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -104,7 +106,7 @@ export function AudioViewer(props: ViewerProps & { url: string }) {
           height={64}
           role="slider"
           tabIndex={0}
-          aria-label="Waveform"
+          aria-label={t("Waveform")}
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(currentTime)}
@@ -170,7 +172,7 @@ export function AudioViewer(props: ViewerProps & { url: string }) {
             tooltipSide="top"
             className={styles.transport}
             role="toolbar"
-            aria-label="Audio playback"
+            aria-label={t("Audio playback")}
           >
             <ViewerHud.Tool
               label={playing ? "Pause" : "Play"}
@@ -194,7 +196,7 @@ export function AudioViewer(props: ViewerProps & { url: string }) {
             </ViewerHud.Scale>
             <Slider.Root
               className={styles.progress}
-              aria-label="Audio Position"
+              aria-label={t("Audio Position")}
               min={0}
               max={Math.max(duration, 0.01)}
               step={0.01}
@@ -222,7 +224,7 @@ export function AudioViewer(props: ViewerProps & { url: string }) {
                 }
               }}
             >
-              <Select.Trigger variant="chip" aria-label="Playback Speed">
+              <Select.Trigger variant="chip" aria-label={t("Playback Speed")}>
                 <Select.Value>{(value: string) => `${value}×`}</Select.Value>
               </Select.Trigger>
               <Select.Portal>
@@ -239,7 +241,7 @@ export function AudioViewer(props: ViewerProps & { url: string }) {
             </Select.Root>
             <Slider.Root
               className={styles.volume}
-              aria-label="Audio Volume"
+              aria-label={t("Audio Volume")}
               min={0}
               max={1}
               step={0.05}

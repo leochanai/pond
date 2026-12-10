@@ -32,6 +32,7 @@ import { uniqueFilterOptions } from "@/shared/components/table-filters/chip-labe
 import { TableSelectionSync } from "@/shared/components/table-selection-sync";
 import { useClientHeight } from "@/shared/hooks/use-client-height";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify, updateNotification } from "@/shared/lib/toast";
 import { sourcesColumns } from "./columns";
 import { SourcesContextMenu } from "./context-menu";
@@ -71,6 +72,7 @@ function SourcesMatchesEmpty({
 }
 
 export function SourcesPage() {
+  const t = useTranslate();
   const {
     rows: tableRows,
     loaded,
@@ -196,7 +198,7 @@ export function SourcesPage() {
             size="sm"
             icon
             loading={fetchingAll}
-            aria-label="Fetch All"
+            aria-label={t("Fetch All")}
             onClick={() => void fetchAll()}
           >
             <IconRefresh />
@@ -244,7 +246,7 @@ export function SourcesPage() {
       <SearchChrome.Field
         value={filters.q}
         onChange={(e) => sourcesFilters.setQ(e.target.value)}
-        aria-label="Search Sources"
+        aria-label={t("Search Sources")}
         data-sources-search=""
       />
     </SearchChrome.Root>
@@ -303,7 +305,7 @@ export function SourcesPage() {
               <DataTable.Root
                 className={styles.grid}
                 rows="inset"
-                aria-label="Sources"
+                aria-label={t("Sources")}
               >
                 <DataTable.Empty>
                   <SourcesMatchesEmpty

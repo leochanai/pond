@@ -1,6 +1,7 @@
 import { IconFolderOpen, IconGift, IconRefresh } from "@pond/icons";
 import { Sidebar } from "@pond/ui";
 import type { MenuItemSpec } from "@pond/ui";
+import type { Translate } from "@shared/i18n";
 import Fuse from "fuse.js";
 import { useEffect, useMemo, useState } from "react";
 import { requestUpdateCheck } from "@/features/settings/components/update-dialog/session";
@@ -16,6 +17,7 @@ import { SECTION_PRELOADS } from "@/features/settings/lib/sections";
 import { SearchChrome } from "@/shared/components/search-chrome";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
 import { useRouteLocation } from "@/shared/hooks/use-route-location";
+import { useTranslate } from "@/shared/lib/i18n";
 import { preloadWhenIdle } from "@/shared/lib/lazy-with-preload";
 import { openSettings } from "@/shared/lib/open-settings";
 import { FILE_MANAGER } from "@/shared/lib/platform";
@@ -26,21 +28,21 @@ interface SectionResult {
   items: Array<SettingsSearchEntry>;
 }
 
-function moreItems(): Array<MenuItemSpec> {
+function moreItems(t: Translate): Array<MenuItemSpec> {
   return [
     {
-      label: "Check for Updates",
+      label: t("Check for Updates"),
       icon: <IconRefresh />,
       onClick: () => requestUpdateCheck(),
     },
     {
-      label: "What's New",
+      label: t("What's New"),
       icon: <IconGift />,
       onClick: () => whatsNewDialog.open(),
     },
     { type: "separator" },
     {
-      label: `Show Library in ${FILE_MANAGER}`,
+      label: t("Show Library in {fileManager}", { fileManager: FILE_MANAGER }),
       icon: <IconFolderOpen />,
       onClick: () => void window.pond.query("library.openInFinder", {}),
     },
@@ -61,24 +63,35 @@ export function SettingsSidebarView({
 }: {
   activeSection: string | null;
 }) {
+  const t = useTranslate();
   const [query, setQuery] = useState("");
   const needle = query.trim();
 
+  /** Search matches the words on screen, so the index uses the current language. */
   const fuse = useMemo(
     () =>
-      new Fuse(SETTINGS_SEARCH_INDEX, {
-        includeScore: true,
-        ignoreLocation: true,
-        threshold: 0.3,
-        keys: [
-          { name: "title", weight: 3 },
-          { name: "keywords", weight: 2 },
-          { name: "sectionLabel", weight: 2 },
-          { name: "description", weight: 1 },
-          { name: "groupTitle", weight: 1 },
-        ],
-      }),
-    [],
+      new Fuse(
+        SETTINGS_SEARCH_INDEX.map((entry) => ({
+          ...entry,
+          title: t(entry.title),
+          sectionLabel: t(entry.sectionLabel),
+          groupTitle: entry.groupTitle ? t(entry.groupTitle) : undefined,
+          description: entry.description ? t(entry.description) : undefined,
+        })),
+        {
+          includeScore: true,
+          ignoreLocation: true,
+          threshold: 0.3,
+          keys: [
+            { name: "title", weight: 3 },
+            { name: "keywords", weight: 2 },
+            { name: "sectionLabel", weight: 2 },
+            { name: "description", weight: 1 },
+            { name: "groupTitle", weight: 1 },
+          ],
+        },
+      ),
+    [t],
   );
 
   const results = useMemo<Array<SectionResult> | null>(() => {
@@ -113,7 +126,7 @@ export function SettingsSidebarView({
         aria-current={active ? "page" : undefined}
       >
         <Sidebar.Icon>{section.icon}</Sidebar.Icon>
-        <Sidebar.ItemLabel>{section.label}</Sidebar.ItemLabel>
+        <Sidebar.ItemLabel>{t(section.label)}</Sidebar.ItemLabel>
       </Sidebar.Item>
     );
   };
@@ -121,28 +134,31 @@ export function SettingsSidebarView({
   return (
     <>
       <Sidebar.GroupHeader>
-        <Sidebar.GroupLabel>Settings</Sidebar.GroupLabel>
-        <SpecMoreMenu label="More Settings Actions" buildItems={moreItems} />
+        <Sidebar.GroupLabel>{t("Settings")}</Sidebar.GroupLabel>
+        <SpecMoreMenu
+          label={t("More Settings Actions")}
+          buildItems={() => moreItems(t)}
+        />
       </Sidebar.GroupHeader>
       <SearchChrome.Root>
         <SearchChrome.Field
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label="Search Settings"
+          aria-label={t("Search Settings")}
         />
       </SearchChrome.Root>
       {results === null ? (
         SETTINGS_MASTER_GROUPS.map((group) => (
           <Sidebar.Group key={group.group}>
             {group.label ? (
-              <Sidebar.GroupLabel>{group.label}</Sidebar.GroupLabel>
+              <Sidebar.GroupLabel>{t(group.label)}</Sidebar.GroupLabel>
             ) : null}
             {group.sections.map(sectionItem)}
           </Sidebar.Group>
         ))
       ) : results.length === 0 ? (
         <Sidebar.Group>
-          <Sidebar.Empty>No settings match.</Sidebar.Empty>
+          <Sidebar.Empty>{t("No settings match.")}</Sidebar.Empty>
         </Sidebar.Group>
       ) : (
         results.map(({ section, items }) => (
@@ -158,7 +174,7 @@ export function SettingsSidebarView({
                   )
                 }
               >
-                {item.title}
+                {t(item.title)}
               </Sidebar.ResultButton>
             ))}
           </Sidebar.Group>

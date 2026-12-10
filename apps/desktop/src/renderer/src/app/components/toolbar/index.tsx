@@ -32,6 +32,7 @@ import { useViewFilteredCount } from "@/features/saves/state/view-context";
 import { useSourceDetailName } from "@/features/sources/state/source-detail";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
 import { useRouteLocation } from "@/shared/hooks/use-route-location";
+import { useTranslate } from "@/shared/lib/i18n";
 import { EXPLORE_PATH } from "@/shared/lib/open-explore";
 import { useRouteMeta } from "@/shared/lib/route-meta";
 import { usePrefs } from "@/shared/state/prefs";
@@ -41,6 +42,7 @@ import { saveLabel } from "./labels";
 import styles from "./styles.module.css";
 
 function Breadcrumbs() {
+  const t = useTranslate();
   const router = useRouter();
   const pathname = useRouteLocation((location) => location.pathname);
   const meta = useRouteMeta();
@@ -61,6 +63,7 @@ function Breadcrumbs() {
     meta,
     pathname,
     folders: folderRows,
+    t,
     saveOpen: saveId !== null,
     labels: {
       save: saveLabel(save),
@@ -142,7 +145,7 @@ function Breadcrumbs() {
   }
 
   return (
-    <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+    <nav className={styles.breadcrumbs} aria-label={t("Breadcrumb")}>
       <ol className={styles.trail}>
         {crumbs.map((crumb, index) => {
           if (hidden.length && index > 1 && index < crumbs.length - 2) {
@@ -160,7 +163,7 @@ function Breadcrumbs() {
                     variant="ghost"
                     size="sm"
                     className={styles.more}
-                    aria-label="Show Parent Folders"
+                    aria-label={t("Show Parent Folders")}
                   >
                     <IconDots />
                   </Menu.Trigger>

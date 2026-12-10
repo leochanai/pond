@@ -10,43 +10,47 @@ export function buildLibrarySection(context: AppMenuContext): AppMenuItem {
   const { accelerator, sendMenuAction } = context;
 
   return {
-    label: "Library",
+    label: context.t("Library"),
     submenu: [
       {
-        label: LIBRARY_MENU_LABELS[0],
+        label: context.t(LIBRARY_MENU_LABELS[0]),
         click: sendMenuAction("library.new"),
       },
       {
-        label: LIBRARY_MENU_LABELS[1],
+        label: context.t(LIBRARY_MENU_LABELS[1]),
         click: sendMenuAction("library.open"),
       },
       {
-        label: LIBRARY_MENU_LABELS[2],
+        label: context.t(LIBRARY_MENU_LABELS[2]),
         click: context.connectToServer,
       },
       { type: "separator" },
       {
-        label: LIBRARY_MENU_LABELS[3],
+        label: context.t(LIBRARY_MENU_LABELS[3]),
         click: context.revealLibrary,
       },
       {
-        label: LIBRARY_MENU_LABELS[4],
+        label: context.t(LIBRARY_MENU_LABELS[4]),
         click: sendMenuAction("library.move"),
       },
       { type: "separator" },
       {
-        label: "Sync",
-        submenu: sourcesSubmenu({ accelerator, sendMenuAction }),
+        label: context.t("Sync"),
+        submenu: sourcesSubmenu({
+          accelerator,
+          sendMenuAction,
+          t: context.t,
+        }),
       },
       {
-        label: "New Source",
+        label: context.t("New Source"),
         submenu: EXTERNAL_SOURCE_IDS.map((source) => ({
           label: sourceLabel(source),
           click: sendMenuAction(`library.connect-${source}`),
         })),
       },
       {
-        label: "New Watch",
+        label: context.t("New Watch"),
         submenu: SOURCES.filter(isWatchableSource).map((source) => ({
           label: watchSourceLabel(source),
           click: sendMenuAction(`library.watch-${source}`),
@@ -54,58 +58,58 @@ export function buildLibrarySection(context: AppMenuContext): AppMenuItem {
       },
       { type: "separator" },
       {
-        label: "Find Duplicates",
+        label: context.t("Find Duplicates"),
         submenu: [
           {
-            label: FILE_MENU_DUPLICATES_LABELS[0],
+            label: context.t(FILE_MENU_DUPLICATES_LABELS[0]),
             click: sendMenuAction("library.find-duplicates-all"),
           },
           {
-            label: FILE_MENU_DUPLICATES_LABELS[1],
+            label: context.t(FILE_MENU_DUPLICATES_LABELS[1]),
             click: sendMenuAction("library.find-duplicates-list"),
           },
           {
-            label: FILE_MENU_DUPLICATES_LABELS[2],
+            label: context.t(FILE_MENU_DUPLICATES_LABELS[2]),
             click: sendMenuAction("library.find-duplicates-selected"),
           },
         ],
       },
       {
-        label: LIBRARY_MENU_LABELS[5],
+        label: context.t(LIBRARY_MENU_LABELS[5]),
         accelerator: accelerator("library.rescan"),
         registerAccelerator: false,
         click: context.rescanLibrary,
       },
       {
-        label: LIBRARY_MENU_LABELS[6],
+        label: context.t(LIBRARY_MENU_LABELS[6]),
         click: context.reloadLibrary,
       },
       {
-        label: LIBRARY_MENU_LABELS[7],
+        label: context.t(LIBRARY_MENU_LABELS[7]),
         click: context.verifyLibrary,
       },
       { type: "separator" },
       {
-        label: LIBRARY_MENU_LABELS[8],
+        label: context.t(LIBRARY_MENU_LABELS[8]),
         click: sendMenuAction("library.backup"),
       },
       {
-        label: LIBRARY_MENU_LABELS[9],
+        label: context.t(LIBRARY_MENU_LABELS[9]),
         click: sendMenuAction("library.restore"),
       },
       {
-        label: LIBRARY_MENU_LABELS[10],
+        label: context.t(LIBRARY_MENU_LABELS[10]),
         click: sendMenuAction("library.merge"),
       },
       { type: "separator" },
       {
-        label: LIBRARY_MENU_LABELS[11],
+        label: context.t(LIBRARY_MENU_LABELS[11]),
         accelerator: accelerator("trash.empty"),
         registerAccelerator: false,
         click: sendMenuAction("trash.empty"),
       },
       {
-        label: LIBRARY_MENU_LABELS[12],
+        label: context.t(LIBRARY_MENU_LABELS[12]),
         click: sendMenuAction("trash.restore-all"),
       },
     ],

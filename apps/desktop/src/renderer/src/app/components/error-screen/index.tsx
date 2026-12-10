@@ -1,5 +1,6 @@
 import { Button } from "@pond/ui";
 import { z } from "zod";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const ThrownStringSchema = z.string();
@@ -23,6 +24,7 @@ export function ErrorScreen({
   reset?: () => void;
   componentStack?: string | null;
 }) {
+  const t = useTranslate();
   const message = messageOf(error);
   const stack = stackOf(error);
   const hasDetails = Boolean(stack || componentStack);
@@ -30,12 +32,14 @@ export function ErrorScreen({
   return (
     <div className={styles.root} role="alert">
       <div className={styles.card}>
-        <h1 className={styles.title}>Couldn&apos;t load this view</h1>
+        <h1 className={styles.title}>{t("Couldn't load this view")}</h1>
         <p className={styles.message}>{message}</p>
 
         {hasDetails ? (
           <details className={styles.details}>
-            <summary className={styles.summary}>Technical Details</summary>
+            <summary className={styles.summary}>
+              {t("Technical Details")}
+            </summary>
             <pre className={styles.stack}>
               {[stack, componentStack].filter(Boolean).join("\n\n")}
             </pre>
@@ -45,10 +49,12 @@ export function ErrorScreen({
         <div className={styles.actions}>
           {reset ? (
             <Button variant="secondary" onClick={reset}>
-              Try Again
+              {t("Try Again")}
             </Button>
           ) : null}
-          <Button onClick={() => window.location.reload()}>Reload</Button>
+          <Button onClick={() => window.location.reload()}>
+            {t("Reload")}
+          </Button>
         </div>
       </div>
     </div>

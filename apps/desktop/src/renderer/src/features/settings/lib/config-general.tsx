@@ -43,6 +43,23 @@ export const generalSection = defineCustomSection({
     ? "Window behavior, notification area, and updates."
     : "Window behavior, menu bar, and updates.",
   groups: [
+    group.prefs("preferences", {
+      title: "Language",
+      items: [
+        {
+          control: "select",
+          key: "locale",
+          title: "Language",
+          description:
+            "Menus and tray use this language. Window text follows in a later update.",
+          options: [
+            { value: "system", label: "Follow System" },
+            { value: "en", label: "English" },
+            { value: "zh-CN", label: "简体中文" },
+          ],
+        },
+      ],
+    }),
     group.prefs("window", {
       title: "Startup",
       items: [

@@ -6,6 +6,7 @@ import {
 } from "@pond/icons";
 import { Button } from "@pond/ui";
 import { clsx as cn } from "clsx";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { Clip } from "../lib/clip";
 import type { Player } from "../lib/player";
 import { formatClock } from "../lib/range";
@@ -23,6 +24,7 @@ export function Transport({
   className,
   ...props
 }: TransportProps) {
+  const t = useTranslate();
   const { range, duration } = clip;
   const bounded = duration > 0 && !clip.probe.isLive;
   return (
@@ -39,7 +41,7 @@ export function Transport({
             icon
             size="sm"
             variant="ghost"
-            aria-label="Go to Start"
+            aria-label={t("Go to Start")}
             onClick={() => player.seek(range.start)}
           >
             <IconMediaFastBackwards size={16} />
@@ -60,7 +62,7 @@ export function Transport({
             icon
             size="sm"
             variant="ghost"
-            aria-label="Go to End"
+            aria-label={t("Go to End")}
             onClick={() => player.seek(range.end)}
           >
             <IconMediaFastForward size={16} />

@@ -26,6 +26,7 @@ import {
 import { InspectorTextField } from "@/shared/components/inspector-text-field";
 import type { InspectorDrafts } from "@/shared/components/inspector-text-field";
 import { getAppHistory } from "@/shared/lib/app-router";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface MemoryDetailProps {
@@ -65,6 +66,7 @@ export function MemoryDetail({
   onSelect,
   onClose,
 }: MemoryDetailProps) {
+  const t = useTranslate();
   const [drafts] = useState<InspectorDrafts>(() => new Map());
   const savesId = useId();
   const chatsId = useId();
@@ -144,7 +146,7 @@ export function MemoryDetail({
   ) => void onCorrect({ action: "unlink", id: unit.id, link, target });
 
   return (
-    <aside className={styles.detail} aria-label="Memory Details">
+    <aside className={styles.detail} aria-label={t("Memory Details")}>
       <Pane.Header className={styles.header} title={memoryLabel(unit)}>
         <Menu.Root>
           <Tooltip label="Memory Actions" side="bottom">
@@ -152,7 +154,7 @@ export function MemoryDetail({
               icon
               size="sm"
               variant="ghost"
-              aria-label="Memory Actions"
+              aria-label={t("Memory Actions")}
             >
               <IconDots />
             </Menu.Trigger>
@@ -169,7 +171,7 @@ export function MemoryDetail({
           icon
           size="sm"
           variant="ghost"
-          aria-label="Close Details"
+          aria-label={t("Close Details")}
           onClick={onClose}
         >
           <IconXmark />
@@ -199,11 +201,14 @@ export function MemoryDetail({
             }
           }}
         />
-        <p className={styles.path}>memory/{unit.path}</p>
+        <p className={styles.path}>
+          {t("memory/")}
+          {unit.path}
+        </p>
 
         <section className={styles.section} aria-labelledby={savesId}>
           <h3 id={savesId} className={styles["section-title"]}>
-            Saves
+            {t("Saves")}
           </h3>
           {unit.saves.length ? (
             <ul className={styles.links}>
@@ -226,7 +231,7 @@ export function MemoryDetail({
                       ) : (
                         <ContentRow.Content className={styles["link-trigger"]}>
                           <ContentRow.Description>
-                            A deleted Save
+                            {t("A deleted Save")}
                           </ContentRow.Description>
                         </ContentRow.Content>
                       )}
@@ -240,13 +245,13 @@ export function MemoryDetail({
               })}
             </ul>
           ) : (
-            <p className={styles.none}>It doesn&apos;t cite any Saves.</p>
+            <p className={styles.none}>{t("It doesn't cite any Saves.")}</p>
           )}
         </section>
 
         <section className={styles.section} aria-labelledby={chatsId}>
           <h3 id={chatsId} className={styles["section-title"]}>
-            Chats
+            {t("Chats")}
           </h3>
           {unit.chats.length ? (
             <ul className={styles.links}>
@@ -267,7 +272,7 @@ export function MemoryDetail({
               ))}
             </ul>
           ) : (
-            <p className={styles.none}>It doesn&apos;t come from a chat.</p>
+            <p className={styles.none}>{t("It doesn't come from a chat.")}</p>
           )}
         </section>
 
@@ -288,7 +293,7 @@ export function MemoryDetail({
         unit.mergedInto ? (
           <section className={styles.section} aria-labelledby={linksId}>
             <h3 id={linksId} className={styles["section-title"]}>
-              Related Memories
+              {t("Related Memories")}
             </h3>
             <ul className={styles.links}>
               {unit.mergedInto ? (

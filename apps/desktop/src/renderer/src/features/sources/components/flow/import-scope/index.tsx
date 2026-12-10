@@ -40,6 +40,7 @@ import type {
   ImportScopeFlow,
 } from "@/features/sources/state/import-scope-flow";
 import { formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { BlueskySignIn, useBlueskySignedIn } from "./bluesky-sign-in";
 import styles from "./styles.module.css";
 
@@ -87,6 +88,7 @@ export function useImportScopeDraft(account: ImportScopeAccount): void {
 }
 
 export function ImportScopeLists({ accountId }: { accountId: string }) {
+  const t = useTranslate();
   const draft = useImportScopeFlow();
   const { source } = draft;
   if (draft.accountId !== accountId || !source) return null;
@@ -121,8 +123,8 @@ export function ImportScopeLists({ accountId }: { accountId: string }) {
   }
   return (
     <p className={styles.note}>
-      Pond imports everything you&apos;ve saved on {label}. Choosing specific
-      lists isn&apos;t available for {label} yet.
+      {t("Pond imports everything you've saved on")} {label}
+      {t(". Choosing specific lists isn't available for")} {label} {t("yet.")}
     </p>
   );
 }
@@ -144,6 +146,7 @@ export function ImportScopeFilters({ accountId }: { accountId: string }) {
 
 /** Start Import for a new Account, and any reason the choice can't be saved. */
 export function ImportScopeStatus() {
+  const t = useTranslate();
   const flow = useImportScopeFlowActions();
   const draft = useImportScopeFlow();
   if (!draft.source) return null;
@@ -166,9 +169,9 @@ export function ImportScopeStatus() {
       <Settings.List>
         <Settings.Item>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Not imported yet</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Not imported yet")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Nothing syncs until you start.
+              {t("Nothing syncs until you start.")}
             </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>
@@ -178,7 +181,7 @@ export function ImportScopeStatus() {
               disabled={!ready || draft.saving}
               onClick={() => void confirmImportScope(flow, { start: true })}
             >
-              Start Import
+              {t("Start Import")}
             </Button>
           </Settings.ItemControl>
         </Settings.Item>
@@ -272,6 +275,7 @@ function CollectionRows({
   source: Source;
   kind: ImportCollectionKind;
 }) {
+  const t = useTranslate();
   const flow = useImportScopeFlowActions();
   const draft = useImportScopeFlow();
   const nouns = collectionNouns(kind);
@@ -315,7 +319,7 @@ function CollectionRows({
             </Settings.ItemDescription>
           ) : (
             <Settings.ItemDescription>
-              Pick {nouns.many} to import only those.
+              {t("Pick")} {nouns.many} {t("to import only those.")}
             </Settings.ItemDescription>
           )}
         </Settings.ItemDetails>
@@ -328,7 +332,7 @@ function CollectionRows({
               loading={query.isFetching}
               onClick={() => void query.refetch({ cancelRefetch: false })}
             >
-              Try Again
+              {t("Try Again")}
             </Button>
           ) : (
             <ChipsField
@@ -359,23 +363,24 @@ function CollectionRows({
       <Settings.Item disabled={filingOff}>
         <Settings.ItemDetails>
           <Settings.ItemTitle className={styles.titled}>
-            Add to Folders
+            {t("Add to Folders")}
             <Tooltip.Info
               label={
                 nonePicked && !options.fileEveryCollection
                   ? `Pick a ${nouns.one} to put its saves in a matching Folder.`
                   : `Each save goes in a Folder named after its ${nouns.one}. Pond creates any Folder that's missing.`
               }
-              aria-label="About Add to Folders"
+              aria-label={t("About Add to Folders")}
             />
           </Settings.ItemTitle>
           <Settings.ItemDescription>
-            Mirrors your {label} {nouns.one}s in Pond.
+            {t("Mirrors your")} {label} {nouns.one}
+            {t("s in Pond.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <Switch.Root
-            aria-label="Add to Folders"
+            aria-label={t("Add to Folders")}
             checked={!filingOff && draftFiles(draft)}
             disabled={filingOff}
             onCheckedChange={(next) => flow.setAddToFolders(next)}
@@ -387,20 +392,21 @@ function CollectionRows({
 }
 
 function MediaKindsRow({ kinds }: { kinds: ReadonlyArray<ImportMediaKind> }) {
+  const t = useTranslate();
   const flow = useImportScopeFlowActions();
   const draft = useImportScopeFlow();
   return (
     <Settings.Item>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Post Types</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Post Types")}</Settings.ItemTitle>
         <Settings.ItemDescription>
-          Leave empty to import every type.
+          {t("Leave empty to import every type.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>
         <ChipsField
           label="Post Types"
-          placeholder="All Types"
+          placeholder={t("All Types")}
           items={[...kinds]}
           value={[...draft.mediaKinds]}
           labelOf={(kind) => mediaKindLabel(kind)}
@@ -415,6 +421,7 @@ function MediaKindsRow({ kinds }: { kinds: ReadonlyArray<ImportMediaKind> }) {
 }
 
 function SinceRows({ source }: { source: Source }) {
+  const t = useTranslate();
   const flow = useImportScopeFlowActions();
   const draft = useImportScopeFlow();
   const custom = draft.sincePreset === "custom";
@@ -464,14 +471,14 @@ function SinceRows({ source }: { source: Source }) {
       </Settings.Item>
       <Settings.Item disabled={!custom}>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Date</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Date")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Used when {copy.title} is Custom Date.
+            {t("Used when")} {copy.title} {t("is Custom Date.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <DatePicker
-            aria-label="Date"
+            aria-label={t("Date")}
             className={styles.date}
             value={draft.since}
             max={today}

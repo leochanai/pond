@@ -30,6 +30,7 @@ import type { LexicalEditor, LexicalNode } from "lexical";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DragEvent as ReactDragEvent } from "react";
 import { createPortal } from "react-dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import {
   $isCollapsibleContainerNode,
@@ -269,6 +270,7 @@ function styleBlock(
 }
 
 export function DraggableBlockPlugin({ anchor }: { anchor: HTMLElement }) {
+  const t = useTranslate();
   const [editor] = useLexicalComposerContext();
   const handleRef = useRef<HTMLButtonElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
@@ -451,7 +453,7 @@ export function DraggableBlockPlugin({ anchor }: { anchor: HTMLElement }) {
         variant="text"
         draggable
         className={styles.handle}
-        aria-label="Move Block"
+        aria-label={t("Move Block")}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={openMenu}
@@ -473,7 +475,7 @@ export function DraggableBlockPlugin({ anchor }: { anchor: HTMLElement }) {
                 disabled={!menu?.canMoveUp}
                 onClick={() => moveFromMenu(-1)}
               >
-                <Menu.ItemLabel>Move Up</Menu.ItemLabel>
+                <Menu.ItemLabel>{t("Move Up")}</Menu.ItemLabel>
                 <Menu.ItemKeyboard>
                   {platformGlyphs(MOVE_UP_SHORTCUT)}
                 </Menu.ItemKeyboard>
@@ -482,7 +484,7 @@ export function DraggableBlockPlugin({ anchor }: { anchor: HTMLElement }) {
                 disabled={!menu?.canMoveDown}
                 onClick={() => moveFromMenu(1)}
               >
-                <Menu.ItemLabel>Move Down</Menu.ItemLabel>
+                <Menu.ItemLabel>{t("Move Down")}</Menu.ItemLabel>
                 <Menu.ItemKeyboard>
                   {platformGlyphs(MOVE_DOWN_SHORTCUT)}
                 </Menu.ItemKeyboard>

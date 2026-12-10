@@ -11,6 +11,7 @@ import type {
 } from "@shared/assistant";
 import type { ReactNode } from "react";
 import { AnimateHeight } from "@/shared/components/animate-height";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC, THIS_DEVICE } from "@/shared/lib/platform";
 import { ProviderLogo } from "./icons";
 import { ProviderConnection } from "./provider";
@@ -181,6 +182,7 @@ function AddProviderMenu({
   keys: Array<KeyRow>;
   onAdd: (provider: AssistantProvider) => void;
 }) {
+  const t = useTranslate();
   const providers = remainingProviders(kind, agent, keys);
   if (!providers.length) return null;
   return (
@@ -197,7 +199,7 @@ function AddProviderMenu({
                 : "Add Cloud Provider"
           }
         >
-          Add Provider
+          {t("Add Provider")}
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner align="end" sideOffset={8}>
@@ -213,8 +215,8 @@ function AddProviderMenu({
             >
               <Menu.Input
                 autoFocus
-                aria-label="Search Providers"
-                placeholder="Search…"
+                aria-label={t("Search Providers")}
+                placeholder={t("Search…")}
               />
               <Menu.FilterList className={styles["add-options"]}>
                 <Menu.Items
@@ -227,7 +229,7 @@ function AddProviderMenu({
                   }))}
                 />
               </Menu.FilterList>
-              <Menu.Empty>No matches</Menu.Empty>
+              <Menu.Empty>{t("No matches")}</Menu.Empty>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

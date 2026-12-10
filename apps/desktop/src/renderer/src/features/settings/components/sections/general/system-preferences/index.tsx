@@ -1,15 +1,17 @@
 import { Input } from "@pond/ui";
 import { useId, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { savePrefsSection, usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
 export function SystemPreferences() {
+  const t = useTranslate();
   const id = useId();
   const [prefs] = usePrefs("system");
   const [proxyUrl, setProxyUrl] = useState(prefs.proxyUrl);
   return (
     <label className={styles.field} htmlFor={id}>
-      Proxy URL
+      {t("Proxy URL")}
       <Input.Root>
         <Input.Field
           id={id}
@@ -23,7 +25,7 @@ export function SystemPreferences() {
           }}
         />
       </Input.Root>
-      <span>An HTTP or SOCKS address for Pond&apos;s requests.</span>
+      <span>{t("An HTTP or SOCKS address for Pond's requests.")}</span>
     </label>
   );
 }

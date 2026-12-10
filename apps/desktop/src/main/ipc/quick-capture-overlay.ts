@@ -30,6 +30,7 @@ import {
   quickCapturePlan,
 } from "../core/quick-capture-overlay/draft";
 import { resolveSaveDrop } from "../core/save-drag-session";
+import { tMain } from "../lib/i18n";
 import { resolveShellHint } from "../window";
 import { safeHandle } from "./helpers";
 
@@ -106,7 +107,9 @@ export function registerQuickCaptureIpc(): void {
         input.folderId &&
         !(await listFolders()).some((folder) => folder.id === input.folderId)
       ) {
-        throw userError("That folder no longer exists. Pick another folder.");
+        throw userError(
+          tMain("That folder no longer exists. Pick another folder."),
+        );
       }
       const plan = quickCapturePlan(
         input,
@@ -115,7 +118,9 @@ export function registerQuickCaptureIpc(): void {
       );
       if (!plan.draft && !input.folderId) {
         throw userError(
-          "These files are already in your Library. Pick a folder to file them.",
+          tMain(
+            "These files are already in your Library. Pick a folder to file them.",
+          ),
         );
       }
       const filed = input.folderId ? plan.saveIds : [];

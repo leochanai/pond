@@ -25,6 +25,7 @@ import {
 } from "@/features/library";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
 import { stopAppHotkeysFromEditable } from "@/shared/lib/editable-target";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { $readSearchString, $writeSearchString } from "./lib/editor-state";
 import { buildSearchScopeItems } from "./search-scope-menu";
@@ -36,9 +37,11 @@ export interface SearchComposerProps {
 }
 
 export function SearchComposer({
-  placeholder = "Search…",
+  placeholder,
   children,
 }: SearchComposerProps = {}) {
+  const t = useTranslate();
+  const searchPlaceholder = placeholder ?? t("Search…");
   const initialConfig = useMemo(
     () => ({
       namespace: "search-composer",
@@ -52,7 +55,7 @@ export function SearchComposer({
 
   return (
     <LexicalComposer initialConfig={initialConfig}>
-      <SearchField placeholder={placeholder} />
+      <SearchField placeholder={searchPlaceholder} />
       {children}
     </LexicalComposer>
   );

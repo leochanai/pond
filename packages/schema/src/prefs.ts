@@ -66,6 +66,7 @@ const preferences = z.object({
   fontOpticalSize: z.number().min(14).max(32).catch(14),
   tweetCover: z.enum(["media", "screenshot"]).catch("media"),
   soundsEnabled: z.boolean().catch(true),
+  locale: z.enum(["system", "en", "zh-CN"]).catch("system"),
 });
 
 export const SIDEBAR_DESTINATIONS = [

@@ -2,6 +2,7 @@ import { Button, Dialog, Settings } from "@pond/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import {
   refreshStorage,
@@ -78,6 +79,7 @@ function confirmClear(
 }
 
 export function StorageCaches() {
+  const t = useTranslate();
   const snapshot = useStorageSnapshot();
   const webCache = useWebCacheSize();
   const client = useQueryClient();
@@ -105,7 +107,7 @@ export function StorageCaches() {
                 disabled={size === 0}
                 onClick={() => confirmClear(cache, size, client)}
               >
-                Clear Cache
+                {t("Clear Cache")}
               </Button>
             </Settings.ItemControl>
           </Settings.Item>

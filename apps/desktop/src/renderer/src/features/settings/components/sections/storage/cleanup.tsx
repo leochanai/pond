@@ -7,6 +7,7 @@ import {
 import { useState, useTransition } from "react";
 import { reviewDuplicates, trashWithUndo } from "@/features/saves";
 import { formatBytes, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FilterSelect } from "./filter-select";
 import { refreshStorage, STORAGE_INSIGHTS_KEY } from "./lib/queries";
 import { ListEmpty } from "./list-empty";
@@ -24,6 +25,7 @@ const THRESHOLDS = [FIRST_THRESHOLD, 500 * MIB, 1024 * MIB].map((bytes) => ({
 }));
 
 function ExactDuplicates() {
+  const t = useTranslate();
   const query = useQuery({
     queryKey: [...STORAGE_INSIGHTS_KEY, "duplicates"],
     queryFn: () => window.pond.query("storage.duplicates", {}),
@@ -32,7 +34,7 @@ function ExactDuplicates() {
   return (
     <Settings.Item>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Exact Duplicates</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Exact Duplicates")}</Settings.ItemTitle>
         <Settings.ItemDescription>
           {data
             ? data.groups
@@ -50,7 +52,7 @@ function ExactDuplicates() {
           disabled={!data?.groups}
           onClick={() => reviewDuplicates(data?.ids ?? [])}
         >
-          Review Duplicates
+          {t("Review Duplicates")}
         </Button>
       </Settings.ItemControl>
     </Settings.Item>
@@ -58,6 +60,7 @@ function ExactDuplicates() {
 }
 
 function LargeSaves() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [threshold, setThreshold] = useState(String(FIRST_THRESHOLD));
   const [moving, startMoving] = useTransition();
@@ -84,9 +87,9 @@ function LargeSaves() {
     <>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Large Saves</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Large Saves")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Moved Saves free their space once you empty the Trash.
+            {t("Moved Saves free their space once you empty the Trash.")}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
@@ -107,14 +110,14 @@ function LargeSaves() {
             disabled={!selection.chosen.length}
             onClick={moveToTrash}
           >
-            Move to Trash
+            {t("Move to Trash")}
           </Button>
         </SaveList.Selection>
       </Settings.Item>
       <Settings.Item>
         {rows.length ? (
           <SaveList.Items
-            aria-label="Large Saves"
+            aria-label={t("Large Saves")}
             rows={rows}
             selection={selection}
           />

@@ -35,6 +35,7 @@ import {
 import type { RuleChoices } from "@/shared/components/conditions-editor";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { useRuleNames, useRuleOwners } from "../../hooks/use-rule-names";
 import {
   ACTION_LABELS,
@@ -74,6 +75,7 @@ export function RuleDialog({
   onApply,
   onClose,
 }: RuleDialogProps) {
+  const t = useTranslate();
   const [draft, setDraft] = useState<RuleInput>(() => editableRule(initial));
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -151,7 +153,7 @@ export function RuleDialog({
                   shown === "name" && problem === "name" ? true : undefined
                 }
               >
-                <Field.Label>Rule Name</Field.Label>
+                <Field.Label>{t("Rule Name")}</Field.Label>
                 <Input.Root size="sm">
                   <Field.Control
                     render={<Input.Field autoFocus={!rule} />}
@@ -164,13 +166,14 @@ export function RuleDialog({
                 </Input.Root>
               </Field.Root>
               <Dialog.Description className={styles.description}>
-                Rules organize Saves on their own. They only add folders, tags,
-                and marks; they never remove anything.
+                {t(
+                  "Rules organize Saves on their own. They only add folders, tags, and marks; they never remove anything.",
+                )}
               </Dialog.Description>
 
               <ol className={styles.steps}>
                 <Step
-                  title="When"
+                  title={t("When")}
                   invalid={shown === "trigger" && problem === "trigger"}
                 >
                   <TriggerCard
@@ -183,11 +186,11 @@ export function RuleDialog({
                   />
                 </Step>
                 <Step
-                  title="If"
+                  title={t("If")}
                   invalid={shown === "conditions" && problem === "conditions"}
                 >
                   <fieldset className={styles.conditions} disabled={busy}>
-                    <legend className={styles.hidden}>Conditions</legend>
+                    <legend className={styles.hidden}>{t("Conditions")}</legend>
                     <RuleEditor
                       query={draft.conditions}
                       choices={choices}
@@ -200,7 +203,7 @@ export function RuleDialog({
                   </fieldset>
                 </Step>
                 <Step
-                  title="Then"
+                  title={t("Then")}
                   invalid={shown === "actions" && problem === "actions"}
                 >
                   <ActionsCard
@@ -212,7 +215,7 @@ export function RuleDialog({
                     }
                   />
                 </Step>
-                <Step title="Review">
+                <Step title={t("Review")}>
                   <ReviewCard
                     draft={draft}
                     rule={rule}
@@ -245,7 +248,7 @@ export function RuleDialog({
                     setDraft((current) => ({ ...current, enabled }))
                   }
                 >
-                  Turn On
+                  {t("Turn On")}
                 </CheckRow>
               }
             >
@@ -332,6 +335,7 @@ function TriggerCard({
   disabled: boolean;
   onChange: (trigger: RuleTrigger) => void;
 }) {
+  const t = useTranslate();
   const owners = useRuleOwners();
   const kinds = [
     { value: "newSave" as const, label: "A new Save arrives" },
@@ -356,7 +360,7 @@ function TriggerCard({
       {trigger.kind === "newSave" ? (
         <>
           <fieldset className={styles.channels} disabled={disabled}>
-            <legend className={styles.label}>Through</legend>
+            <legend className={styles.label}>{t("Through")}</legend>
             {RULE_CHANNELS.map((channel: InboxChannel) => (
               <CheckRow
                 key={channel}
@@ -378,7 +382,7 @@ function TriggerCard({
             ))}
           </fieldset>
           <div className={styles.inline}>
-            <span className={styles.label}>From</span>
+            <span className={styles.label}>{t("From")}</span>
             <RuleSelect.Single
               value={trigger.ownerId ?? ANY_OWNER}
               label="From Account or Watch"
@@ -413,10 +417,12 @@ function TriggerCard({
               onChange({ ...trigger, includeSubfolders })
             }
           >
-            Include folders inside it
+            {t("Include folders inside it")}
           </CheckRow>
           <p className={styles.hint}>
-            Changes Rules make never start another Rule, so Rules can’t loop.
+            {t(
+              "Changes Rules make never start another Rule, so Rules can’t loop.",
+            )}
           </p>
         </>
       )}
@@ -435,6 +441,7 @@ function FolderSelect({
   label: string;
   onChange: (folderId: string) => void;
 }) {
+  const t = useTranslate();
   const items = choices.folders.map((choice) => ({
     value: choice.value,
     label: choice.crumb ? `${choice.crumb} › ${choice.label}` : choice.label,
@@ -448,7 +455,7 @@ function FolderSelect({
       }}
     >
       <Select.Trigger size="sm" width="full" aria-label={label}>
-        <Select.Value placeholder="Choose a Folder" />
+        <Select.Value placeholder={t("Choose a Folder")} />
       </Select.Trigger>
       <Select.Portal>
         <Select.Positioner>
@@ -472,6 +479,7 @@ function ActionsCard({
   disabled: boolean;
   onChange: (actions: Array<RuleAction>) => void;
 }) {
+  const t = useTranslate();
   const reduce = useReducedMotion();
   const kinds = RULE_ACTION_KINDS.map((kind) => ({
     value: kind,
@@ -528,7 +536,7 @@ function ActionsCard({
           size="sm"
           disabled={disabled || actions.length >= RULE_ACTION_CAP}
         >
-          Add Action
+          {t("Add Action")}
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner align="start">
@@ -564,6 +572,7 @@ function ActionValue({
   choices: RuleChoices;
   onChange: (action: RuleAction) => void;
 }) {
+  const t = useTranslate();
   const [typed, setTyped] = useState("");
   switch (action.kind) {
     case "addToFolder":
@@ -598,13 +607,13 @@ function ActionValue({
             value={action.tags}
             items={[...choices.tags, ...extra]}
             label={`Action ${index + 1} Tags`}
-            placeholder="Choose Tags"
+            placeholder={t("Choose Tags")}
             onChange={(tags) => onChange({ ...action, tags })}
           />
           <Input.Root size="sm" className={styles["new-tag"]}>
             <Input.Field
               aria-label={`New Tag for Action ${index + 1}`}
-              placeholder="New Tag"
+              placeholder={t("New Tag")}
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
               onKeyDown={(event) => {
@@ -619,7 +628,11 @@ function ActionValue({
       );
     }
     case "favorite":
-      return <span className={styles.hint}>Marks the Save as a favorite.</span>;
+      return (
+        <span className={styles.hint}>
+          {t("Marks the Save as a favorite.")}
+        </span>
+      );
     case "rating":
       return (
         <RuleSelect.Single
@@ -664,6 +677,7 @@ function ReviewCard({
   unchanged: boolean;
   onApply?: (rule: Rule, preview: RulePreview) => void;
 }) {
+  const t = useTranslate();
   const [test, setTest] = useState<RuleTestResult | null>(null);
   const [testing, setTesting] = useState<RuleSavePick | null>(null);
   const [preview, setPreview] = useState<RulePreview | null>(null);
@@ -720,7 +734,7 @@ function ReviewCard({
           loading={previewing}
           onClick={() => void runPreview()}
         >
-          Preview in Library
+          {t("Preview in Library")}
         </Button>
       </div>
       {failure ? (
@@ -760,7 +774,7 @@ function ReviewCard({
                 variant="secondary"
                 onClick={() => onApply(rule, preview)}
               >
-                Apply to{" "}
+                {t("Apply to")}{" "}
                 {formatPlural(preview.wouldChange, {
                   one: "Save",
                   other: "Saves",
@@ -769,7 +783,7 @@ function ReviewCard({
               </Button>
             ) : rule && onApply && !unchanged && preview.wouldChange > 0 ? (
               <p className={styles.hint}>
-                Save your changes to apply this Rule to existing Saves.
+                {t("Save your changes to apply this Rule to existing Saves.")}
               </p>
             ) : null}
           </motion.div>
@@ -786,6 +800,7 @@ function SavePicker({
   disabled: boolean;
   onPick: (save: RuleSavePick) => void;
 }) {
+  const t = useTranslate();
   const [text, setText] = useState("");
   const [results, setResults] = useState<Array<RuleSavePick>>([]);
   useEffect(() => {
@@ -805,8 +820,8 @@ function SavePicker({
     <div className={styles.picker}>
       <Input.Root size="sm">
         <Input.Field
-          aria-label="Find a Save to Test"
-          placeholder="Find a Save to Test"
+          aria-label={t("Find a Save to Test")}
+          placeholder={t("Find a Save to Test")}
           value={text}
           disabled={disabled}
           onChange={(event) => setText(event.target.value)}
@@ -821,8 +836,8 @@ function SavePicker({
           if (save) onPick(save);
         }}
       >
-        <Select.Trigger size="sm" aria-label="Test on a Save">
-          <Select.Value placeholder="Test on a Save" />
+        <Select.Trigger size="sm" aria-label={t("Test on a Save")}>
+          <Select.Value placeholder={t("Test on a Save")} />
         </Select.Trigger>
         <Select.Portal>
           <Select.Positioner>
@@ -847,6 +862,7 @@ function TestResult({
   draft: RuleInput;
   names: RuleNames;
 }) {
+  const t = useTranslate();
   return (
     <div className={styles.report} role="status">
       <p className={styles["report-title"]}>
@@ -867,12 +883,12 @@ function TestResult({
         {result.matched
           ? result.changes.map((change) => (
               <li key={JSON.stringify(change)}>
-                Would be {describeChange(change, names).toLowerCase()}
+                {t("Would be")} {describeChange(change, names).toLowerCase()}
               </li>
             ))
           : null}
         {result.matched && !result.changes.length ? (
-          <li>Already organized; nothing would change.</li>
+          <li>{t("Already organized; nothing would change.")}</li>
         ) : null}
       </ul>
     </div>
@@ -886,6 +902,7 @@ function PreviewResult({
   preview: RulePreview;
   names: RuleNames;
 }) {
+  const t = useTranslate();
   return (
     <div className={styles.report} role="status">
       <p className={styles["report-title"]}>
@@ -912,8 +929,9 @@ function PreviewResult({
         ))}
       </ul>
       <p className={styles.hint}>
-        Previews check conditions only; existing Saves have no capture path on
-        record.
+        {t(
+          "Previews check conditions only; existing Saves have no capture path on record.",
+        )}
       </p>
     </div>
   );

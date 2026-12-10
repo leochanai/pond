@@ -3,6 +3,7 @@ import type { IconComponent } from "@pond/icons/types";
 import { Avatar } from "@/features/captures/components/tweet/card/header";
 import type { TweetCardData } from "@/features/captures/components/tweet/card/lib/data";
 import { MediaGrid } from "@/features/captures/components/tweet/card/media-grid";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function QuotedCard({
@@ -12,6 +13,7 @@ export function QuotedCard({
   data: TweetCardData;
   Verified?: IconComponent;
 }) {
+  const t = useTranslate();
   const { author, text, media } = data;
   return (
     <div className={styles.quoted}>
@@ -20,7 +22,11 @@ export function QuotedCard({
         <span className={styles.name}>
           {author.name}
           {author.verified ? (
-            <Verified className={styles.verified} size={15} title="Verified" />
+            <Verified
+              className={styles.verified}
+              size={15}
+              title={t("Verified")}
+            />
           ) : null}
         </span>
         <span className={styles.handle}>@{author.handle}</span>

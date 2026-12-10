@@ -4,6 +4,7 @@ import { Input, Select, Settings, Switch, Toggle, ToggleGroup } from "@pond/ui";
 import type { SyncSchedule } from "@shared/sync-schedule";
 import { useId, useRef, useState } from "react";
 import { AnimateHeight } from "@/shared/components/animate-height";
+import { useTranslate } from "@/shared/lib/i18n";
 import { savePrefsSection, usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
@@ -21,17 +22,19 @@ export function ScheduleSection() {
 }
 
 export function LaunchFetchControl({ initial }: { initial: boolean | null }) {
+  const t = useTranslate();
   const enabled = initial ?? false;
   return (
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
           <Settings.ItemTitle id="fetch-on-launch-title">
-            Fetch on Launch
+            {t("Fetch on Launch")}
           </Settings.ItemTitle>
           <Settings.ItemDescription id="fetch-on-launch-description">
-            Checks every unpaused source for new saves once each time Pond
-            opens.
+            {t(
+              "Checks every unpaused source for new saves once each time Pond opens.",
+            )}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
@@ -98,6 +101,7 @@ export function ScheduleEditor({
   initial: SyncSchedule | null;
   onSave: (schedule: SyncSchedule) => void | Promise<void>;
 }) {
+  const t = useTranslate();
   const scheduleId = useId();
   const initial = loadedInitial ?? LOADING_SCHEDULE;
   const [draft, setDraft] = useState(() => draftFrom(initial));
@@ -154,10 +158,10 @@ export function ScheduleEditor({
           <Settings.Item>
             <Settings.ItemDetails>
               <Settings.ItemTitle id={`${scheduleId}-title`}>
-                Use a Schedule
+                {t("Use a Schedule")}
               </Settings.ItemTitle>
               <Settings.ItemDescription id={`${scheduleId}-description`}>
-                Fetch updates automatically at the times you choose.
+                {t("Fetch updates automatically at the times you choose.")}
               </Settings.ItemDescription>
             </Settings.ItemDetails>
             <Settings.ItemControl>
@@ -175,13 +179,13 @@ export function ScheduleEditor({
           </Settings.Item>
           {enabled ? (
             <fieldset id={scheduleId} className={styles.picker}>
-              <legend className={styles.hidden}>Fetch schedule</legend>
+              <legend className={styles.hidden}>{t("Fetch schedule")}</legend>
               <div className={styles.sentence}>
                 <span className={styles.phrase}>
-                  Starting{" "}
+                  {t("Starting")}{" "}
                   <Input.Root size="sm" className={styles.date}>
                     <Input.Field
-                      aria-label="Start date"
+                      aria-label={t("Start date")}
                       type="date"
                       required
                       value={startDate}
@@ -192,10 +196,10 @@ export function ScheduleEditor({
                   </Input.Root>
                 </span>
                 <span className={styles.phrase}>
-                  every{" "}
+                  {t("every")}{" "}
                   <Input.Root size="sm" className={styles.interval}>
                     <Input.Field
-                      aria-label="Repeat interval"
+                      aria-label={t("Repeat interval")}
                       type="number"
                       min="1"
                       max="999"
@@ -219,10 +223,10 @@ export function ScheduleEditor({
                 </span>
                 {unit !== "hour" ? (
                   <span className={styles.phrase}>
-                    at{" "}
+                    {t("at")}{" "}
                     <Input.Root size="sm" className={styles.time}>
                       <Input.Field
-                        aria-label="Fetch time"
+                        aria-label={t("Fetch time")}
                         type="time"
                         required
                         value={time}
@@ -234,11 +238,11 @@ export function ScheduleEditor({
               </div>
               {unit === "week" ? (
                 <fieldset className={styles.week}>
-                  <legend>On these days</legend>
+                  <legend>{t("On these days")}</legend>
                   <ToggleGroup
                     multiple
                     className={styles.days}
-                    aria-label="Days of week"
+                    aria-label={t("Days of week")}
                     value={days.map(String)}
                     onValueChange={(values) => {
                       edit({
@@ -267,7 +271,7 @@ export function ScheduleEditor({
         </AnimateHeight>
       </Settings.List>
       {enabled && unit === "month" && Number(startDate.slice(-2)) > 28 ? (
-        <p className={styles.zone}>Shorter months use their last day.</p>
+        <p className={styles.zone}>{t("Shorter months use their last day.")}</p>
       ) : null}
       {!valid ? (
         <p className={styles.error} role="alert">
@@ -278,7 +282,7 @@ export function ScheduleEditor({
       ) : null}
       {status === "error" ? (
         <p className={styles.error} role="alert">
-          Couldn&apos;t save your schedule. Change a setting to try again.
+          {t("Couldn't save your schedule. Change a setting to try again.")}
         </p>
       ) : null}
     </div>

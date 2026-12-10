@@ -2,6 +2,7 @@ import { IconBadgeCheck } from "@pond/icons";
 import type { ProfileCardData } from "@shared/profile-card";
 import { createElement } from "react";
 import { getSourceIcon } from "@/features/sources";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function compactCount(value: number): string {
@@ -51,6 +52,7 @@ export function ProfileCard({
   data: ProfileCardData;
   scheme: "light" | "dark";
 }) {
+  const t = useTranslate();
   const counts = stats(data);
   const displayName =
     data.name ?? (data.handle ? `@${data.handle}` : data.platform);
@@ -82,7 +84,7 @@ export function ProfileCard({
               <IconBadgeCheck
                 className={styles.verified}
                 size={26}
-                title="Verified"
+                title={t("Verified")}
               />
             ) : null}
           </div>

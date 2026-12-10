@@ -34,6 +34,7 @@ import {
 } from "@/features/memory/lib/memory-map";
 import type { Contradiction } from "@/features/memory/lib/memory-map";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
@@ -60,6 +61,7 @@ const STATUS_LABELS = {
  * Every correction is written to the memory's file.
  */
 export function MemoryView() {
+  const t = useTranslate();
   const queryClient = useQueryClient();
   const { data: view, isError: failed } = useQuery({
     queryKey: MEMORY_VIEW_KEY,
@@ -168,9 +170,9 @@ export function MemoryView() {
     return (
       <div className={styles.root}>
         <Empty.Root role="alert" className={styles.empty}>
-          <Empty.Title>Couldn&apos;t Load Memory</Empty.Title>
+          <Empty.Title>{t("Couldn't Load Memory")}</Empty.Title>
           <Empty.Description>
-            Check that the Library is available, then try again.
+            {t("Check that the Library is available, then try again.")}
           </Empty.Description>
         </Empty.Root>
       </div>
@@ -181,7 +183,7 @@ export function MemoryView() {
       <div className={styles.root}>
         <Loader.Root className={styles.empty}>
           <Loader.Spinner />
-          Loading memory
+          {t("Loading memory")}
         </Loader.Root>
       </div>
     );
@@ -189,11 +191,11 @@ export function MemoryView() {
 
   return (
     <div className={styles.root}>
-      <nav className={styles.list} aria-label="Memories">
+      <nav className={styles.list} aria-label={t("Memories")}>
         <header className={styles["list-header"]}>
-          <h2 className={styles.heading}>Memory</h2>
+          <h2 className={styles.heading}>{t("Memory")}</h2>
           <ToggleGroup
-            aria-label="Show"
+            aria-label={t("Show")}
             value={[filter]}
             onValueChange={(value) => {
               const next = value[0];
@@ -207,10 +209,10 @@ export function MemoryView() {
             }}
           >
             <Toggle type="button" size="sm" value="active">
-              In Use
+              {t("In Use")}
             </Toggle>
             <Toggle type="button" size="sm" value="conflicts">
-              Contradictions
+              {t("Contradictions")}
               {conflicts.length ? (
                 <Badge.Root className={styles.count} tone="accent">
                   {conflicts.length}
@@ -218,7 +220,7 @@ export function MemoryView() {
               ) : null}
             </Toggle>
             <Toggle type="button" size="sm" value="retired">
-              Retired
+              {t("Retired")}
             </Toggle>
           </ToggleGroup>
         </header>
@@ -307,7 +309,7 @@ export function MemoryView() {
           />
         ) : (
           <p className={styles.message}>
-            These memories don&apos;t cite any Saves.
+            {t("These memories don't cite any Saves.")}
           </p>
         )}
       </div>
@@ -349,13 +351,15 @@ function Contradictions({
   onSelect: (id: string) => void;
   onCorrect: (correction: MemoryCorrectionInput) => Promise<void>;
 }) {
+  const t = useTranslate();
   if (!pairs.length) {
     return (
       <Empty.Root role="status" className={styles.empty}>
-        <Empty.Title>No Contradictions</Empty.Title>
+        <Empty.Title>{t("No Contradictions")}</Empty.Title>
         <Empty.Description>
-          When a fish learns something that disagrees with a memory, both show
-          here for you to settle.
+          {t(
+            "When a fish learns something that disagrees with a memory, both show here for you to settle.",
+          )}
         </Empty.Description>
       </Empty.Root>
     );
@@ -387,7 +391,7 @@ function Contradictions({
             await onCorrect({ action: "stale", id: other.id });
           }}
         >
-          Confirm
+          {t("Confirm")}
         </Button>
         <Button
           size="xs"
@@ -403,7 +407,7 @@ function Contradictions({
             })
           }
         >
-          Forget
+          {t("Forget")}
         </Button>
       </div>
     </div>
@@ -411,7 +415,7 @@ function Contradictions({
   return (
     <div className={styles.groups} data-scroll-fade="vertical">
       <p className={styles.hint}>
-        Confirm keeps one and marks the other stale.
+        {t("Confirm keeps one and marks the other stale.")}
       </p>
       <ul className={styles.pairs}>
         {pairs.map((pair) => (
@@ -430,7 +434,7 @@ function Contradictions({
                 })
               }
             >
-              They Say the Same Thing
+              {t("They Say the Same Thing")}
             </Button>
           </li>
         ))}

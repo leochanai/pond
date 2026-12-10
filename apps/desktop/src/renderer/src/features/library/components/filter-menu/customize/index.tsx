@@ -16,6 +16,7 @@ import { Menu, Tooltip } from "@pond/ui";
 import { libraryHeader } from "@/features/library/state/library-header";
 import { fieldIcon } from "@/features/search/query";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FilterPopup } from "../chip";
 import { FILTER_SECTIONS, fieldMatchesQuery, presetOptions } from "../options";
 import type { FilterOption } from "../options";
@@ -41,6 +42,7 @@ export function CustomizeFilters({
   semanticActive: boolean;
   visualActive: boolean;
 }) {
+  const t = useTranslate();
   const { pinned, overlays } = useFilterToolbar();
   const { query: search, onValueChange, reset } = useMenuFilterQuery();
   const overlayQuery = search.trim().toLowerCase();
@@ -76,7 +78,9 @@ export function CustomizeFilters({
           <Icon />
         </Menu.ItemIcon>
         <Menu.ItemLabel>{label}</Menu.ItemLabel>
-        {active ? <Menu.SecondaryLabel>Active</Menu.SecondaryLabel> : null}
+        {active ? (
+          <Menu.SecondaryLabel>{t("Active")}</Menu.SecondaryLabel>
+        ) : null}
       </Menu.CheckboxItem>
     );
   };
@@ -96,7 +100,7 @@ export function CustomizeFilters({
         </Menu.ItemIcon>
         <Menu.ItemLabel>{FIELD_META[field].label}</Menu.ItemLabel>
         {activeFields.includes(field) ? (
-          <Menu.SecondaryLabel>Active</Menu.SecondaryLabel>
+          <Menu.SecondaryLabel>{t("Active")}</Menu.SecondaryLabel>
         ) : null}
       </Menu.CheckboxItem>
     );
@@ -147,7 +151,7 @@ export function CustomizeFilters({
             icon
             size="sm"
             variant="ghost"
-            aria-label="Customize Filters"
+            aria-label={t("Customize Filters")}
           >
             <IconFilterPlus />
           </Menu.Trigger>
@@ -155,7 +159,10 @@ export function CustomizeFilters({
         <Menu.Portal>
           <Menu.Positioner side="bottom" align="start" sideOffset={6}>
             <FilterPopup className={styles.popup}>
-              <Menu.Input aria-label="Find Filter" placeholder="Search…" />
+              <Menu.Input
+                aria-label={t("Find Filter")}
+                placeholder={t("Search…")}
+              />
               <Menu.FilterList className={styles.content}>
                 <Menu.List>
                   {searching ? (
@@ -183,7 +190,7 @@ export function CustomizeFilters({
                   !showSemantic &&
                   !showVisual ? (
                     <Menu.Item disabled>
-                      <Menu.ItemLabel>No matches</Menu.ItemLabel>
+                      <Menu.ItemLabel>{t("No matches")}</Menu.ItemLabel>
                     </Menu.Item>
                   ) : null}
                 </Menu.List>
@@ -192,10 +199,10 @@ export function CustomizeFilters({
                   <Menu.ItemIcon>
                     <IconArrowRotateAnticlockwise />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Reset Filters</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Reset Filters")}</Menu.ItemLabel>
                 </Menu.Item>
                 <Menu.Item onClick={() => filterToolbar.setLayout("applied")}>
-                  <Menu.ItemLabel>Use Applied Filters</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Use Applied Filters")}</Menu.ItemLabel>
                 </Menu.Item>
               </Menu.FilterList>
             </FilterPopup>

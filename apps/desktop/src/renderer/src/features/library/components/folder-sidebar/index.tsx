@@ -47,6 +47,7 @@ import {
 import { TagsSidebar } from "@/features/tags";
 import { useRouteLocation } from "@/shared/hooks/use-route-location";
 import { getAppHistory } from "@/shared/lib/app-router";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   lazyWithPreload,
   preloadWhenIdle,
@@ -238,6 +239,7 @@ export function FolderRail() {
 }
 
 export function FolderSidebar() {
+  const t = useTranslate();
   const {
     activeCanvasId,
     activeFishId,
@@ -302,7 +304,7 @@ export function FolderSidebar() {
       className={styles.root}
       width="full"
       role="navigation"
-      aria-label="Library"
+      aria-label={t("Library")}
     >
       {panel === "library" ? (
         <SidebarMenu>

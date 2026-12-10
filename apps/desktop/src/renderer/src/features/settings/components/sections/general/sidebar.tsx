@@ -2,9 +2,11 @@ import { Button, Settings } from "@pond/ui";
 import { useState } from "react";
 import { SidebarCustomizationDialog } from "@/features/settings/components/sidebar-customization-dialog";
 import { EnumSelect } from "@/shared/components/enum-select";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 
 export function SidebarPreferences() {
+  const t = useTranslate();
   const [sidebar, patch, loaded] = usePrefs("sidebar");
   const [customizing, setCustomizing] = useState(false);
 
@@ -13,9 +15,9 @@ export function SidebarPreferences() {
       <Settings.List>
         <Settings.Item>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>App Sidebar</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("App Sidebar")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Which items appear, and whether they show counts.
+              {t("Which items appear, and whether they show counts.")}
             </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>
@@ -25,15 +27,15 @@ export function SidebarPreferences() {
               disabled={!loaded}
               onClick={() => setCustomizing(true)}
             >
-              Customize
+              {t("Customize")}
             </Button>
           </Settings.ItemControl>
         </Settings.Item>
         <Settings.Item>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Folder Double-Click</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Folder Double-Click")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Open the folder, or expand and collapse it.
+              {t("Open the folder, or expand and collapse it.")}
             </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>

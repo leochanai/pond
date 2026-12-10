@@ -7,6 +7,7 @@ import type {
 } from "@shared/remote-library-contracts";
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface RemoteLibraryProps {
@@ -101,6 +102,7 @@ function Card({
 }
 
 function Details({ api, save }: { api: RemoteLibraryApi; save: RemoteSave }) {
+  const t = useTranslate();
   const src = useThumbnail(api, save);
   const [text, setText] = useState<ApiSaveText | null>(null);
   useEffect(() => {
@@ -118,7 +120,7 @@ function Details({ api, save }: { api: RemoteLibraryApi; save: RemoteSave }) {
     .join("\n\n");
 
   return (
-    <aside className={styles.details} aria-label="Save Details">
+    <aside className={styles.details} aria-label={t("Save Details")}>
       {src ? <img src={src} alt="" className={styles["detail-image"]} /> : null}
       <h2 className={styles["detail-title"]}>{saveTitle(save)}</h2>
       <p className={styles.meta}>
@@ -136,7 +138,7 @@ function Details({ api, save }: { api: RemoteLibraryApi; save: RemoteSave }) {
           variant="secondary"
           onClick={() => void api.openUrl(save.url)}
         >
-          Open Link
+          {t("Open Link")}
         </Button>
       ) : null}
       {save.description ? (
@@ -144,19 +146,19 @@ function Details({ api, save }: { api: RemoteLibraryApi; save: RemoteSave }) {
       ) : null}
       {save.note ? (
         <section>
-          <h3 className={styles.label}>Note</h3>
+          <h3 className={styles.label}>{t("Note")}</h3>
           <p className={styles.text}>{save.note}</p>
         </section>
       ) : null}
       {save.tags.length > 0 ? (
         <section>
-          <h3 className={styles.label}>Tags</h3>
+          <h3 className={styles.label}>{t("Tags")}</h3>
           <p className={styles.text}>{save.tags.join(", ")}</p>
         </section>
       ) : null}
       {body ? (
         <section>
-          <h3 className={styles.label}>Text</h3>
+          <h3 className={styles.label}>{t("Text")}</h3>
           <p className={styles.text}>{body}</p>
         </section>
       ) : null}
@@ -169,6 +171,7 @@ export function RemoteLibrary({
   server,
   onDisconnect,
 }: RemoteLibraryProps) {
+  const t = useTranslate();
   const [listing, setListing] = useState<Listing | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -252,7 +255,7 @@ export function RemoteLibrary({
         <div className={styles.heading}>
           <h1 className={styles.name}>{server.libraryName}</h1>
           <p className={styles.meta}>
-            {host} · Pond {server.version}
+            {host} {t("· Pond")} {server.version}
           </p>
         </div>
         <Button
@@ -260,7 +263,7 @@ export function RemoteLibrary({
           variant="secondary"
           onClick={() => void onDisconnect()}
         >
-          Disconnect
+          {t("Disconnect")}
         </Button>
       </header>
       <div className={styles.bar}>
@@ -268,8 +271,8 @@ export function RemoteLibrary({
           <Input.Root size="sm">
             <Input.Field
               type="search"
-              aria-label="Search"
-              placeholder="Search…"
+              aria-label={t("Search")}
+              placeholder={t("Search…")}
               value={search}
               onValueChange={setSearch}
             />
@@ -279,8 +282,8 @@ export function RemoteLibrary({
           <Input.Root size="sm">
             <Input.Field
               type="url"
-              aria-label="Link to Save"
-              placeholder="Paste a link to save"
+              aria-label={t("Link to Save")}
+              placeholder={t("Paste a link to save")}
               autoCapitalize="none"
               spellCheck={false}
               value={link}
@@ -289,7 +292,7 @@ export function RemoteLibrary({
             />
           </Input.Root>
           <Button type="submit" size="sm" loading={saving} disabled={saving}>
-            Save
+            {t("Save")}
           </Button>
         </form>
       </div>
@@ -301,11 +304,11 @@ export function RemoteLibrary({
         <div className={styles.list}>
           {error ? (
             <Empty.Root>
-              <Empty.Title>Can&apos;t Load Saves</Empty.Title>
+              <Empty.Title>{t("Can't Load Saves")}</Empty.Title>
               <Empty.Description>{error}</Empty.Description>
               <Empty.Action>
                 <Button onClick={() => void load(listing?.query ?? null, null)}>
-                  Try Again
+                  {t("Try Again")}
                 </Button>
               </Empty.Action>
             </Empty.Root>
@@ -323,7 +326,7 @@ export function RemoteLibrary({
             </Empty.Root>
           ) : null}
           {saves.length > 0 ? (
-            <ul className={styles.grid} aria-label="Saves">
+            <ul className={styles.grid} aria-label={t("Saves")}>
               {saves.map((save) => (
                 <Card
                   key={save.id}
@@ -343,7 +346,7 @@ export function RemoteLibrary({
                 disabled={loading}
                 onClick={() => void load(null, listing)}
               >
-                Load More
+                {t("Load More")}
               </Button>
             </div>
           ) : null}

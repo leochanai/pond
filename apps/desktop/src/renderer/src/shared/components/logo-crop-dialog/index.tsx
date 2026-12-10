@@ -12,6 +12,7 @@ import type { LogoCrop, LogoSource } from "@shared/logo-crop";
 import { useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function isValueList(
@@ -43,6 +44,7 @@ export function LogoCropDialog({
   onClose,
   onCrop,
 }: LogoCropDialogProps) {
+  const t = useTranslate();
   const instructionsId = useId();
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const [frame, setFrame] = useState(() => centeredFrame(source));
@@ -130,18 +132,19 @@ export function LogoCropDialog({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Crop Logo</Dialog.Title>
+            <Dialog.Title>{t("Crop Logo")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Content className={styles.content}>
             <Dialog.Description id={instructionsId}>
-              Drag the image to frame your logo. Arrow keys move it, plus and
-              minus zoom.
+              {t(
+                "Drag the image to frame your logo. Arrow keys move it, plus and minus zoom.",
+              )}
             </Dialog.Description>
             <div className={styles.stage}>
               <div
                 className={styles.viewport}
                 role="application"
-                aria-label="Logo Crop"
+                aria-label={t("Logo Crop")}
                 aria-describedby={instructionsId}
                 // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users pan and zoom the crop from this frame
                 tabIndex={0}
@@ -186,7 +189,7 @@ export function LogoCropDialog({
               <Slider.Control>
                 <Slider.Track>
                   <Slider.Indicator />
-                  <Slider.Thumb aria-label="Zoom" />
+                  <Slider.Thumb aria-label={t("Zoom")} />
                 </Slider.Track>
               </Slider.Control>
               <IconImage size={18} />
@@ -204,7 +207,7 @@ export function LogoCropDialog({
               loading={busy}
               onClick={() => void confirm()}
             >
-              Crop
+              {t("Crop")}
             </Dialog.Confirm>
           </Dialog.Footer>
         </Dialog.Popup>

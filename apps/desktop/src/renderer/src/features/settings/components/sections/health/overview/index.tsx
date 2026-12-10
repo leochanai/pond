@@ -11,6 +11,7 @@ import {
   runNewAction,
 } from "@/features/library/maintenance";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { systemLocale } from "@/shared/lib/system-locale";
 import { healthTotals } from "../categories";
@@ -126,6 +127,7 @@ function Indicator({ state }: { state: OverviewState }) {
 }
 
 export function HealthOverview() {
+  const t = useTranslate();
   const qc = useQueryClient();
   const { categories, overview, status, retry } = useHealthCategories();
   usePosterVerification();
@@ -162,7 +164,7 @@ export function HealthOverview() {
           {running ? (
             <progress
               className={styles.progress}
-              aria-label="Check progress"
+              aria-label={t("Check progress")}
               max={Math.max(job.total, 1)}
               value={job.processed}
             />
@@ -175,11 +177,11 @@ export function HealthOverview() {
               variant="secondary"
               onClick={() => void cancelCheck(qc)}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           ) : copy.state === "error" ? (
             <Button size="sm" variant="secondary" onClick={retry}>
-              Try Again
+              {t("Try Again")}
             </Button>
           ) : (
             <Button
@@ -188,7 +190,7 @@ export function HealthOverview() {
               disabled={!overview}
               onClick={() => void startCheck(qc)}
             >
-              Check Library
+              {t("Check Library")}
             </Button>
           )}
         </Settings.ItemControl>
@@ -198,14 +200,16 @@ export function HealthOverview() {
 }
 
 export function HealthDebugReport() {
+  const t = useTranslate();
   return (
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Debug Report</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Debug Report")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Includes the latest check as counts and Save IDs, without titles or
-            file paths.
+            {t(
+              "Includes the latest check as counts and Save IDs, without titles or file paths.",
+            )}
           </Settings.ItemDescription>
         </Settings.ItemDetails>
         <Settings.ItemControl>
@@ -214,7 +218,7 @@ export function HealthDebugReport() {
             variant="secondary"
             onClick={() => void runNewAction(exportDebugReport)}
           >
-            Export Debug Report
+            {t("Export Debug Report")}
           </Button>
         </Settings.ItemControl>
       </Settings.Item>

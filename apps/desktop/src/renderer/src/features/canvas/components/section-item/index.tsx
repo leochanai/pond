@@ -1,6 +1,7 @@
 import { cssVars } from "@pond/ui";
 import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FIGURE_EDGE, NOTE_FILL } from "../../lib/colors";
 import type { SectionNode } from "../../lib/document";
 import { MIN_SIZE } from "../../lib/transform";
@@ -14,6 +15,7 @@ export function SectionItem({
   selected,
   draggable,
 }: NodeProps<SectionNode>) {
+  const t = useTranslate();
   const board = useBoard();
   return (
     <div className={styles.bounds}>
@@ -38,7 +40,7 @@ export function SectionItem({
             id={id}
             text={data.title}
             label="Section Title"
-            placeholder="Section"
+            placeholder={t("Section")}
             hint="Section"
             variant="section"
           />

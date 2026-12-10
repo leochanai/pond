@@ -18,6 +18,7 @@ import {
 } from "@/features/library/state/duplicate-review";
 import { pool, reloadSaves } from "@/features/saves/pool";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { defaultKeeper, Group, groupKey } from "./group";
 import type { DuplicateGroup } from "./group";
@@ -71,6 +72,7 @@ export function DuplicateReview({
   saveId: string | null;
   ids?: Array<string> | null;
 }) {
+  const t = useTranslate();
   const [groups, setGroups] = useState<Array<DuplicateGroup>>([]);
   const [pairs, setPairs] = useState<Array<DuplicatePair>>([]);
   const [pending, setPending] = useState(0);
@@ -200,7 +202,7 @@ export function DuplicateReview({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Review Duplicates</Dialog.Title>
+            <Dialog.Title>{t("Review Duplicates")}</Dialog.Title>
           </Dialog.Header>
           <div
             className={styles.list}
@@ -212,14 +214,16 @@ export function DuplicateReview({
                 <Empty.Media>
                   <Loader.Spinner />
                 </Empty.Media>
-                <Empty.Title role="status">Finding duplicates</Empty.Title>
+                <Empty.Title role="status">
+                  {t("Finding duplicates")}
+                </Empty.Title>
               </Empty.Root>
             ) : shown.length === 0 ? (
               <Empty.Root size="card">
                 <Empty.Media>
                   <IconDuplicate size={14} />
                 </Empty.Media>
-                <Empty.Title>No duplicates found</Empty.Title>
+                <Empty.Title>{t("No duplicates found")}</Empty.Title>
               </Empty.Root>
             ) : (
               <div
@@ -294,7 +298,7 @@ export function DuplicateReview({
                 </Button>
               </>
             ) : (
-              <Dialog.Cancel>Close</Dialog.Cancel>
+              <Dialog.Cancel>{t("Close")}</Dialog.Cancel>
             )}
           </Dialog.Footer>
         </Dialog.Popup>

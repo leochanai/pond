@@ -10,6 +10,7 @@ import { createContext, use } from "react";
 import type { ReactNode } from "react";
 import { ViewerHud } from "@/features/saves";
 import type { ViewerPosition } from "@/features/saves";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /** Set by `Floating`, whose controls sit in pills over the media. */
@@ -34,6 +35,7 @@ function Bar({
   onExpand,
   children,
 }: PreviewBarProps) {
+  const t = useTranslate();
   const paged = position && position.count > 1 ? position : null;
   return (
     <Tooltip.Group>
@@ -75,7 +77,7 @@ function Bar({
           <TitleBar.Label>{title}</TitleBar.Label>
           {paged ? (
             <TitleBar.Meta>
-              {paged.index + 1} of {paged.count}
+              {paged.index + 1} {t("of")} {paged.count}
             </TitleBar.Meta>
           ) : null}
         </TitleBar.Title>

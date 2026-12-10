@@ -2,6 +2,7 @@ import { CHROME_WEB_STORE_URL, FIREFOX_ADDONS_URL } from "@pond/schema/native";
 import { Button, Dialog } from "@pond/ui";
 import type { SafariExtensionStatus } from "@shared/safari-extension-contracts";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC } from "@/shared/lib/platform";
 import styles from "./styles.module.css";
 
@@ -65,6 +66,7 @@ export function BrowserExtensionDialog({
   onOpenChange: (open: boolean) => void;
   mac?: boolean;
 }) {
+  const t = useTranslate();
   const [error, setError] = useState<string | null>(null);
   const [safari, setSafari] = useState<SafariExtensionStatus | null>(null);
   const [needsUnsigned, setNeedsUnsigned] = useState(false);
@@ -139,10 +141,10 @@ export function BrowserExtensionDialog({
         <Dialog.Popup className={styles.popup}>
           <div className={styles.body}>
             <Dialog.Title className={styles.title}>
-              Browser Extension
+              {t("Browser Extension")}
             </Dialog.Title>
             <Dialog.Description>
-              Save pages and images from your browser into your library.
+              {t("Save pages and images from your browser into your library.")}
             </Dialog.Description>
             {error ? <p className={styles.error}>{error}</p> : null}
             <ul className={styles.stores}>
@@ -161,9 +163,9 @@ export function BrowserExtensionDialog({
                 <li className={styles.store}>
                   <div className={styles.text}>
                     <span className={styles.name}>
-                      Safari
+                      {t("Safari")}
                       {safariState === "enabled" ? (
-                        <span className={styles.badge}>Enabled</span>
+                        <span className={styles.badge}>{t("Enabled")}</span>
                       ) : null}
                     </span>
                     <span className={styles.browsers}>
@@ -173,7 +175,7 @@ export function BrowserExtensionDialog({
                   {safariState === "enabled" ||
                   safariState === "not_bundled" ? null : (
                     <Button onClick={() => void openSafariSettings()}>
-                      Open Safari Settings
+                      {t("Open Safari Settings")}
                     </Button>
                   )}
                 </li>

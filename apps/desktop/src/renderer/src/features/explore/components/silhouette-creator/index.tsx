@@ -1,6 +1,7 @@
 import { Button, Input } from "@pond/ui";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import type { Silhouette } from "@/features/explore/lib/figures";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /** The mask's side in px, and the brush's width as a share of it. */
@@ -103,6 +104,7 @@ export function SilhouetteCreator({
   onUse: (drawn: Silhouette) => void;
   onBack: () => void;
 }) {
+  const t = useTranslate();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [strokes, setStrokes] = useState<ReadonlyArray<ReadonlyArray<Point>>>(
@@ -143,7 +145,7 @@ export function SilhouetteCreator({
         width={SIZE}
         height={SIZE}
         className={styles.pad}
-        aria-label="Draw a shape"
+        aria-label={t("Draw a shape")}
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           drawing.current = [at(event)];
@@ -165,7 +167,7 @@ export function SilhouetteCreator({
         type="file"
         accept="image/*"
         hidden
-        aria-label="Upload Image"
+        aria-label={t("Upload Image")}
         onChange={(event) => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = "";
@@ -179,14 +181,14 @@ export function SilhouetteCreator({
       />
       <div className={styles.row}>
         <Button variant="secondary" onClick={() => inputRef.current?.click()}>
-          Upload Image
+          {t("Upload Image")}
         </Button>
         <Button
           variant="secondary"
           disabled={strokes.length === 0}
           onClick={() => setStrokes((list) => list.slice(0, -1))}
         >
-          Undo
+          {t("Undo")}
         </Button>
         <Button
           variant="secondary"
@@ -197,12 +199,12 @@ export function SilhouetteCreator({
             setBase(null);
           }}
         >
-          Clear
+          {t("Clear")}
         </Button>
       </div>
       <div className={styles.row}>
         <Button variant="secondary" className={styles.grow} onClick={onBack}>
-          Back
+          {t("Back")}
         </Button>
         <Button
           variant="primary"
@@ -212,7 +214,7 @@ export function SilhouetteCreator({
             onUse({ size: SIZE, inside: mask });
           }}
         >
-          Use Shape
+          {t("Use Shape")}
         </Button>
       </div>
     </div>

@@ -16,6 +16,7 @@ import { ViewerSaveNav } from "@/features/saves/components/viewers/viewer-save-n
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
 import { InlineNameEditor } from "@/shared/components/inline-name-editor";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FileActions } from "../file-bar";
 import type { ViewerProps } from "../types";
 import styles from "./styles.module.css";
@@ -43,6 +44,7 @@ function isValueList(
 }
 
 export function FontViewer(props: ViewerProps & { url: string }) {
+  const t = useTranslate();
   const [specimen, setSpecimen] = useState(DEFAULT_SPECIMEN);
   const [size, setSize] = useState(68);
   const [loaded, setLoaded] = useState(false);
@@ -107,12 +109,15 @@ export function FontViewer(props: ViewerProps & { url: string }) {
                   >
                     <Input.Field
                       value={specimen}
-                      aria-label="Font specimen text"
+                      aria-label={t("Font specimen text")}
                       onChange={(event) => setSpecimen(event.target.value)}
                     />
                   </Input.Root>
                   <div className={styles.size}>
-                    <ViewerHud.Scale>{size}px</ViewerHud.Scale>
+                    <ViewerHud.Scale>
+                      {size}
+                      {t("px")}
+                    </ViewerHud.Scale>
                     <Slider.Root
                       min={24}
                       max={144}
@@ -128,7 +133,7 @@ export function FontViewer(props: ViewerProps & { url: string }) {
                       <Slider.Control>
                         <Slider.Track>
                           <Slider.Indicator />
-                          <Slider.Thumb aria-label="Font preview size" />
+                          <Slider.Thumb aria-label={t("Font preview size")} />
                         </Slider.Track>
                       </Slider.Control>
                     </Slider.Root>
@@ -192,27 +197,27 @@ export function FontViewer(props: ViewerProps & { url: string }) {
           <>
             <dl className={styles.metadata}>
               <div>
-                <dt>File</dt>
+                <dt>{t("File")}</dt>
                 <dd>{props.file.path}</dd>
               </div>
               <div>
-                <dt>Family</dt>
+                <dt>{t("Family")}</dt>
                 <dd>{props.file.family ?? props.save.title ?? "Unknown"}</dd>
               </div>
               {props.file.subfamily ? (
                 <div>
-                  <dt>Style</dt>
+                  <dt>{t("Style")}</dt>
                   <dd>{props.file.subfamily}</dd>
                 </div>
               ) : null}
               {props.file.fontWeight ? (
                 <div>
-                  <dt>Weight</dt>
+                  <dt>{t("Weight")}</dt>
                   <dd>{props.file.fontWeight}</dd>
                 </div>
               ) : null}
               <div>
-                <dt>Size</dt>
+                <dt>{t("Size")}</dt>
                 <dd>{formatBytes(props.file.size)}</dd>
               </div>
             </dl>
@@ -240,7 +245,7 @@ export function FontViewer(props: ViewerProps & { url: string }) {
                   variant="secondary"
                   onClick={() => setRenaming(true)}
                 >
-                  Rename Font
+                  {t("Rename Font")}
                 </Button>
               )}
             </div>

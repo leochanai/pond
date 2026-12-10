@@ -75,6 +75,7 @@ import { SearchChrome } from "@/shared/components/search-chrome";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
 import { getAppHistory } from "@/shared/lib/app-router";
 import { formatNumber, formatTimestampLine } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import styles from "./styles.module.css";
@@ -245,6 +246,7 @@ export function SourceDetailNavView({
   page?: SourceDetailsPage;
   onSelect: (page: SourceDetailsPage) => void;
 }) {
+  const t = useTranslate();
   const active = resolveSourceDetailPage(model, page);
   const [query, setQuery] = useState("");
   const needle = query.trim();
@@ -280,7 +282,7 @@ export function SourceDetailNavView({
         <SearchChrome.Field
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          aria-label="Search Source Settings"
+          aria-label={t("Search Source Settings")}
         />
       </SearchChrome.Root>
       {results === null ? (
@@ -295,7 +297,7 @@ export function SourceDetailNavView({
         })
       ) : results.length === 0 ? (
         <Sidebar.Group>
-          <Sidebar.Empty>No settings match.</Sidebar.Empty>
+          <Sidebar.Empty>{t("No settings match.")}</Sidebar.Empty>
         </Sidebar.Group>
       ) : (
         results.map(({ page: result, items }) => (
@@ -413,6 +415,7 @@ function AccountData({
   id: string;
   children: (model: SourceDetailModel) => ReactNode;
 }) {
+  const t = useTranslate();
   const { accounts, loading, refetch } = useAccounts();
   const account = accounts.find((row) => row.id === id);
   const byAccount = useSyncByAccount();
@@ -464,13 +467,13 @@ function AccountData({
           <ImportScopeStatus />
           {lists ? (
             <Settings.Section>
-              <Settings.SectionTitle>Lists</Settings.SectionTitle>
+              <Settings.SectionTitle>{t("Lists")}</Settings.SectionTitle>
               <ImportScopeLists accountId={account.id} />
             </Settings.Section>
           ) : null}
           {filters ? (
             <Settings.Section>
-              <Settings.SectionTitle>Posts</Settings.SectionTitle>
+              <Settings.SectionTitle>{t("Posts")}</Settings.SectionTitle>
               <ImportScopeFilters accountId={account.id} />
             </Settings.Section>
           ) : null}
@@ -870,6 +873,7 @@ function GeneralPage({
   nickname: string;
   properties: Array<SourceInspectorProperty>;
 }) {
+  const t = useTranslate();
   const picture = source !== "local" && source !== "web";
   const downloads = DOWNLOAD_SOURCE_IDS.some((id) => id === source);
   return (
@@ -879,7 +883,7 @@ function GeneralPage({
           {picture ? (
             <Settings.Item>
               <Settings.ItemDetails>
-                <Settings.ItemTitle>Profile Picture</Settings.ItemTitle>
+                <Settings.ItemTitle>{t("Profile Picture")}</Settings.ItemTitle>
               </Settings.ItemDetails>
               <Settings.ItemControl>
                 <HeroAvatar
@@ -908,7 +912,7 @@ function GeneralPage({
       ) : null}
       {properties.length > 0 ? (
         <Settings.Section>
-          <Settings.SectionTitle>Properties</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Properties")}</Settings.SectionTitle>
           <ActionRows
             rows={properties.map((property) => ({
               id: property.label,
@@ -921,16 +925,16 @@ function GeneralPage({
       ) : null}
       {downloads ? (
         <Settings.Section>
-          <Settings.SectionTitle>Downloads</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Downloads")}</Settings.SectionTitle>
           <Settings.List>
             <Settings.Item>
               <Settings.ItemDetails>
                 <Settings.ItemTitle>
-                  Image and Video Downloads
+                  {t("Image and Video Downloads")}
                 </Settings.ItemTitle>
                 <Settings.ItemDescription>
-                  Quality and formats for every {getSourceDef(source).label}{" "}
-                  save.
+                  {t("Quality and formats for every")}{" "}
+                  {getSourceDef(source).label} {t("save.")}
                 </Settings.ItemDescription>
               </Settings.ItemDetails>
               <Settings.ItemControl>
@@ -940,7 +944,7 @@ function GeneralPage({
                   aria-label={`Open ${getSourceDef(source).label} Download Settings`}
                   onClick={() => openSettings(`sources-${source}`)}
                 >
-                  Open
+                  {t("Open")}
                 </Button>
               </Settings.ItemControl>
             </Settings.Item>
@@ -960,6 +964,7 @@ function NicknameItem({
   placeholder: string;
   onSave: (value: string) => Promise<void>;
 }) {
+  const t = useTranslate();
   const savedValue = useRef(nickname);
   const [status, setStatus] = useState<"idle" | "saving" | "error">("idle");
   useEffect(() => {
@@ -979,21 +984,21 @@ function NicknameItem({
   return (
     <Settings.Item>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Nickname</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Nickname")}</Settings.ItemTitle>
         {status === "error" ? (
           <span className={styles["field-status"]} role="alert">
-            Couldn&apos;t save. Focus the field and press Enter to try again.
+            {t("Couldn't save. Focus the field and press Enter to try again.")}
           </span>
         ) : (
           <Settings.ItemDescription>
-            Shown instead of the handle across Pond.
+            {t("Shown instead of the handle across Pond.")}
           </Settings.ItemDescription>
         )}
       </Settings.ItemDetails>
       <Settings.ItemControl>
         <Input.Root className={styles.nickname}>
           <Input.Field
-            aria-label="Nickname"
+            aria-label={t("Nickname")}
             aria-invalid={status === "error" || undefined}
             defaultValue={nickname}
             placeholder={placeholder}

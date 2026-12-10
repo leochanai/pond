@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { MarkdownPreview } from "@/shared/components/markdown-preview";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import styles from "./styles.module.css";
 
@@ -15,13 +16,16 @@ export function NotePreview({
   savedAt?: number;
   renderLinkBlock?: ComponentProps<typeof MarkdownPreview>["renderLinkBlock"];
 }) {
+  const t = useTranslate();
   return (
     <div className={styles.note} aria-hidden>
       <div className={styles.page}>
         <div className={styles.head}>
           <p className={styles.title}>{title || "Untitled"}</p>
           {savedAt === undefined ? null : (
-            <p className={styles.meta}>Created {relativeTimeFromMs(savedAt)}</p>
+            <p className={styles.meta}>
+              {t("Created")} {relativeTimeFromMs(savedAt)}
+            </p>
           )}
         </div>
         {markdown.trim() ? (

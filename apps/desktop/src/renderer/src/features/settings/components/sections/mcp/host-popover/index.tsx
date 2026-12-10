@@ -9,6 +9,7 @@ import type { McpHostDefinition } from "@shared/mcp-hosts";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { z } from "zod";
+import { useTranslate } from "@/shared/lib/i18n";
 import { CopyLine } from "../copy-line";
 import { JsonBlock } from "../json-block";
 import styles from "./styles.module.css";
@@ -20,6 +21,7 @@ const McpSnippetSchema = z.object({
 });
 
 export function HostPopover({ host }: { host: McpHostDefinition }) {
+  const t = useTranslate();
   const [error, setError] = useState("");
   const snippet = useQuery({
     queryKey: ["mcp-snippet", host.id],
@@ -73,7 +75,9 @@ export function HostPopover({ host }: { host: McpHostDefinition }) {
         <Popover.Positioner side="left" align="start" sideOffset={8}>
           <Popover.Popup className={styles.popup}>
             <Popover.Title className={styles.title}>{host.name}</Popover.Title>
-            <p className={styles.lead}>The agent can search and read saves.</p>
+            <p className={styles.lead}>
+              {t("The agent can search and read saves.")}
+            </p>
             {installable ? (
               <Button size="sm" onClick={() => void addToClient()}>
                 {host.addLabel}

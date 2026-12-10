@@ -9,45 +9,45 @@ export function buildFileSection(context: AppMenuContext): AppMenuItem {
   const { accelerator, sendMenuAction } = context;
 
   return {
-    label: "File",
+    label: context.t("File"),
     submenu: [
       {
-        label: "New",
+        label: context.t("New"),
         submenu: [
           {
-            label: FILE_MENU_NEW_LABELS[0],
+            label: context.t(FILE_MENU_NEW_LABELS[0]),
             accelerator: accelerator("library.new-folder"),
             registerAccelerator: false,
             click: sendMenuAction("library.new-folder"),
           },
           {
-            label: FILE_MENU_NEW_LABELS[1],
+            label: context.t(FILE_MENU_NEW_LABELS[1]),
             click: sendMenuAction("library.new-smart-folder"),
           },
           {
-            label: FILE_MENU_NEW_LABELS[2],
+            label: context.t(FILE_MENU_NEW_LABELS[2]),
             click: sendMenuAction("library.new-smart-folder-group"),
           },
           {
-            label: FILE_MENU_NEW_LABELS[3],
+            label: context.t(FILE_MENU_NEW_LABELS[3]),
             click: sendMenuAction("library.auto-import-folder"),
           },
           { type: "separator" },
           {
-            label: FILE_MENU_NEW_LABELS[4],
+            label: context.t(FILE_MENU_NEW_LABELS[4]),
             accelerator: accelerator("library.new-note"),
             registerAccelerator: false,
             click: sendMenuAction("library.new-note"),
           },
           { type: "separator" },
           {
-            label: "New Tag",
+            label: context.t("New Tag"),
             accelerator: accelerator("library.new-tag"),
             registerAccelerator: false,
             click: sendMenuAction("library.new-tag"),
           },
           {
-            label: "New Tag Group",
+            label: context.t("New Tag Group"),
             accelerator: accelerator("library.new-tag-group"),
             registerAccelerator: false,
             click: sendMenuAction("library.new-tag-group"),
@@ -55,141 +55,143 @@ export function buildFileSection(context: AppMenuContext): AppMenuItem {
         ],
       },
       {
-        label: "Import",
+        label: context.t("Import"),
         submenu: [
           {
-            label: FILE_MENU_IMPORT_LABELS[0],
+            label: context.t(FILE_MENU_IMPORT_LABELS[0]),
             accelerator: accelerator("library.import-files"),
             registerAccelerator: false,
             click: sendMenuAction("library.import-files"),
           },
           {
-            label: FILE_MENU_IMPORT_LABELS[1],
+            label: context.t(FILE_MENU_IMPORT_LABELS[1]),
             accelerator: accelerator("library.import-folders"),
             registerAccelerator: false,
             click: sendMenuAction("library.import-folders"),
           },
           {
-            label: FILE_MENU_IMPORT_LABELS[2],
+            label: context.t(FILE_MENU_IMPORT_LABELS[2]),
             accelerator: accelerator("library.import-links"),
             registerAccelerator: false,
             click: sendMenuAction("library.import-links"),
           },
           {
-            label: "Download Video or Audio",
+            label: context.t("Download Video or Audio"),
             accelerator: accelerator("library.download"),
             registerAccelerator: false,
             click: sendMenuAction("library.download"),
           },
           {
-            label: "Import from Clipboard",
+            label: context.t("Import from Clipboard"),
             click: sendMenuAction("library.import-clipboard"),
           },
           { type: "separator" },
           {
-            label: "Import Bookmarks",
+            label: context.t("Import Bookmarks"),
             click: sendMenuAction("library.import-bookmarks"),
           },
           {
-            label: "Import mymind",
+            label: context.t("Import mymind"),
             click: sendMenuAction("library.import-mymind"),
           },
           {
-            label: "Import Zotero",
+            label: context.t("Import Zotero"),
             click: sendMenuAction("library.import-zotero"),
           },
           {
-            label: "Import Data Export",
+            label: context.t("Import Data Export"),
             click: sendMenuAction("library.import-data-export"),
           },
           {
-            label: "Import Page Assets",
+            label: context.t("Import Page Assets"),
             click: sendMenuAction("library.import-page-assets"),
           },
           { type: "separator" },
           {
-            label: FILE_MENU_IMPORT_LABELS[3],
+            label: context.t(FILE_MENU_IMPORT_LABELS[3]),
             click: sendMenuAction("library.import-eagle"),
           },
           {
-            label: FILE_MENU_IMPORT_LABELS[4],
+            label: context.t(FILE_MENU_IMPORT_LABELS[4]),
             click: sendMenuAction("library.import-package"),
           },
         ],
       },
       {
-        label: "Export",
+        label: context.t("Export"),
         submenu: [
           {
-            label: FILE_MENU_EXPORT_LABELS[0],
+            label: context.t(FILE_MENU_EXPORT_LABELS[0]),
             accelerator: accelerator("save.export"),
             registerAccelerator: false,
             click: sendMenuAction("save.export-files"),
           },
           {
-            label: FILE_MENU_EXPORT_LABELS[1],
+            label: context.t(FILE_MENU_EXPORT_LABELS[1]),
             click: sendMenuAction("save.export-converted"),
           },
           { type: "separator" },
           {
-            label: FILE_MENU_EXPORT_LABELS[2],
+            label: context.t(FILE_MENU_EXPORT_LABELS[2]),
             click: sendMenuAction("save.export-eagle-package"),
           },
           {
-            label: FILE_MENU_EXPORT_LABELS[3],
+            label: context.t(FILE_MENU_EXPORT_LABELS[3]),
             click: sendMenuAction("save.export-pond-package"),
           },
           {
-            label: FILE_MENU_EXPORT_LABELS[4],
+            label: context.t(FILE_MENU_EXPORT_LABELS[4]),
             click: sendMenuAction("save.export-csv"),
           },
         ],
       },
       { type: "separator" },
       {
-        label: "Open with Default App",
+        label: context.t("Open with Default App"),
         accelerator: accelerator("save.open"),
         registerAccelerator: false,
         click: sendMenuAction("save.open-with-default"),
       },
       {
-        label: "Open Original in Browser",
+        label: context.t("Open Original in Browser"),
         accelerator: accelerator("save.open-url"),
         registerAccelerator: false,
         click: sendMenuAction("save.open-original"),
       },
       {
-        label: context.isMac ? "Reveal in Finder" : "Reveal in File Explorer",
+        label: context.isMac
+          ? context.t("Reveal in Finder")
+          : context.t("Reveal in File Explorer"),
         accelerator: accelerator("save.reveal"),
         registerAccelerator: false,
         click: sendMenuAction("save.reveal"),
       },
       { type: "separator" },
       {
-        label: "Rename",
+        label: context.t("Rename"),
         accelerator: accelerator("save.rename"),
         registerAccelerator: false,
         click: sendMenuAction("save.rename"),
       },
       {
-        label: "Refresh from Source",
+        label: context.t("Refresh from Source"),
         accelerator: accelerator("save.refresh"),
         registerAccelerator: false,
         click: sendMenuAction("save.refresh"),
       },
       { type: "separator" },
       {
-        label: "Move to Trash",
+        label: context.t("Move to Trash"),
         accelerator: accelerator("save.trash"),
         registerAccelerator: false,
         click: sendMenuAction("save.trash"),
       },
       {
-        label: "Restore from Trash",
+        label: context.t("Restore from Trash"),
         click: sendMenuAction("save.untrash"),
       },
       {
-        label: "Delete Forever",
+        label: context.t("Delete Forever"),
         accelerator: accelerator("save.delete-forever"),
         registerAccelerator: false,
         click: sendMenuAction("save.delete-forever"),
@@ -198,7 +200,7 @@ export function buildFileSection(context: AppMenuContext): AppMenuItem {
       context.isMac
         ? {
             role: "close",
-            label: "Close Window",
+            label: context.t("Close Window"),
             accelerator: accelerator("app.close-window"),
           }
         : { role: "quit" },

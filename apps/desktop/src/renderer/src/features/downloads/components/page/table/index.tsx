@@ -4,6 +4,7 @@ import type { DownloadActivity } from "@shared/download-activity";
 import type { QueueSourceGate } from "@shared/queue-contracts";
 import { useCallback, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { DOWNLOAD_COLUMN_CATALOG } from "../../../lib/download-columns";
 import { downloadActivityForSave } from "../../../lib/download-progress";
 import type { DownloadRow } from "../../../lib/status-feed";
@@ -50,6 +51,7 @@ export function DownloadTable({
   height?: number;
   extra?: ReactNode;
 }) {
+  const t = useTranslate();
   const viewRows = useMemo<Array<DownloadViewRow>>(() => {
     const gateBySource = new Map(gates.map((gate) => [gate.source, gate]));
     return rows.map((row) => ({
@@ -129,7 +131,7 @@ export function DownloadTable({
       <DataTable.Root
         className={styles.grid}
         rows="inset"
-        aria-label="Downloads"
+        aria-label={t("Downloads")}
       >
         {extra ? <DataTable.ExtraRow>{extra}</DataTable.ExtraRow> : null}
       </DataTable.Root>

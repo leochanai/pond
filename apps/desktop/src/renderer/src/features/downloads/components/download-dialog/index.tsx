@@ -16,6 +16,7 @@ import {
 } from "@/features/downloads/state/download-dialog";
 import { getSourceDef, startConnect } from "@/features/sources";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import type {
   ExportDestination,
   ExportSettings,
@@ -163,6 +164,7 @@ export function DownloadFlow({
   initial,
   initialSettings,
 }: DownloadFlowProps) {
+  const t = useTranslate();
   const [page, setPage] = useState<DownloadPage>(initial?.page ?? "link");
   const [input, setInput] = useState(initial?.input ?? "");
   const [busy, setBusy] = useState(initial?.busy ?? false);
@@ -553,7 +555,7 @@ export function DownloadFlow({
             leading={
               listTotal > 0 && request.mode !== "transcript" ? (
                 <span className={styles.total}>
-                  About {formatBytes(listTotal)}
+                  {t("About")} {formatBytes(listTotal)}
                 </span>
               ) : null
             }

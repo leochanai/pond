@@ -1,5 +1,6 @@
 import { IconArrowUp, IconChevronDown, IconPaperclip } from "@pond/icons";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { POP } from "../script";
 import styles from "./styles.module.css";
 
@@ -10,6 +11,7 @@ export function Composer({
   typed: string;
   working: boolean;
 }) {
+  const t = useTranslate();
   return (
     <div className={styles.composer}>
       {typed ? (
@@ -18,11 +20,11 @@ export function Composer({
           <span className={styles.caret} />
         </span>
       ) : (
-        <span className={styles.placeholder}>Ask about your Saves</span>
+        <span className={styles.placeholder}>{t("Ask about your Saves")}</span>
       )}
       <span className={styles.toolbar}>
         <span className={styles.model}>
-          Gemma 4
+          {t("Gemma 4")}
           <IconChevronDown size={10} />
         </span>
         <span className={styles.tools}>

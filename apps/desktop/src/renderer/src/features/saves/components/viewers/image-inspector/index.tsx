@@ -32,6 +32,7 @@ import { resultNavigation } from "@/features/saves/state/result-navigation";
 import { useViewerEscapeLayer } from "@/features/saves/state/viewer-escape";
 import type { Save } from "@/features/saves/types";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
 import { ImageControls } from "./controls";
@@ -74,6 +75,7 @@ export function ImageInspector({
   endActions,
   measureFrame = readFrameRect,
 }: ImageInspectorProps) {
+  const t = useTranslate();
   const [prefs] = usePrefs("viewer");
   /** Quick Preview hides the viewer chrome and uses browser-style click to zoom. */
   const quick = !useViewerChromeEnabled();
@@ -345,7 +347,7 @@ export function ImageInspector({
         ref={frameRef}
         className={styles.frame}
         role="application"
-        aria-label="Image"
+        aria-label={t("Image")}
         aria-describedby={instructionsId}
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard users pan and zoom the image from this frame
         tabIndex={active ? 0 : -1}

@@ -7,6 +7,7 @@ import {
 import { Dialog } from "@pond/ui";
 import { DEFAULT_FISH_ID, DEFAULT_FISH_NAME } from "@shared/fish-contracts";
 import { fish, useFish, useHydrateFish } from "@/features/fish";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   fishIntroDialog,
   useFishIntroDialogOpen,
@@ -43,6 +44,7 @@ function chat() {
 }
 
 function Intro() {
+  const t = useTranslate();
   useHydrateFish();
   const koi = useFish(DEFAULT_FISH_ID);
   const name = koi?.name ?? DEFAULT_FISH_NAME;
@@ -59,10 +61,13 @@ function Intro() {
             }}
           />
           <div className={styles.copy}>
-            <Dialog.Title className={styles.title}>Meet Your Fish</Dialog.Title>
+            <Dialog.Title className={styles.title}>
+              {t("Meet Your Fish")}
+            </Dialog.Title>
             <Dialog.Description className={styles.description}>
-              A fish is a chat character that knows your library. Give each one
-              a name, instructions, and the folders or tags it can see.
+              {t(
+                "A fish is a chat character that knows your library. Give each one a name, instructions, and the folders or tags it can see.",
+              )}
             </Dialog.Description>
           </div>
           <ul className={styles.facts}>
@@ -77,17 +82,21 @@ function Intro() {
             ))}
           </ul>
           <div className={styles.rename}>
-            <p className={styles.heading}>Assistant Is Now Fish</p>
+            <p className={styles.heading}>{t("Assistant Is Now Fish")}</p>
             <p className={styles.text}>
-              Your Assistant chats now belong to {name}, your first fish. Add
-              more fish from the sidebar, each with its own job.
+              {t(
+                "Your Assistant chats now belong to {name}, your first fish. Add more fish from the sidebar, each with its own job.",
+                { name },
+              )}
             </p>
           </div>
         </div>
       </Dialog.Content>
       <Dialog.Footer layout="fill">
-        <Dialog.Cancel>Close</Dialog.Cancel>
-        <Dialog.Confirm onClick={chat}>Chat with {name}</Dialog.Confirm>
+        <Dialog.Cancel>{t("Close")}</Dialog.Cancel>
+        <Dialog.Confirm onClick={chat}>
+          {t("Chat with")} {name}
+        </Dialog.Confirm>
       </Dialog.Footer>
     </Dialog.Popup>
   );

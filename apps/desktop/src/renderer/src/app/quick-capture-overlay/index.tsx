@@ -4,6 +4,7 @@ import { isNode } from "@pond/ui/dom";
 import log from "electron-log/renderer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { chordGlyphs, SHORTCUT_PLATFORM } from "@/shared/lib/shortcuts";
 import type { PondCaptureApi } from "../../../../preload/quick-capture";
 import type { QuickCaptureSnapshot } from "../../../../shared/quick-capture-contracts";
@@ -48,6 +49,7 @@ function fileName(path: string): string {
 }
 
 export function QuickCaptureOverlay() {
+  const t = useTranslate();
   const [snapshot, setSnapshot] = useState<QuickCaptureSnapshot | null>(null);
   const [fields, setFields] = useState<QuickCaptureFields>(EMPTY);
   const [busy, setBusy] = useState(false);
@@ -176,7 +178,7 @@ export function QuickCaptureOverlay() {
       <form
         className={styles.panel}
         data-dragging={dragging || undefined}
-        aria-label="Quick Capture"
+        aria-label={t("Quick Capture")}
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
@@ -185,15 +187,15 @@ export function QuickCaptureOverlay() {
         <Input.Root size="md" className={styles.text}>
           <Input.Textarea
             ref={textRef}
-            aria-label="Link or text"
-            placeholder="Paste a link, type a note, or drop files"
+            aria-label={t("Link or text")}
+            placeholder={t("Paste a link, type a note, or drop files")}
             value={text}
             onChange={(event) => edit({ text: event.currentTarget.value })}
             disabled={locked}
           />
         </Input.Root>
         {paths.length ? (
-          <ul className={styles.files} aria-label="Files">
+          <ul className={styles.files} aria-label={t("Files")}>
             {paths.map((path) => (
               <li key={path} className={styles.file} title={path}>
                 <span className={styles.name}>{fileName(path)}</span>
@@ -215,8 +217,8 @@ export function QuickCaptureOverlay() {
         ) : null}
         <Input.Root size="md">
           <Input.Field
-            aria-label="Title"
-            placeholder="Title (Optional)"
+            aria-label={t("Title")}
+            placeholder={t("Title (Optional)")}
             value={title}
             onChange={(event) => edit({ title: event.currentTarget.value })}
             disabled={locked}
@@ -235,7 +237,7 @@ export function QuickCaptureOverlay() {
           >
             <Select.Trigger
               size="sm"
-              aria-label="Folder"
+              aria-label={t("Folder")}
               className={styles.folder}
             >
               <Select.Value />
@@ -263,7 +265,7 @@ export function QuickCaptureOverlay() {
                 })
             }
           >
-            Add Files
+            {t("Add Files")}
           </Button>
           <span className={styles.grow}>
             {error ? (
@@ -277,7 +279,7 @@ export function QuickCaptureOverlay() {
             )}
           </span>
           <Button type="submit" size="sm" loading={busy} disabled={!!done}>
-            Capture
+            {t("Capture")}
           </Button>
         </div>
       </form>

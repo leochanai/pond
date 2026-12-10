@@ -34,6 +34,7 @@ import { useStableStrings } from "@/shared/hooks/use-stable-array";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { FolderIcon } from "@/shared/lib/folder-icons";
 import type { FolderIconId } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { getPrefsSnapshot } from "@/shared/state/prefs";
 import { AssignMenu } from "./assign-menu";
 import type { AssignOption } from "./assign-menu";
@@ -88,8 +89,9 @@ function folderOptions(
 }
 
 export function EmptySaveInspector() {
+  const t = useTranslate();
   return (
-    <section className={styles.root} aria-label="Details">
+    <section className={styles.root} aria-label={t("Details")}>
       <Empty.Root size="card" role="status">
         <Empty.Media>
           <EmptyPreview.Root kind="panel" layout="single">
@@ -103,8 +105,10 @@ export function EmptySaveInspector() {
             </EmptyPreview.Column>
           </EmptyPreview.Root>
         </Empty.Media>
-        <Empty.Title>Nothing Selected</Empty.Title>
-        <Empty.Description>Select a save to see its details.</Empty.Description>
+        <Empty.Title>{t("Nothing Selected")}</Empty.Title>
+        <Empty.Description>
+          {t("Select a save to see its details.")}
+        </Empty.Description>
       </Empty.Root>
     </section>
   );
@@ -115,6 +119,7 @@ export function SaveInspector({
   saveIds,
   folders = EMPTY_INSPECTOR_FOLDERS,
 }: SaveInspectorProps) {
+  const t = useTranslate();
   const ids = useStableStrings(saveIds?.length ? saveIds : [saveId]);
   const targetKey = JSON.stringify(ids);
   useRetainedSaves(ids);
@@ -331,16 +336,18 @@ export function SaveInspector({
         <div role="alert">
           {loadError}
           <Button onClick={() => setAttempt((value) => value + 1)}>
-            Try Again
+            {t("Try Again")}
           </Button>
         </div>
       ) : !complete ? (
-        <p role="status">Loading save details</p>
+        <p role="status">{t("Loading save details")}</p>
       ) : null}
       {failure ? (
         <div role="alert">
           {failure.message}
-          <Button onClick={() => void run(failure.retry)}>Try Again</Button>
+          <Button onClick={() => void run(failure.retry)}>
+            {t("Try Again")}
+          </Button>
         </div>
       ) : null}
     </>
@@ -356,7 +363,7 @@ export function SaveInspector({
       {single ? <FileSwitcher pager={pager} shortcuts={viewing} /> : null}
       {!single ? (
         <p className={styles.count}>
-          <strong>{ids.length}</strong> items selected
+          <strong>{ids.length}</strong> {t("items selected")}
         </p>
       ) : null}
       <SaveIdentity
@@ -386,10 +393,10 @@ export function SaveInspector({
     <div className={styles.sections}>
       {single ? (
         description ? (
-          <EnrichedText title="Description" text={description} />
+          <EnrichedText title={t("Description")} text={description} />
         ) : null
       ) : (
-        <DetailSection title="Description">
+        <DetailSection title={t("Description")}>
           <InspectorTextField
             className={styles.prose}
             drafts={drafts}
@@ -416,7 +423,7 @@ export function SaveInspector({
           });
         }}
       />
-      <DetailSection title="Folders" action={folderMenu}>
+      <DetailSection title={t("Folders")} action={folderMenu}>
         {assignedFolders.length ? (
           <AssignmentChip.List>
             {assignedFolders.map((folder) => (
@@ -436,11 +443,11 @@ export function SaveInspector({
           </AssignmentChip.List>
         ) : (
           <Empty.Root size="inline" variant="dashed">
-            <Empty.Description>No Folders Selected</Empty.Description>
+            <Empty.Description>{t("No Folders Selected")}</Empty.Description>
           </Empty.Root>
         )}
       </DetailSection>
-      <DetailSection title="Tags" action={tagMenu}>
+      <DetailSection title={t("Tags")} action={tagMenu}>
         {tagCounts.size > 0 ? (
           <AssignmentChip.List>
             {[...tagCounts].map(([key, tag]) => (
@@ -458,7 +465,7 @@ export function SaveInspector({
           </AssignmentChip.List>
         ) : (
           <Empty.Root size="inline" variant="dashed">
-            <Empty.Description>No Tags Selected</Empty.Description>
+            <Empty.Description>{t("No Tags Selected")}</Empty.Description>
           </Empty.Root>
         )}
       </DetailSection>
@@ -493,7 +500,7 @@ export function SaveInspector({
             </EmptyPreview.Column>
           </EmptyPreview.Root>
         </Empty.Media>
-        <Empty.Title>Not Indexed Yet</Empty.Title>
+        <Empty.Title>{t("Not Indexed Yet")}</Empty.Title>
         <Empty.Description>
           {TASK_ENABLED.clip(getPrefsSnapshot())
             ? "Related saves appear once Visual Similarity indexes this save."
@@ -529,9 +536,9 @@ export function SaveInspector({
       <section
         className={styles.root}
         data-save-inspector={saveId}
-        aria-label="Details"
+        aria-label={t("Details")}
       >
-        <Pane.Header className={styles.header} title="Details">
+        <Pane.Header className={styles.header} title={t("Details")}>
           {actions}
         </Pane.Header>
         {details}
@@ -545,7 +552,7 @@ export function SaveInspector({
         <section
           className={styles.root}
           data-save-inspector={saveId}
-          aria-label="Details"
+          aria-label={t("Details")}
         />
       }
       value={view}
@@ -554,14 +561,14 @@ export function SaveInspector({
       <Pane.Header
         className={styles.header}
         title={
-          <Tabs.List variant="secondary" aria-label="Details Views">
-            <Tabs.Tab value="details">Details</Tabs.Tab>
+          <Tabs.List variant="secondary" aria-label={t("Details Views")}>
+            <Tabs.Tab value="details">{t("Details")}</Tabs.Tab>
             <Tabs.Tab
               value="related"
               onPointerEnter={prefetchRelated}
               onFocus={prefetchRelated}
             >
-              Related
+              {t("Related")}
             </Tabs.Tab>
           </Tabs.List>
         }

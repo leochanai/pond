@@ -2,6 +2,7 @@ import { IconCircleWarning } from "@pond/icons";
 import { Button, Reveal } from "@pond/ui";
 import { clsx as cn } from "clsx";
 import type { ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ErrorNotice({
@@ -17,6 +18,7 @@ export function ErrorNotice({
   actions?: ReactNode;
   className?: string;
 }) {
+  const t = useTranslate();
   return (
     <Reveal>
       <div className={cn(styles.notice, className)} role="alert">
@@ -32,7 +34,7 @@ export function ErrorNotice({
             {actions}
             {onRetry ? (
               <Button variant="secondary" size="sm" onClick={onRetry}>
-                Retry
+                {t("Retry")}
               </Button>
             ) : null}
           </div>

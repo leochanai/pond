@@ -4,6 +4,7 @@ import type { QueueAttempt } from "@shared/queue-contracts";
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { systemLocale } from "@/shared/lib/system-locale";
 import {
   describeFinding,
@@ -40,6 +41,7 @@ function attemptLabel(attempt: QueueAttempt): string {
 }
 
 function Attempts({ saveId }: { saveId: string }) {
+  const t = useTranslate();
   const [attempts, setAttempts] = useState<Array<QueueAttempt> | null>(null);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -70,19 +72,19 @@ function Attempts({ saveId }: { saveId: string }) {
           loading={loading}
           onClick={() => void load()}
         >
-          Show Attempts
+          {t("Show Attempts")}
         </Button>
         {failed ? (
-          <span className={styles.error}>Couldn&apos;t load attempts.</span>
+          <span className={styles.error}>{t("Couldn't load attempts.")}</span>
         ) : null}
       </div>
     );
   }
   if (attempts.length === 0) {
-    return <p className={styles.note}>No attempts recorded yet.</p>;
+    return <p className={styles.note}>{t("No attempts recorded yet.")}</p>;
   }
   return (
-    <ol className={styles.attempts} aria-label="Attempts">
+    <ol className={styles.attempts} aria-label={t("Attempts")}>
       {attempts.map((attempt) => (
         <li key={attempt.id}>{attemptLabel(attempt)}</li>
       ))}
@@ -99,6 +101,7 @@ export function HealthEntryRow({
   actions: ReactNode;
   history?: boolean;
 }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const originals = ORIGINALS[entry.originals];
@@ -149,9 +152,9 @@ export function HealthEntryRow({
             <table className={styles.files}>
               <thead>
                 <tr>
-                  <th scope="col">File</th>
-                  <th scope="col">Expected</th>
-                  <th scope="col">Found</th>
+                  <th scope="col">{t("File")}</th>
+                  <th scope="col">{t("Expected")}</th>
+                  <th scope="col">{t("Found")}</th>
                 </tr>
               </thead>
               <tbody>

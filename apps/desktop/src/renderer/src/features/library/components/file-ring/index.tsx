@@ -26,6 +26,7 @@ import { ensureSaves, useSave } from "@/features/saves/pool";
 import { useResolvedTheme } from "@/shared/hooks/use-resolved-theme";
 import { FolderIcon } from "@/shared/lib/folder-icons";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { RING_ACTIONS } from "./actions";
 import { Disc } from "./disc";
@@ -108,12 +109,15 @@ function ActionSlot({
   action: RingAction;
   disabled: boolean;
 }) {
+  const t = useTranslate();
   const { label, Icon } = RING_ACTIONS[action];
   return (
     <Disc.Slot slot={slot} kind="action" disabled={disabled}>
       <Icon />
       <Disc.Label>{label}</Disc.Label>
-      {disabled ? <Disc.Name>, unavailable while dragging</Disc.Name> : null}
+      {disabled ? (
+        <Disc.Name>{t(", unavailable while dragging")}</Disc.Name>
+      ) : null}
     </Disc.Slot>
   );
 }
@@ -160,6 +164,7 @@ function FolderSlot({
 
 /** Library drop targets that open over the grid during a Save drag that started in it, or a drag in from another app. */
 export function FileRing() {
+  const t = useTranslate();
   const [viewer] = usePrefs("viewer");
   const [folderViews] = usePrefs("folderViews");
   const [fileRing] = usePrefs("fileRing");
@@ -397,7 +402,7 @@ export function FileRing() {
     <div className={styles.root} data-open={open || undefined}>
       <Disc.Root
         ref={discRef}
-        aria-label="File To"
+        aria-label={t("File To")}
         open={open}
         live={live}
         onDragOver={onDragOver}

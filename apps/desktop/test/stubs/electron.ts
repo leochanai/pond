@@ -8,6 +8,8 @@ export const app = {
     paths.set(name, path);
   },
   getVersion: () => "0.0.0",
+  /** Tests never reach `ready`, so the OS locale stays unknown and copy falls back to English. */
+  isReady: () => false,
   isPackaged: false,
 };
 export const shell = {};

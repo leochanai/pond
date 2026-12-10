@@ -4,6 +4,7 @@ import { Calligraph } from "calligraph";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { setupFlow } from "@/shared/state/setup";
 import {
   connectAssistant,
@@ -38,6 +39,7 @@ export function SetupDialog({
   session: Session;
   setSession: (update: (current: Session | null) => Session | null) => void;
 }) {
+  const t = useTranslate();
   const reduceMotion = useReducedMotionConfig() ?? false;
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -161,7 +163,9 @@ export function SetupDialog({
           initialFocus={primaryRef}
           onKeyDown={onKeyDown}
         >
-          <Dialog.Title className={styles["sr-only"]}>Set Up Pond</Dialog.Title>
+          <Dialog.Title className={styles["sr-only"]}>
+            {t("Set Up Pond")}
+          </Dialog.Title>
           <div className={styles.viewport}>
             <AnimatePresence
               mode="popLayout"
@@ -206,7 +210,7 @@ export function SetupDialog({
             <div
               className={styles.progress}
               role="progressbar"
-              aria-label="Setup progress"
+              aria-label={t("Setup progress")}
               aria-valuemin={1}
               aria-valuemax={STEP_IDS.length}
               aria-valuenow={index + 1}
@@ -237,7 +241,7 @@ export function SetupDialog({
                   disabled={busy}
                   onClick={() => go(-1)}
                 >
-                  Back
+                  {t("Back")}
                 </Button>
               ) : null}
               {canOpenExisting ? (
@@ -248,7 +252,7 @@ export function SetupDialog({
                   loading={opening}
                   onClick={() => void openExisting()}
                 >
-                  Open Existing Library
+                  {t("Open Existing Library")}
                 </Button>
               ) : null}
               <Button

@@ -18,9 +18,11 @@ import type { SaveListMode } from "@/features/saves";
 import { openSources } from "@/features/sources";
 import { ButtonLink } from "@/shared/components/button-link";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function LibraryEmpty() {
+  const t = useTranslate();
   return (
     <Empty.Root>
       <Empty.Media>
@@ -32,9 +34,9 @@ export function LibraryEmpty() {
           </EmptyPreview.Column>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>No Saves Yet</Empty.Title>
+      <Empty.Title>{t("No Saves Yet")}</Empty.Title>
       <Empty.Description>
-        Connect your first source to start building your library.
+        {t("Connect your first source to start building your library.")}
       </Empty.Description>
       <Empty.Action>
         <Button
@@ -42,7 +44,7 @@ export function LibraryEmpty() {
           size="sm"
           onClick={() => openSources({ type: "new-source" })}
         >
-          New Source
+          {t("New Source")}
         </Button>
       </Empty.Action>
     </Empty.Root>
@@ -50,6 +52,7 @@ export function LibraryEmpty() {
 }
 
 export function TrashEmpty() {
+  const t = useTranslate();
   return (
     <Empty.Root>
       <Empty.Media>
@@ -62,13 +65,13 @@ export function TrashEmpty() {
           </EmptyPreview.Column>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>Trash Is Empty</Empty.Title>
+      <Empty.Title>{t("Trash Is Empty")}</Empty.Title>
       <Empty.Description>
-        Deleted saves appear here until they are removed permanently.
+        {t("Deleted saves appear here until they are removed permanently.")}
       </Empty.Description>
       <Empty.Action>
         <ButtonLink to="/" variant="secondary" size="sm">
-          Open Library
+          {t("Open Library")}
         </ButtonLink>
       </Empty.Action>
     </Empty.Root>
@@ -76,18 +79,20 @@ export function TrashEmpty() {
 }
 
 export function LibraryLoading() {
+  const t = useTranslate();
   return (
     <Empty.Root role="status" aria-live="polite">
       <Empty.Media>
         <div className={styles.spinner} aria-hidden="true" />
       </Empty.Media>
-      <Empty.Title>Loading Library</Empty.Title>
-      <Empty.Description>Getting your saves ready.</Empty.Description>
+      <Empty.Title>{t("Loading Library")}</Empty.Title>
+      <Empty.Description>{t("Getting your saves ready.")}</Empty.Description>
     </Empty.Root>
   );
 }
 
 export function UncategorizedEmpty() {
+  const t = useTranslate();
   return (
     <Empty.Root role="status" aria-live="polite">
       <Empty.Media>
@@ -101,13 +106,13 @@ export function UncategorizedEmpty() {
           </EmptyPreview.Column>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>No Uncategorized Saves</Empty.Title>
+      <Empty.Title>{t("No Uncategorized Saves")}</Empty.Title>
       <Empty.Description>
-        Saves that aren&apos;t in a folder appear here.
+        {t("Saves that aren't in a folder appear here.")}
       </Empty.Description>
       <Empty.Action>
         <ButtonLink to="/" variant="secondary" size="sm">
-          Open Library
+          {t("Open Library")}
         </ButtonLink>
       </Empty.Action>
     </Empty.Root>
@@ -115,6 +120,7 @@ export function UncategorizedEmpty() {
 }
 
 export function InboxEmpty() {
+  const t = useTranslate();
   const nav = useLibraryNav();
   if (nav?.kind === "inbox" && nav.snoozed) {
     return (
@@ -131,9 +137,9 @@ export function InboxEmpty() {
             </EmptyPreview.Row>
           </EmptyPreview.Root>
         </Empty.Media>
-        <Empty.Title>No Snoozed Saves</Empty.Title>
+        <Empty.Title>{t("No Snoozed Saves")}</Empty.Title>
         <Empty.Description>
-          Saves you snooze wait here, then return to the Inbox on time.
+          {t("Saves you snooze wait here, then return to the Inbox on time.")}
         </Empty.Description>
       </Empty.Root>
     );
@@ -149,9 +155,9 @@ export function InboxEmpty() {
           </EmptyPreview.Column>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>You&apos;re All Caught Up</Empty.Title>
+      <Empty.Title>{t("You're All Caught Up")}</Empty.Title>
       <Empty.Description>
-        New saves wait here until you process them.
+        {t("New saves wait here until you process them.")}
       </Empty.Description>
     </Empty.Root>
   );
@@ -164,6 +170,7 @@ export function FolderEmpty({
   folderId?: string;
   downloading?: number;
 }) {
+  const t = useTranslate();
   if (downloading > 0) {
     return (
       <Empty.Root role="status" aria-live="polite">
@@ -183,11 +190,11 @@ export function FolderEmpty({
           {`Downloading ${formatPlural(downloading, { one: "Save", other: "Saves" })}`}
         </Empty.Title>
         <Empty.Description>
-          They appear in this folder as each download finishes.
+          {t("They appear in this folder as each download finishes.")}
         </Empty.Description>
         <Empty.Action>
           <ButtonLink to="/downloads" variant="secondary" size="sm">
-            Open Downloads
+            {t("Open Downloads")}
           </ButtonLink>
         </Empty.Action>
       </Empty.Root>
@@ -205,9 +212,9 @@ export function FolderEmpty({
           </EmptyPreview.Column>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>No Saves in This Folder</Empty.Title>
+      <Empty.Title>{t("No Saves in This Folder")}</Empty.Title>
       <Empty.Description>
-        Paste or drop files, images, and links here.
+        {t("Paste or drop files, images, and links here.")}
       </Empty.Description>
       {folderId ? (
         <Empty.Action>
@@ -218,7 +225,7 @@ export function FolderEmpty({
               void runNewAction(() => importPaths("files", folderId))
             }
           >
-            Add Files
+            {t("Add Files")}
           </Button>
         </Empty.Action>
       ) : null}
@@ -229,6 +236,7 @@ export function FolderEmpty({
 type LibrarySection = Exclude<SaveListMode, "library" | "trash">;
 
 export function LibrarySectionEmpty({ mode }: { mode: LibrarySection }) {
+  const t = useTranslate();
   const content =
     mode === "untagged"
       ? {
@@ -300,7 +308,7 @@ export function LibrarySectionEmpty({ mode }: { mode: LibrarySection }) {
       <Empty.Description>{content.description}</Empty.Description>
       <Empty.Action>
         <ButtonLink to="/" variant="secondary" size="sm">
-          Open Library
+          {t("Open Library")}
         </ButtonLink>
       </Empty.Action>
     </Empty.Root>

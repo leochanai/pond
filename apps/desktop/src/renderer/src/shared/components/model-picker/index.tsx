@@ -22,6 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import styles from "./styles.module.css";
 
@@ -65,11 +66,15 @@ function Choice({
   children: ReactNode;
   onClick: () => void;
 }) {
+  const t = useTranslate();
   return (
     <Menu.Item onClick={onClick}>
       <Menu.ItemLabel>{children}</Menu.ItemLabel>
       {selected ? (
-        <Menu.SecondaryLabel className={styles.check} aria-label="Selected">
+        <Menu.SecondaryLabel
+          className={styles.check}
+          aria-label={t("Selected")}
+        >
           <IconCheck size={12} />
         </Menu.SecondaryLabel>
       ) : null}
@@ -104,6 +109,7 @@ export function ModelPicker({
   onUseDefault?: () => void;
   onManageModels?: (section: "agent-models" | "models") => void;
 }) {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const [open, setOpen] = useState(false);
   const [activeKey, setActiveKey] = useState<string | null>(null);
@@ -193,7 +199,7 @@ export function ModelPicker({
         className={styles["option-submenu"]}
         disabled={contextChoices.length < 2}
       >
-        <Menu.ItemLabel>Context</Menu.ItemLabel>
+        <Menu.ItemLabel>{t("Context")}</Menu.ItemLabel>
         <Menu.SecondaryLabel>
           {contextChoiceLabel(visibleOptions.context, selected?.contextWindow)}
         </Menu.SecondaryLabel>
@@ -227,7 +233,7 @@ export function ModelPicker({
         className={styles["option-submenu"]}
         disabled={reasoningChoices.length < 2}
       >
-        <Menu.ItemLabel>Reasoning</Menu.ItemLabel>
+        <Menu.ItemLabel>{t("Reasoning")}</Menu.ItemLabel>
         <Menu.SecondaryLabel>
           {reasoningLabel(visibleOptions.reasoning)}
         </Menu.SecondaryLabel>
@@ -258,7 +264,7 @@ export function ModelPicker({
   const providerSubmenu = (
     <Menu.SubmenuRoot>
       <Menu.SubmenuTrigger className={styles["option-submenu"]}>
-        <Menu.ItemLabel>Provider</Menu.ItemLabel>
+        <Menu.ItemLabel>{t("Provider")}</Menu.ItemLabel>
         <Menu.SecondaryLabel>{providerLabel}</Menu.SecondaryLabel>
       </Menu.SubmenuTrigger>
       <Menu.Portal>
@@ -271,7 +277,7 @@ export function ModelPicker({
           <Menu.Popup className={styles.submenu}>
             {catalog.isPending ? (
               <Menu.Item disabled>
-                <Menu.ItemLabel>Loading providers</Menu.ItemLabel>
+                <Menu.ItemLabel>{t("Loading providers")}</Menu.ItemLabel>
               </Menu.Item>
             ) : providerChoices.length ? (
               providerChoices.map((choice) => {
@@ -302,7 +308,9 @@ export function ModelPicker({
               })
             ) : (
               <Menu.Item disabled>
-                <Menu.ItemLabel>Connect a provider to continue</Menu.ItemLabel>
+                <Menu.ItemLabel>
+                  {t("Connect a provider to continue")}
+                </Menu.ItemLabel>
               </Menu.Item>
             )}
           </Menu.Popup>
@@ -325,7 +333,7 @@ export function ModelPicker({
         }}
       >
         <Menu.SubmenuTrigger className={styles["option-submenu"]}>
-          <Menu.ItemLabel>Model</Menu.ItemLabel>
+          <Menu.ItemLabel>{t("Model")}</Menu.ItemLabel>
           <Menu.SecondaryLabel>{label}</Menu.SecondaryLabel>
         </Menu.SubmenuTrigger>
         <Menu.Portal>
@@ -336,12 +344,18 @@ export function ModelPicker({
             alignOffset={-6}
           >
             <Menu.Popup className={styles.models}>
-              <Menu.Input aria-label="Search models" placeholder="Search…" />
-              <Menu.FilterList className={styles.content} aria-label="Models">
+              <Menu.Input
+                aria-label={t("Search models")}
+                placeholder={t("Search…")}
+              />
+              <Menu.FilterList
+                className={styles.content}
+                aria-label={t("Models")}
+              >
                 <Menu.List className={styles.list}>
                   {catalog.isPending ? (
                     <Menu.Item disabled>
-                      <Menu.ItemLabel>Loading models</Menu.ItemLabel>
+                      <Menu.ItemLabel>{t("Loading models")}</Menu.ItemLabel>
                     </Menu.Item>
                   ) : visibleItems.length ? (
                     visibleItems.map((model) => (
@@ -376,7 +390,9 @@ export function ModelPicker({
                       closeOnClick={false}
                       onClick={() => catalog.refetch()}
                     >
-                      <Menu.ItemLabel>Retry Loading Models</Menu.ItemLabel>
+                      <Menu.ItemLabel>
+                        {t("Retry Loading Models")}
+                      </Menu.ItemLabel>
                     </Menu.Item>
                   </>
                 ) : null}
@@ -391,7 +407,7 @@ export function ModelPicker({
                     );
                   }}
                 >
-                  <Menu.ItemLabel>Manage Models</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Manage Models")}</Menu.ItemLabel>
                 </Menu.Item>
               </Menu.FilterList>
               {activeModel &&
@@ -413,17 +429,19 @@ export function ModelPicker({
                     <dl className={styles.specs}>
                       {activeModel.contextWindow ? (
                         <div>
-                          <dt>Context</dt>
+                          <dt>{t("Context")}</dt>
                           <dd>
-                            {compactTokens(activeModel.contextWindow)} tokens
+                            {compactTokens(activeModel.contextWindow)}{" "}
+                            {t("tokens")}
                           </dd>
                         </div>
                       ) : null}
                       {activeModel.maxOutputTokens ? (
                         <div>
-                          <dt>Maximum output</dt>
+                          <dt>{t("Maximum output")}</dt>
                           <dd>
-                            {compactTokens(activeModel.maxOutputTokens)} tokens
+                            {compactTokens(activeModel.maxOutputTokens)}{" "}
+                            {t("tokens")}
                           </dd>
                         </div>
                       ) : null}
@@ -484,7 +502,7 @@ export function ModelPicker({
             {onUseDefault ? (
               <>
                 <Choice selected={!provider} onClick={onUseDefault}>
-                  Default Model
+                  {t("Default Model")}
                 </Choice>
                 <Menu.Separator />
               </>
@@ -498,7 +516,7 @@ export function ModelPicker({
                   closeOnClick={false}
                   onCheckedChange={(fast) => updateOptions({ fast })}
                 >
-                  <Menu.ItemLabel>Fast</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Fast")}</Menu.ItemLabel>
                   <Menu.SwitchItemIndicator className={styles.switch} />
                 </Menu.CheckboxItem>
                 {contextSubmenu}

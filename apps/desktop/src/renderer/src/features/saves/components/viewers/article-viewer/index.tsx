@@ -8,6 +8,7 @@ import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
 import { formatDate } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { readArticle } from "./sanitize";
 import type { Article } from "./sanitize";
 import styles from "./styles.module.css";
@@ -31,6 +32,7 @@ export function ArticleViewer({
   toolbarStart,
   toolbarActions,
 }: ArticleViewerProps) {
+  const t = useTranslate();
   const [source, setSource] = useState<string | null>(null);
 
   useEffect(() => {
@@ -84,7 +86,7 @@ export function ArticleViewer({
       {article ? (
         <ArticleBody article={article} postUrl={postUrl} site={site} />
       ) : (
-        <div className={styles.status}>Loading article</div>
+        <div className={styles.status}>{t("Loading article")}</div>
       )}
     </div>
   );
@@ -99,6 +101,7 @@ function ArticleBody({
   postUrl?: string;
   site: string;
 }) {
+  const t = useTranslate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const { meta } = article;
   const minutes = Math.max(1, Math.round(article.words / WORDS_PER_MINUTE));
@@ -161,8 +164,10 @@ function ArticleBody({
         />
         {meta.preview && postUrl ? (
           <p className={styles.preview}>
-            This is a preview.{" "}
-            <a href={postUrl}>Read the full post on {site}.</a>
+            {t("This is a preview.")}{" "}
+            <a href={postUrl}>
+              {t("Read the full post on")} {site}.
+            </a>
           </p>
         ) : null}
       </article>

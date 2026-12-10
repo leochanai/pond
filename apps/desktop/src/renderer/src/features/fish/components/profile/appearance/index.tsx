@@ -3,6 +3,7 @@ import { Button, Chip, Popover, Tooltip } from "@pond/ui";
 import { FISH_COLORS, FISH_SPECIES } from "@shared/fish-contracts";
 import type { FishColor, FishSummary } from "@shared/fish-contracts";
 import { useRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { updateFish } from "../../../lib/menu";
 import { FishMark, fishColorCss, fishMood, SPECIES_LABELS } from "../../mark";
 import styles from "./styles.module.css";
@@ -26,6 +27,7 @@ const COLOR_LABELS = {
 } satisfies Record<FishColor, string>;
 
 export function FishAppearance({ fish }: { fish: FishSummary }) {
+  const t = useTranslate();
   const rowRef = useRef<HTMLDivElement>(null);
   return (
     <div ref={rowRef} className={styles.row}>
@@ -49,7 +51,7 @@ export function FishAppearance({ fish }: { fish: FishSummary }) {
                   variant="secondary"
                   rounding="full"
                   className={styles.edit}
-                  aria-label="Species and Color"
+                  aria-label={t("Species and Color")}
                 />
               }
             >
@@ -60,7 +62,7 @@ export function FishAppearance({ fish }: { fish: FishSummary }) {
             <Popover.Positioner anchor={rowRef} side="bottom" sideOffset={8}>
               <Popover.Popup
                 className={styles.picker}
-                aria-label="Species and Color"
+                aria-label={t("Species and Color")}
               >
                 <div className={styles.grid}>
                   {FISH_SPECIES.map((species) => (

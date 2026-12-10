@@ -10,6 +10,7 @@ import {
 import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-payload";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 type Cluster =
@@ -44,6 +45,7 @@ export function SmartCollectionReview({
   onClose,
   open = true,
 }: SmartCollectionReviewProps) {
+  const t = useTranslate();
   const [clusters, setClusters] = useState<Array<Cluster>>([]);
   const [unclustered, setUnclustered] = useState<Array<string>>([]);
   const [previewIds, setPreviewIds] = useState<Array<string>>([]);
@@ -259,10 +261,10 @@ export function SmartCollectionReview({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Review Organization</Dialog.Title>
+            <Dialog.Title>{t("Review Organization")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Description>
-            Preview suggestions before Pond creates folders or adds tags.
+            {t("Preview suggestions before Pond creates folders or adds tags.")}
           </Dialog.Description>
           <Dialog.Content className={styles.content}>
             {error ? (
@@ -272,17 +274,17 @@ export function SmartCollectionReview({
             ) : null}
             {loading ? (
               <p className={styles.meta} role="status">
-                Finding related Saves
+                {t("Finding related Saves")}
               </p>
             ) : (
               <>
                 {previewFailed ? null : (
                   <section className={styles.section}>
                     <header className={styles.heading}>
-                      <h3>Suggested Folders</h3>
+                      <h3>{t("Suggested Folders")}</h3>
                       {cluster ? (
                         <span className={styles.meta}>
-                          {index + 1} of {clusters.length}
+                          {index + 1} {t("of")} {clusters.length}
                         </span>
                       ) : null}
                     </header>
@@ -292,7 +294,7 @@ export function SmartCollectionReview({
                           className={styles.field}
                           invalid={nameInvalid || undefined}
                         >
-                          <Field.Label>Folder Name</Field.Label>
+                          <Field.Label>{t("Folder Name")}</Field.Label>
                           <Input.Root>
                             <Field.Control
                               ref={nameField}
@@ -306,13 +308,15 @@ export function SmartCollectionReview({
                             />
                           </Input.Root>
                           {nameInvalid ? (
-                            <Field.Error match>Name the folder.</Field.Error>
+                            <Field.Error match>
+                              {t("Name the folder.")}
+                            </Field.Error>
                           ) : null}
                         </Field.Root>
                         <div className={styles.members}>
                           <p className={styles.meta}>
-                            {formatNumber(cluster.memberIds.length)} Saves,
-                            including
+                            {formatNumber(cluster.memberIds.length)}{" "}
+                            {t("Saves, including")}
                           </p>
                           <ul className={styles.representatives}>
                             {representativeRows.map(({ id, title }) => (
@@ -326,20 +330,20 @@ export function SmartCollectionReview({
                             disabled={busy}
                             onClick={skip}
                           >
-                            Skip
+                            {t("Skip")}
                           </Button>
                           <Button
                             variant="secondary"
                             disabled={busy}
                             onClick={() => void createFolder()}
                           >
-                            Create Folder
+                            {t("Create Folder")}
                           </Button>
                         </div>
                       </>
                     ) : (
                       <p className={styles.meta}>
-                        No more folder suggestions for these Saves.
+                        {t("No more folder suggestions for these Saves.")}
                       </p>
                     )}
                     {unclustered.length > 0 ? (
@@ -354,18 +358,18 @@ export function SmartCollectionReview({
                 )}
                 <section className={styles.section}>
                   <header className={styles.heading}>
-                    <h3>Tag by Label</h3>
+                    <h3>{t("Tag by Label")}</h3>
                   </header>
                   <Field.Root
                     className={styles.field}
                     invalid={labelsInvalid || undefined}
                   >
-                    <Field.Label>Labels</Field.Label>
+                    <Field.Label>{t("Labels")}</Field.Label>
                     <Input.Root>
                       <Field.Control
                         ref={labelsField}
                         render={<Input.Field />}
-                        placeholder="Posters, Logos, Interiors"
+                        placeholder={t("Posters, Logos, Interiors")}
                         value={labelsText}
                         onValueChange={(value) => {
                           setLabelsText(value);
@@ -376,11 +380,14 @@ export function SmartCollectionReview({
                       />
                     </Input.Root>
                     {labelsInvalid ? (
-                      <Field.Error match>Add at least one label.</Field.Error>
+                      <Field.Error match>
+                        {t("Add at least one label.")}
+                      </Field.Error>
                     ) : (
                       <Field.Description>
-                        Separate labels with commas. Applying adds the best
-                        match as a tag and keeps existing tags.
+                        {t(
+                          "Separate labels with commas. Applying adds the best match as a tag and keeps existing tags.",
+                        )}
                       </Field.Description>
                     )}
                   </Field.Root>
@@ -390,19 +397,20 @@ export function SmartCollectionReview({
                         {classificationSummary.map((summary) => (
                           <li key={summary.label}>
                             {summary.label}: {formatNumber(summary.count)}{" "}
-                            Saves,{" "}
+                            {t("Saves,")}{" "}
                             {Math.round(
                               (summary.totalScore / summary.count) * 100,
                             )}
-                            % average match
+                            {t("% average match")}
                           </li>
                         ))}
                       </ul>
                       {classification.excludedIds.length > 0 ? (
                         <p className={styles.meta}>
                           {formatNumber(classification.excludedIds.length)}{" "}
-                          Saves skipped because they haven&apos;t been analyzed
-                          yet.
+                          {t(
+                            "Saves skipped because they haven't been analyzed yet.",
+                          )}
                         </p>
                       ) : null}
                     </>
@@ -414,7 +422,7 @@ export function SmartCollectionReview({
                         disabled={busy || classification.items.length === 0}
                         onClick={() => void applyLabels()}
                       >
-                        Apply Labels
+                        {t("Apply Labels")}
                       </Button>
                     ) : (
                       <Button
@@ -422,7 +430,7 @@ export function SmartCollectionReview({
                         disabled={busy || classificationIds().length === 0}
                         onClick={() => void previewLabels()}
                       >
-                        Preview Labels
+                        {t("Preview Labels")}
                       </Button>
                     )}
                   </div>
@@ -431,7 +439,7 @@ export function SmartCollectionReview({
             )}
           </Dialog.Content>
           <Dialog.Footer>
-            <Dialog.Cancel disabled={busy}>Done</Dialog.Cancel>
+            <Dialog.Cancel disabled={busy}>{t("Done")}</Dialog.Cancel>
           </Dialog.Footer>
         </Dialog.Popup>
       </Dialog.Portal>

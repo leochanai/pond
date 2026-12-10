@@ -14,6 +14,7 @@ import { DEFAULT_FISH_NAME } from "@shared/fish-contracts";
 import { fishPaneItems, useFish } from "@/features/fish";
 import { openMemory } from "@/features/memory";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { assistant, useAssistant } from "../../state/assistant";
 
@@ -52,6 +53,7 @@ export function ChatActions({
   /** Fish chats only: opens every memory with the Saves and chats behind it. */
   onOpenMemory?: () => void;
 }) {
+  const t = useTranslate();
   async function transfer(kind: "copy" | "export") {
     if (!chatId) return;
     try {
@@ -84,7 +86,12 @@ export function ChatActions({
   return (
     <Menu.Root>
       <Tooltip label="Fish Actions" side="bottom">
-        <Menu.Trigger icon size="sm" variant="ghost" aria-label="Fish Actions">
+        <Menu.Trigger
+          icon
+          size="sm"
+          variant="ghost"
+          aria-label={t("Fish Actions")}
+        >
           <IconDots />
         </Menu.Trigger>
       </Tooltip>

@@ -34,6 +34,7 @@ import {
 } from "@/shared/hooks/use-scroll-restoration";
 import type { ScrollAnchor } from "@/shared/hooks/use-scroll-restoration";
 import { findScrollParent } from "@/shared/lib/dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   buildVirtualBands,
   indicesForVirtualBands,
@@ -128,6 +129,7 @@ export function PackedGrid({
   renderItem,
   onRunwayChange,
 }: PackedGridProps) {
+  const t = useTranslate();
   const ref = useRef<HTMLUListElement>(null);
   const cursor = useSelectionCursor();
   const activeId = items.some((item) => item.id === cursor)
@@ -401,7 +403,7 @@ export function PackedGrid({
       multiSelect={multiSelectActive}
       style={style}
       role="listbox"
-      aria-label="Saves"
+      aria-label={t("Saves")}
       // oxlint-disable-next-line jsx-a11y/role-supports-aria-props -- aria-description is a global ARIA 1.3 attribute
       aria-description="Arrow keys select Saves. Shift extends the selection. Option or Alt with arrows moves focus without changing selection; Shift+Space toggles the focused Save. Enter opens; Space previews."
       aria-multiselectable="true"

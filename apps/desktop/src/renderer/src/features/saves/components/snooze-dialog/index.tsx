@@ -6,6 +6,7 @@ import {
   useSnoozeDialog,
 } from "@/features/saves/state/snooze-dialog";
 import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-payload";
+import { useTranslate } from "@/shared/lib/i18n";
 import { snoozeOptions, snoozeUntil } from "@/shared/lib/snooze";
 import styles from "./styles.module.css";
 
@@ -41,6 +42,7 @@ function SnoozeDialog({
   open: boolean;
   saveIds: ReadonlyArray<string>;
 }) {
+  const t = useTranslate();
   const [day, setDay] = useState(defaultDay);
   const [time, setTime] = useState("09:00");
   const [presets] = useState(() => snoozeOptions());
@@ -63,13 +65,14 @@ function SnoozeDialog({
         <Dialog.Backdrop />
         <Dialog.Popup>
           <Dialog.Header>
-            <Dialog.Title>Snooze Until</Dialog.Title>
+            <Dialog.Title>{t("Snooze Until")}</Dialog.Title>
             <Dialog.Close />
           </Dialog.Header>
           <Dialog.Content>
             <Dialog.Description>
-              Snoozed saves leave the Inbox and come back for review at the time
-              you pick.
+              {t(
+                "Snoozed saves leave the Inbox and come back for review at the time you pick.",
+              )}
             </Dialog.Description>
             <div className={styles.presets}>
               {presets.map((option) => (
@@ -85,16 +88,16 @@ function SnoozeDialog({
             </div>
             <div className={styles.fields}>
               <Field.Root>
-                <Field.Label>Date</Field.Label>
+                <Field.Label>{t("Date")}</Field.Label>
                 <DatePicker
                   value={day}
                   min={today}
                   onValueChange={setDay}
-                  aria-label="Date"
+                  aria-label={t("Date")}
                 />
               </Field.Root>
               <Field.Root invalid={until === null || undefined}>
-                <Field.Label>Time</Field.Label>
+                <Field.Label>{t("Time")}</Field.Label>
                 <Input.Root size="sm">
                   <Input.Field
                     type="time"
@@ -106,19 +109,19 @@ function SnoozeDialog({
             </div>
             {until === null ? (
               <p className={styles.error} role="alert">
-                That time has passed. Pick a later one.
+                {t("That time has passed. Pick a later one.")}
               </p>
             ) : null}
           </Dialog.Content>
           <Dialog.Footer>
-            <Dialog.Cancel>Cancel</Dialog.Cancel>
+            <Dialog.Cancel>{t("Cancel")}</Dialog.Cancel>
             <Dialog.Confirm
               disabled={until === null}
               onClick={() => {
                 if (until !== null) snooze(until);
               }}
             >
-              Snooze
+              {t("Snooze")}
             </Dialog.Confirm>
           </Dialog.Footer>
         </Dialog.Popup>

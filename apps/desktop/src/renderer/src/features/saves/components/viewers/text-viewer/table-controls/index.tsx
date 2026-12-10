@@ -13,6 +13,7 @@ import { isElement } from "@pond/ui/dom";
 import { $getNearestNodeFromDOMNode, $getNodeByKey } from "lexical";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface HoveredTable {
@@ -30,6 +31,7 @@ function lastCell(table: TableNode, row: "first" | "last") {
 
 /** "Add row" under a table and "Add column" beside it, shown while the pointer is over the table. */
 export function TableControls() {
+  const t = useTranslate();
   const [editor] = useLexicalComposerContext();
   const [hovered, setHovered] = useState<HoveredTable | null>(null);
 
@@ -88,7 +90,7 @@ export function TableControls() {
         variant="bare"
         className={styles.control}
         data-edge="bottom"
-        aria-label="Add Row"
+        aria-label={t("Add Row")}
         style={{ left: rect.left, top: rect.bottom + 2, width: rect.width }}
         onClick={() => add("row")}
       >
@@ -98,7 +100,7 @@ export function TableControls() {
         variant="bare"
         className={styles.control}
         data-edge="right"
-        aria-label="Add Column"
+        aria-label={t("Add Column")}
         style={{ left: rect.right + 2, top: rect.top, height: rect.height }}
         onClick={() => add("column")}
       >

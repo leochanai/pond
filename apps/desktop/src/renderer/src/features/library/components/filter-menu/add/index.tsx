@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { libraryHeader } from "@/features/library/state/library-header";
 import { fieldIcon } from "@/features/search/query";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FilterEditor } from "../category";
 import { FilterPopup } from "../chip";
 import { editorIsSearchable, filterLayout } from "../layout";
@@ -64,6 +65,7 @@ export function AddFilter({
   applied,
   segment,
 }: AddFilterProps) {
+  const t = useTranslate();
   const { query: search, onValueChange, reset } = useMenuFilterQuery();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState<ReadonlyArray<FilterChipId>>(applied);
@@ -191,9 +193,9 @@ export function AddFilter({
             icon
             size="sm"
             variant="ghost"
-            aria-label="Add Filter"
+            aria-label={t("Add Filter")}
             {...(segment && {
-              render: <SplitButton.Trigger aria-label="Add Filter" />,
+              render: <SplitButton.Trigger aria-label={t("Add Filter")} />,
             })}
           >
             <IconBarsFilter />
@@ -202,7 +204,10 @@ export function AddFilter({
         <Menu.Portal>
           <Menu.Positioner side="bottom" align="end" sideOffset={8}>
             <FilterPopup className={styles.popup}>
-              <Menu.Input aria-label="Add Filter" placeholder="Search…" />
+              <Menu.Input
+                aria-label={t("Add Filter")}
+                placeholder={t("Search…")}
+              />
               <Menu.FilterList className={styles.content}>
                 {groups.map((group, index) => (
                   <Fragment key={group.key}>
@@ -212,7 +217,7 @@ export function AddFilter({
                 ))}
                 {groups.length === 0 ? (
                   <Menu.Item disabled>
-                    <Menu.ItemLabel>No matches</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("No matches")}</Menu.ItemLabel>
                   </Menu.Item>
                 ) : null}
               </Menu.FilterList>

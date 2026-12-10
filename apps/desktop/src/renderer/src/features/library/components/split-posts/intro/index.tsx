@@ -1,10 +1,12 @@
 import { Button } from "@pond/ui";
 import { Intro } from "@/shared/components/intro";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { FEATURES, INTRO } from "./content";
 import { SplitPostsPreview } from "./preview";
 
 export function SplitPostsIntro() {
+  const t = useTranslate();
   return (
     <Intro.Page>
       <Intro.Hero>
@@ -19,7 +21,7 @@ export function SplitPostsIntro() {
                 openSettings("images", "setting-images-splitPosts")
               }
             >
-              Open Carousel Settings
+              {t("Open Carousel Settings")}
             </Button>
           </Intro.Actions>
         </Intro.Copy>

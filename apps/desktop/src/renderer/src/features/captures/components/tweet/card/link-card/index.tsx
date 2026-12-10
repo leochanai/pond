@@ -1,7 +1,9 @@
 import type { TweetCardLink } from "@/features/captures/components/tweet/card/lib/data";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function LinkCard({ data }: { data: TweetCardLink }) {
+  const t = useTranslate();
   const { domain, title, description, imageUrl, large } = data;
 
   if (large && imageUrl) {
@@ -21,7 +23,9 @@ export function LinkCard({ data }: { data: TweetCardLink }) {
           ) : null}
         </div>
         {domain ? (
-          <span className={styles["domain-below"]}>From {domain}</span>
+          <span className={styles["domain-below"]}>
+            {t("From")} {domain}
+          </span>
         ) : null}
       </div>
     );

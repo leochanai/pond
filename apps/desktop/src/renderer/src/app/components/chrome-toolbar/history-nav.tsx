@@ -3,9 +3,11 @@ import { Button } from "@pond/ui";
 import type { NavigationDirection } from "@shared/constants";
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ChromeHistoryNav() {
+  const t = useTranslate();
   const router = useRouter();
   const [canBack, setCanBack] = useState(false);
   const [canForward, setCanForward] = useState(false);
@@ -53,7 +55,7 @@ export function ChromeHistoryNav() {
         icon
         size="sm"
         variant="ghost"
-        aria-label="Back"
+        aria-label={t("Back")}
         disabled={!canBack}
         onClick={() => router.history.back()}
       >
@@ -63,7 +65,7 @@ export function ChromeHistoryNav() {
         icon
         size="sm"
         variant="ghost"
-        aria-label="Forward"
+        aria-label={t("Forward")}
         disabled={!canForward}
         onClick={() => router.history.forward()}
       >

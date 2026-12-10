@@ -25,6 +25,7 @@ import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-
 import type { useGifPlayer } from "@/features/saves/hooks/use-gif-player";
 import { clampGifFrame } from "@/features/saves/lib/gif-loop";
 import { ShortcutKeys } from "@/shared/components/shortcut-keys";
+import { useTranslate } from "@/shared/lib/i18n";
 import { bindingKeys, useShortcutBindings } from "@/shared/lib/shortcuts";
 import type { InspectorMode } from "../types";
 import { ZoomPill } from "../zoom-pill";
@@ -83,6 +84,7 @@ function Hud({
   onZoomOut,
   onZoomRatio,
 }: HudProps) {
+  const t = useTranslate();
   const shortcuts = useShortcutBindings();
   useHotkey(bindingKeys(shortcuts, "viewer.zoom-fit"), onFit, {
     enabled: active && mode === "view",
@@ -112,7 +114,7 @@ function Hud({
             <ViewerHud.Tools
               tooltipSide="bottom"
               role="group"
-              aria-label="Crop Actions"
+              aria-label={t("Crop Actions")}
             >
               <ViewerHud.Tool
                 label="Apply Crop"
@@ -235,6 +237,7 @@ interface GifProps {
 }
 
 function Gif({ active, gif, mode }: GifProps) {
+  const t = useTranslate();
   const shortcuts = useShortcutBindings();
   const hotkeys = {
     enabled: active && gif.ready && mode === "view",
@@ -286,7 +289,7 @@ function Gif({ active, gif, mode }: GifProps) {
         tooltipSide="top"
         className={styles.gif}
         role="toolbar"
-        aria-label="GIF Controls"
+        aria-label={t("GIF Controls")}
       >
         <ViewerHud.Tool
           label={gif.playing ? "Pause GIF" : "Play GIF"}

@@ -19,6 +19,7 @@ import {
 import type { Save } from "@/features/saves/types";
 import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-payload";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function DuplicateImportReviewHost() {
@@ -94,6 +95,7 @@ function DuplicateImportReview({
   open: boolean;
   candidates: Array<DuplicateImportCandidate>;
 }) {
+  const t = useTranslate();
   const confirmRef = useRef<HTMLButtonElement>(null);
   const applyId = useId();
   const [index, setIndex] = useState(0);
@@ -149,10 +151,10 @@ function DuplicateImportReview({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup} initialFocus={confirmRef}>
           <Dialog.Header>
-            <Dialog.Title>Duplicate File</Dialog.Title>
+            <Dialog.Title>{t("Duplicate File")}</Dialog.Title>
             {candidates.length > 1 ? (
               <span className={styles.count}>
-                {index + 1} of {candidates.length}
+                {index + 1} {t("of")} {candidates.length}
               </span>
             ) : null}
           </Dialog.Header>
@@ -175,7 +177,7 @@ function DuplicateImportReview({
                       <Badge key={folder.id}>{folder.name}</Badge>
                     ))
                   ) : (
-                    <Badge>Uncategorized</Badge>
+                    <Badge>{t("Uncategorized")}</Badge>
                   )
                 }
               />
@@ -197,7 +199,7 @@ function DuplicateImportReview({
             leading={
               <div className={styles.choices}>
                 <ToggleGroup
-                  aria-label="Duplicate choice"
+                  aria-label={t("Duplicate choice")}
                   value={[choice]}
                   onValueChange={(value) => {
                     const next = value[0];
@@ -210,7 +212,7 @@ function DuplicateImportReview({
                     {candidate.inTrash ? "Restore" : "Use Existing"}
                   </Toggle>
                   <Toggle type="button" size="sm" value="keep-both">
-                    Keep Both
+                    {t("Keep Both")}
                   </Toggle>
                 </ToggleGroup>
                 {remaining > 1 ? (

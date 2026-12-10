@@ -2,6 +2,7 @@ import { Dialog } from "@pond/ui";
 import type { Rule, RuleRunEntry } from "@shared/rule-contracts";
 import { useLayoutEffect, useState } from "react";
 import { openSave } from "@/features/saves/navigation";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { describeChange, joinList } from "../../lib/summary";
 import type { RuleNames } from "../../lib/summary";
@@ -31,6 +32,7 @@ export function RuleActivity({
   names: RuleNames;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const { runs, loaded } = useRuleActivity(rule.id);
   useLayoutEffect(() => {
@@ -49,21 +51,23 @@ export function RuleActivity({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>{rule.name} Activity</Dialog.Title>
+            <Dialog.Title>
+              {rule.name} {t("Activity")}
+            </Dialog.Title>
           </Dialog.Header>
           <div className={styles.body} data-scroll-fade="vertical">
             {loaded && !runs.length ? (
               <p className={styles.empty}>
-                This Rule hasn’t matched a Save yet.
+                {t("This Rule hasn’t matched a Save yet.")}
               </p>
             ) : (
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th scope="col">When</th>
-                    <th scope="col">Trigger</th>
-                    <th scope="col">Save</th>
-                    <th scope="col">Result</th>
+                    <th scope="col">{t("When")}</th>
+                    <th scope="col">{t("Trigger")}</th>
+                    <th scope="col">{t("Save")}</th>
+                    <th scope="col">{t("Result")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -80,7 +84,7 @@ export function RuleActivity({
                               if (run.saveId) openSave(run.saveId);
                             }}
                           >
-                            Open
+                            {t("Open")}
                           </button>
                         ) : (
                           "—"

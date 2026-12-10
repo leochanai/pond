@@ -1,5 +1,6 @@
 import { InspectorTextField } from "@/shared/components/inspector-text-field";
 import type { InspectorDrafts } from "@/shared/components/inspector-text-field";
+import { useTranslate } from "@/shared/lib/i18n";
 import { DetailSection } from "../detail-section";
 import styles from "./styles.module.css";
 
@@ -14,8 +15,9 @@ export function SaveNote({
   cacheKey: string;
   commit: (value: string) => Promise<void>;
 }) {
+  const t = useTranslate();
   return (
-    <DetailSection title="Note">
+    <DetailSection title={t("Note")}>
       <InspectorTextField
         className={styles.field}
         drafts={drafts}
@@ -25,7 +27,7 @@ export function SaveNote({
         multiline
         variant="raised"
         padding="compact"
-        placeholder="Add a note"
+        placeholder={t("Add a note")}
         commit={commit}
       />
     </DetailSection>

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface EpubViewerProps {
@@ -37,6 +38,7 @@ export function EpubViewer({
   toolbarStart,
   toolbarActions,
 }: EpubViewerProps) {
+  const t = useTranslate();
   const rootRef = useRef<HTMLDivElement>(null);
   const renditionRef = useRef<Rendition | null>(null);
   const [toc, setToc] = useState<Array<NavItem & { depth: number }>>([]);
@@ -111,7 +113,7 @@ export function EpubViewer({
   return (
     <div className={styles.root}>
       <div ref={rootRef} className={styles.reader} />
-      {!ready ? <div className={styles.status}>Opening book</div> : null}
+      {!ready ? <div className={styles.status}>{t("Opening book")}</div> : null}
       <ChromePortal slot="top">
         <ViewerHud.Bar
           label="Book"
@@ -134,7 +136,7 @@ export function EpubViewer({
                     <Slider.Control>
                       <Slider.Track>
                         <Slider.Indicator />
-                        <Slider.Thumb aria-label="Book font size" />
+                        <Slider.Thumb aria-label={t("Book font size")} />
                       </Slider.Track>
                     </Slider.Control>
                   </Slider.Root>
@@ -174,8 +176,11 @@ export function EpubViewer({
                   void renditionRef.current?.display(next);
                 }}
               >
-                <Select.Trigger variant="chip" aria-label="Table of contents">
-                  <Select.Value placeholder="Contents">
+                <Select.Trigger
+                  variant="chip"
+                  aria-label={t("Table of contents")}
+                >
+                  <Select.Value placeholder={t("Contents")}>
                     {selected?.label ?? "Contents"}
                   </Select.Value>
                 </Select.Trigger>

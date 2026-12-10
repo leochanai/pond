@@ -18,87 +18,87 @@ export function buildEditSection(
   const { accelerator, sendMenuAction } = context;
 
   return {
-    label: "Edit",
+    label: context.t("Edit"),
     submenu: [
       {
-        label: "Undo",
+        label: context.t("Undo"),
         accelerator: "CmdOrCtrl+Z",
         click: context.edit.undo,
       },
       {
-        label: "Redo",
+        label: context.t("Redo"),
         accelerator: "CmdOrCtrl+Shift+Z",
         click: context.edit.redo,
       },
       { type: "separator" },
       {
-        label: "Cut",
+        label: context.t("Cut"),
         accelerator: "CmdOrCtrl+X",
         click: context.edit.cut,
       },
       {
-        label: "Copy",
+        label: context.t("Copy"),
         accelerator: "CmdOrCtrl+C",
         click: context.edit.copy,
       },
       {
-        label: "Paste",
+        label: context.t("Paste"),
         accelerator: "CmdOrCtrl+V",
         click: context.edit.paste,
       },
       {
-        label: "Select All",
+        label: context.t("Select All"),
         accelerator: "CmdOrCtrl+A",
         registerAccelerator: false,
         click: context.edit.selectAll,
       },
       { type: "separator" },
       {
-        label: "Select All Saves",
+        label: context.t("Select All Saves"),
         accelerator: accelerator("grid.select-all"),
         registerAccelerator: false,
         click: sendMenuAction("selection.select-all"),
       },
       {
-        label: "Deselect All",
+        label: context.t("Deselect All"),
         accelerator: accelerator("grid.clear"),
         registerAccelerator: false,
         click: sendMenuAction("selection.clear"),
       },
       {
-        label: "Invert Selection",
+        label: context.t("Invert Selection"),
         click: sendMenuAction("selection.invert"),
       },
       { type: "separator" },
       {
-        label: "Copy Save",
+        label: context.t("Copy Save"),
         submenu: [
           {
-            label: "Copy Image or Video",
+            label: context.t("Copy Image or Video"),
             accelerator: accelerator("save.copy-image"),
             registerAccelerator: false,
             click: sendMenuAction("save.copy-media"),
           },
           {
-            label: "Copy URL",
+            label: context.t("Copy URL"),
             accelerator: accelerator("save.copy-url"),
             registerAccelerator: false,
             click: sendMenuAction("save.copy-url"),
           },
           {
-            label: "Copy Pond Link",
+            label: context.t("Copy Pond Link"),
             click: sendMenuAction("save.copy-pond-link"),
           },
           {
-            label: "Copy Name",
+            label: context.t("Copy Name"),
             click: sendMenuAction("save.copy-name"),
           },
           {
-            label: "Copy File Path",
+            label: context.t("Copy File Path"),
             click: sendMenuAction("save.copy-file-path"),
           },
           {
-            label: "Copy Save ID",
+            label: context.t("Copy Save ID"),
             accelerator: accelerator("save.copy-id"),
             registerAccelerator: false,
             click: sendMenuAction("save.copy-id"),
@@ -107,31 +107,31 @@ export function buildEditSection(
       },
       { type: "separator" },
       {
-        label: "Search Current View",
+        label: context.t("Search Current View"),
         accelerator: accelerator("library.find"),
         registerAccelerator: false,
         click: sendMenuAction("find.search"),
       },
       {
-        label: "Search All Saves",
+        label: context.t("Search All Saves"),
         click: sendMenuAction("find.search-all"),
       },
       {
-        label: "Search Pond",
+        label: context.t("Search Pond"),
         accelerator: accelerator("library.search"),
         registerAccelerator: false,
         click: sendMenuAction("library.search"),
       },
       {
-        label: "Search by Image",
+        label: context.t("Search by Image"),
         submenu: [
           {
-            label: "Similar Saves",
+            label: context.t("Similar Saves"),
             click: sendMenuAction("find.visual-search"),
           },
           { type: "separator" },
           ...REVERSE_IMAGE_ENGINES.map(([label, engine]) => ({
-            label,
+            label: context.t(label),
             click: sendMenuAction(
               `find.reverse-image.${engine}` satisfies MenuActionId,
             ),

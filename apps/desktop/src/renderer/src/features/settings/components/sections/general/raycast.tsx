@@ -1,8 +1,10 @@
 import { Button, Dialog, Settings, Tooltip } from "@pond/ui";
 import { useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export function RaycastRow() {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,14 +57,14 @@ export function RaycastRow() {
     <>
       <Settings.ItemDetails>
         <Settings.ItemTitle>
-          Raycast
+          {t("Raycast")}
           <Tooltip.Info
             label="It connects the Raycast extension to Pond's local API."
-            aria-label="About Raycast"
+            aria-label={t("About Raycast")}
           />
         </Settings.ItemTitle>
         <Settings.ItemDescription>
-          Treat the token like a password.
+          {t("Treat the token like a password.")}
           {error ? (
             <>
               <br />
@@ -79,7 +81,7 @@ export function RaycastRow() {
           loading={busy}
           onClick={() => void copyToken()}
         >
-          {copied ? "Copied" : "Copy Token"}
+          {copied ? t("Copied") : t("Copy Token")}
         </Button>
         <Button
           size="sm"
@@ -95,7 +97,7 @@ export function RaycastRow() {
             })
           }
         >
-          Rotate Token
+          {t("Rotate Token")}
         </Button>
       </Settings.ItemControl>
     </>

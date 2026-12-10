@@ -22,6 +22,7 @@ import type { ReviewQueue } from "@/features/library/lib/review-queue";
 import { Card, CardThumb, useSaveCardModel } from "@/features/saves";
 import { useSave } from "@/features/saves/pool";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface MediaStyle extends CSSProperties {
@@ -167,6 +168,7 @@ interface ReviewCardProps {
 }
 
 function ReviewCard({ id, depth, pull, arrive, review }: ReviewCardProps) {
+  const t = useTranslate();
   const save = useSave(id);
   const present = useIsPresent();
   const top = depth === 0 && present;
@@ -237,16 +239,16 @@ function ReviewCard({ id, depth, pull, arrive, review }: ReviewCardProps) {
                 {depth === 0 ? (
                   <>
                     <Stamp tone="keep" value={keep}>
-                      Keep
+                      {t("Keep")}
                     </Stamp>
                     <Stamp tone="trash" value={trash}>
-                      Trash
+                      {t("Trash")}
                     </Stamp>
                     <Stamp tone="folder" value={folder}>
-                      Folder
+                      {t("Folder")}
                     </Stamp>
                     <Stamp tone="skip" value={skip}>
-                      Skip
+                      {t("Skip")}
                     </Stamp>
                   </>
                 ) : null}
@@ -272,6 +274,7 @@ export function ReviewDeck({
   onStep,
   finished,
 }: ReviewDeckProps) {
+  const t = useTranslate();
   const { ref: stageRef, ...review } = useReview(queue, onExit, onStep);
   const instructionsId = useId();
   const pull = useMotionValue(0);
@@ -297,16 +300,15 @@ export function ReviewDeck({
       ref={stageRef}
       className={styles.stage}
       role="application"
-      aria-label="Review Inbox"
+      aria-label={t("Review Inbox")}
       aria-describedby={instructionsId}
       tabIndex={-1}
       onKeyDown={review.onKeyDown}
     >
       <span id={instructionsId} className={styles.instructions}>
-        Drag the save right to keep it, left to move it to the Trash, up to
-        choose a folder, or down to skip it. The arrow keys do the same, 1 to 4
-        file it, Z goes back, J and K move through the list, Space opens the
-        preview, and Escape closes the Inbox.
+        {t(
+          "Drag the save right to keep it, left to move it to the Trash, up to choose a folder, or down to skip it. The arrow keys do the same, 1 to 4 file it, Z goes back, J and K move through the list, Space opens the preview, and Escape closes the Inbox.",
+        )}
       </span>
       {review.id ? (
         <>

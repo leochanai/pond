@@ -2,6 +2,7 @@ import { IconMinus, IconPlus } from "@pond/icons";
 import { FIELD_DESCRIPTORS } from "@pond/schema/filters/fields";
 import type { Predicate as PredicateClause } from "@pond/schema/filters/types";
 import { Button } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import { OPERATOR_LABELS } from "../predicate-helpers";
 import { defaultRuleValue, newRule } from "../query";
 import { RuleSelect } from "../rule-select";
@@ -28,6 +29,7 @@ export function Predicate({
   onInsert,
   onRemove,
 }: PredicateProps) {
+  const t = useTranslate();
   const number = index + 1;
   const noun = options?.noun ?? "Rule";
   const fields = options?.fields
@@ -73,7 +75,7 @@ export function Predicate({
         aria-pressed={Boolean(rule.negate)}
         onClick={() => onChange({ ...rule, negate: !rule.negate })}
       >
-        Not
+        {t("Not")}
       </Button>
       <Button
         icon

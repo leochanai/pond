@@ -1,6 +1,7 @@
 import { IconXmark } from "@pond/icons";
 import { Button, Pane } from "@pond/ui";
 import { clsx as cn } from "clsx";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface HeaderProps extends Omit<
@@ -18,6 +19,7 @@ function Header({
   className,
   ...props
 }: HeaderProps) {
+  const t = useTranslate();
   return (
     <Pane.Header
       className={cn(styles.header, className)}
@@ -28,7 +30,7 @@ function Header({
         icon
         size="sm"
         variant="ghost"
-        aria-label="Close Details"
+        aria-label={t("Close Details")}
         onClick={onClose}
       >
         <IconXmark />

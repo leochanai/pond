@@ -1,4 +1,5 @@
 import { Button, Dialog } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export function DialogLoadError({
   open,
@@ -9,6 +10,7 @@ export function DialogLoadError({
   title: string;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   return (
     <Dialog.Root
       open={open}
@@ -23,14 +25,16 @@ export function DialogLoadError({
           </Dialog.Header>
           <Dialog.Content>
             <Dialog.Description role="alert">
-              This window couldn&apos;t load. Reload Pond to try again.
+              {t("This window couldn't load. Reload Pond to try again.")}
             </Dialog.Description>
           </Dialog.Content>
           <Dialog.Footer>
             <Button variant="secondary" onClick={onClose}>
-              Cancel
+              {t("Cancel")}
             </Button>
-            <Button onClick={() => window.location.reload()}>Reload</Button>
+            <Button onClick={() => window.location.reload()}>
+              {t("Reload")}
+            </Button>
           </Dialog.Footer>
         </Dialog.Popup>
       </Dialog.Portal>

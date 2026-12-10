@@ -19,6 +19,7 @@ import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-pay
 import { errorCopy } from "@/shared/lib/error-copy";
 import { FolderIcon } from "@/shared/lib/folder-icons";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { folderTemplateRows } from "./tree";
 import styles from "./styles.module.css";
@@ -44,9 +45,13 @@ export function FolderTemplateDialogHost() {
 }
 
 function TemplatePreview({ template }: { template: FolderTemplate }) {
+  const t = useTranslate();
   const rows = folderTemplateRows(template.nodes);
   return (
-    <ul className={styles.preview} aria-label="Folders this template creates">
+    <ul
+      className={styles.preview}
+      aria-label={t("Folders this template creates")}
+    >
       {rows.map(({ node, depth }) => (
         <li
           key={node.key}
@@ -88,6 +93,7 @@ function ApplyTemplateDialog({
   open: boolean;
   parentId: string | null;
 }) {
+  const t = useTranslate();
   const { builtIn, custom, failed, reload } = useTemplates();
   const folderRows = useFolders();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -196,21 +202,21 @@ function ApplyTemplateDialog({
                 <div className={styles.list}>
                   <ToggleGroup
                     variant="list"
-                    aria-label="Templates"
+                    aria-label={t("Templates")}
                     value={selected ? [selected.id] : []}
                     onValueChange={(next) => {
                       const [id] = next;
                       if (id) select(id);
                     }}
                   >
-                    <p className={styles.heading}>Built-In</p>
+                    <p className={styles.heading}>{t("Built-In")}</p>
                     {builtIn.map((template) => (
                       <Toggle key={template.id} value={template.id}>
                         {template.name}
                       </Toggle>
                     ))}
                     {custom.length ? (
-                      <p className={styles.heading}>My Templates</p>
+                      <p className={styles.heading}>{t("My Templates")}</p>
                     ) : null}
                     {custom.map((template) => (
                       <Toggle key={template.id} value={template.id}>
@@ -228,7 +234,7 @@ function ApplyTemplateDialog({
                     ) : null}
                     <TemplatePreview template={selected} />
                     <Field.Root>
-                      <Field.Label>Folder Name</Field.Label>
+                      <Field.Label>{t("Folder Name")}</Field.Label>
                       <Input.Root size="md" className={styles.control}>
                         <Field.Control
                           render={<Input.Field />}
@@ -248,7 +254,7 @@ function ApplyTemplateDialog({
                           disabled={busy}
                           onClick={() => void duplicate(selected)}
                         >
-                          Duplicate
+                          {t("Duplicate")}
                         </Button>
                         <Button
                           type="button"
@@ -257,7 +263,7 @@ function ApplyTemplateDialog({
                           disabled={busy}
                           onClick={() => confirmDelete(selected)}
                         >
-                          Delete Template
+                          {t("Delete Template")}
                         </Button>
                       </div>
                     ) : null}
@@ -273,7 +279,7 @@ function ApplyTemplateDialog({
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Button type="submit" loading={busy} disabled={!selected}>
-                Create
+                {t("Create")}
               </Button>
             </Dialog.Footer>
           </form>
@@ -288,6 +294,7 @@ function SaveTemplateDialog({
   folderId,
   folderName,
 }: Extract<FolderTemplateDialogState, { mode: "save" }> & { open: boolean }) {
+  const t = useTranslate();
   const folderRows = useFolders();
   const hasSubfolders = folderRows.some((row) => row.parentId === folderId);
   const [name, setName] = useState(folderName);
@@ -340,15 +347,16 @@ function SaveTemplateDialog({
             }}
           >
             <Dialog.Header>
-              <Dialog.Title>Save as Template</Dialog.Title>
+              <Dialog.Title>{t("Save as Template")}</Dialog.Title>
             </Dialog.Header>
             <Dialog.Content className={styles.content}>
               <Dialog.Description>
-                Keeps folder names, colors, icons, Auto-Tags, and view settings,
-                but not the Saves inside.
+                {t(
+                  "Keeps folder names, colors, icons, Auto-Tags, and view settings, but not the Saves inside.",
+                )}
               </Dialog.Description>
               <Field.Root>
-                <Field.Label>Name</Field.Label>
+                <Field.Label>{t("Name")}</Field.Label>
                 <Input.Root size="md" className={styles.control}>
                   <Field.Control
                     render={<Input.Field ref={field} />}
@@ -364,7 +372,7 @@ function SaveTemplateDialog({
                 </Input.Root>
               </Field.Root>
               <Field.Root>
-                <Field.Label>Description</Field.Label>
+                <Field.Label>{t("Description")}</Field.Label>
                 <Input.Root size="md" className={styles.control}>
                   <Field.Control
                     render={<Input.Textarea />}
@@ -387,7 +395,9 @@ function SaveTemplateDialog({
                   >
                     <Checkbox.Indicator />
                   </Checkbox.Root>
-                  <label htmlFor={subfoldersId}>Include Subfolders</label>
+                  <label htmlFor={subfoldersId}>
+                    {t("Include Subfolders")}
+                  </label>
                 </div>
               ) : null}
               {error ? (
@@ -399,7 +409,7 @@ function SaveTemplateDialog({
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Button type="submit" loading={busy}>
-                Save Template
+                {t("Save Template")}
               </Button>
             </Dialog.Footer>
           </form>

@@ -5,6 +5,7 @@ import {
   SidebarSectionMoreMenu,
   useRevealSidebarSection,
 } from "@/features/settings";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { createCanvas, sectionItems } from "../../lib/menu";
 import {
@@ -16,6 +17,7 @@ import {
 import { CanvasRow } from "../row";
 
 export function CanvasesSection({ activeId }: { activeId: string | null }) {
+  const t = useTranslate();
   useHydrateCanvases();
   const list = useCanvases();
   const loaded = useCanvasesLoaded();
@@ -34,12 +36,12 @@ export function CanvasesSection({ activeId }: { activeId: string | null }) {
         buildItems={sectionItems}
       >
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Canvases</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Canvases")}</Sidebar.GroupLabel>
           <Button
             icon
             size="sm"
             variant="ghost"
-            aria-label="New Canvas"
+            aria-label={t("New Canvas")}
             onClick={() => createCanvas()}
           >
             <IconPlus />
@@ -51,7 +53,7 @@ export function CanvasesSection({ activeId }: { activeId: string | null }) {
           />
         </Sidebar.GroupHeader>
       </SidebarSectionMenu>
-      <Sidebar.GroupContent aria-label="Canvases">
+      <Sidebar.GroupContent aria-label={t("Canvases")}>
         {list.map((canvas) => (
           <CanvasRow
             key={canvas.id}
@@ -62,7 +64,7 @@ export function CanvasesSection({ activeId }: { activeId: string | null }) {
         ))}
       </Sidebar.GroupContent>
       {loaded && list.length === 0 ? (
-        <Sidebar.Empty>No canvases yet</Sidebar.Empty>
+        <Sidebar.Empty>{t("No canvases yet")}</Sidebar.Empty>
       ) : null}
     </Sidebar.Group>
   );

@@ -1,7 +1,9 @@
 import { Empty, Loader } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function SourcesLoading() {
+  const t = useTranslate();
   return (
     <Empty.Root
       className={styles.root}
@@ -12,7 +14,7 @@ export function SourcesLoading() {
       <Empty.Media>
         <Loader.Spinner />
       </Empty.Media>
-      <Empty.Title>Loading Sources</Empty.Title>
+      <Empty.Title>{t("Loading Sources")}</Empty.Title>
     </Empty.Root>
   );
 }

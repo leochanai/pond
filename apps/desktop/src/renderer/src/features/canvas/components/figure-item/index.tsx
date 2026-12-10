@@ -1,6 +1,7 @@
 import { cssVars } from "@pond/ui";
 import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FIGURE_EDGE, NOTE_FILL } from "../../lib/colors";
 import type { FigureNode } from "../../lib/document";
 import { drawingOf } from "../../lib/outlines";
@@ -27,6 +28,7 @@ export function FigureItem({
   selected,
   draggable,
 }: NodeProps<FigureNode>) {
+  const t = useTranslate();
   const board = useBoard();
   const drawing = drawingOf(data.outline);
   return (
@@ -74,7 +76,7 @@ export function FigureItem({
           id={id}
           text={data.text}
           label="Shape"
-          placeholder="Add text"
+          placeholder={t("Add text")}
           hint=""
           variant="figure"
           style={data}

@@ -1,11 +1,13 @@
 import { Select } from "@pond/ui";
 import { useView } from "@/features/library/hooks/use-view";
 import { nearestZoomIndex, ZOOM_STEPS } from "@/features/library/lib/zoom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { ViewMenuRow } from "../row";
 
 const options = [...ZOOM_STEPS];
 
 export function ZoomSection() {
+  const t = useTranslate();
   const { state, actions } = useView();
   const selected = ZOOM_STEPS[nearestZoomIndex(state.zoom)];
 
@@ -19,7 +21,7 @@ export function ZoomSection() {
     >
       <ViewMenuRow.Root>
         <Select.Label className={ViewMenuRow.Label}>
-          Thumbnail Size
+          {t("Thumbnail Size")}
         </Select.Label>
         <Select.Trigger size="sm" className={ViewMenuRow.Select}>
           <Select.Value />

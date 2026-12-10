@@ -18,6 +18,7 @@ import {
   searchFolderIcons,
 } from "@/shared/lib/folder-icons";
 import type { FolderIconId, FolderIconOption } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface AppearancePickerProps {
@@ -35,6 +36,7 @@ export function AppearancePicker({
   onIconChange,
   onColorChange,
 }: AppearancePickerProps) {
+  const t = useTranslate();
   return (
     <Popover.Root>
       <Tooltip label="Icon and Color">
@@ -48,7 +50,7 @@ export function AppearancePicker({
               rounding="full"
               className={styles.edit}
               disabled={disabled}
-              aria-label="Icon and Color"
+              aria-label={t("Icon and Color")}
             />
           }
         >
@@ -57,7 +59,10 @@ export function AppearancePicker({
       </Tooltip>
       <Popover.Portal>
         <Popover.Positioner side="bottom" sideOffset={8}>
-          <Popover.Popup className={styles.picker} aria-label="Icon and Color">
+          <Popover.Popup
+            className={styles.picker}
+            aria-label={t("Icon and Color")}
+          >
             <IconChoices icon={icon} onIconChange={onIconChange} />
             <ColorChoices color={color} onColorChange={onColorChange} />
           </Popover.Popup>
@@ -106,6 +111,7 @@ function IconChoices({
   icon: FolderIconId;
   onIconChange: (icon: FolderIconId) => void;
 }) {
+  const t = useTranslate();
   const [query, setQuery] = useState("");
   const { recentIcons } = useFolderAppearanceRecents();
   const results = searchFolderIcons(query);
@@ -118,8 +124,8 @@ function IconChoices({
           <IconMagnifier size={12} />
         </Input.Icon>
         <Input.Field
-          aria-label="Search Icons"
-          placeholder="Search…"
+          aria-label={t("Search Icons")}
+          placeholder={t("Search…")}
           spellCheck={false}
           autoComplete="off"
           value={query}
@@ -141,8 +147,11 @@ function IconChoices({
       </Input.Root>
       <div className={styles.icons} data-scroll-fade="vertical">
         {recent.length ? (
-          <section className={styles.section} aria-label="Recently Used Icons">
-            <h3 className={styles.label}>Recently Used</h3>
+          <section
+            className={styles.section}
+            aria-label={t("Recently Used Icons")}
+          >
+            <h3 className={styles.label}>{t("Recently Used")}</h3>
             <div className={styles.grid}>
               {recent.map((option) => (
                 <IconChoice
@@ -156,8 +165,10 @@ function IconChoices({
           </section>
         ) : null}
         {results.length ? (
-          <section className={styles.section} aria-label="Icons">
-            {recent.length ? <h3 className={styles.label}>All Icons</h3> : null}
+          <section className={styles.section} aria-label={t("Icons")}>
+            {recent.length ? (
+              <h3 className={styles.label}>{t("All Icons")}</h3>
+            ) : null}
             <div className={styles.grid}>
               {results.map((option) => (
                 <IconChoice
@@ -183,7 +194,7 @@ function IconChoices({
               </EmptyPreview.Root>
             </Empty.Media>
             <Empty.Title>{`No Results for “${query.trim()}”`}</Empty.Title>
-            <Empty.Description>Try another word.</Empty.Description>
+            <Empty.Description>{t("Try another word.")}</Empty.Description>
           </Empty.Root>
         )}
       </div>
@@ -234,6 +245,7 @@ function ColorChoices({
   color: string | null;
   onColorChange: (color: string | null) => void;
 }) {
+  const t = useTranslate();
   const { recentColors } = useFolderAppearanceRecents();
   const custom = color?.startsWith("#") ? color : "";
 
@@ -251,8 +263,11 @@ function ColorChoices({
         ))}
       </div>
       {recentColors.length ? (
-        <section className={styles.section} aria-label="Recently Used Colors">
-          <h3 className={styles.label}>Recently Used</h3>
+        <section
+          className={styles.section}
+          aria-label={t("Recently Used Colors")}
+        >
+          <h3 className={styles.label}>{t("Recently Used")}</h3>
           <div className={styles.recent}>
             {recentColors.map((recent) => (
               <ColorChoice
@@ -267,9 +282,9 @@ function ColorChoices({
         </section>
       ) : null}
       <div className={styles.custom}>
-        <span className={styles.label}>Custom</span>
+        <span className={styles.label}>{t("Custom")}</span>
         <ColorField.Root
-          aria-label="Custom Color"
+          aria-label={t("Custom Color")}
           value={custom}
           onChange={onColorChange}
         />

@@ -6,6 +6,7 @@ import {
   SpecContextMenu,
   SpecMenu,
 } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { fishSectionItems } from "../../lib/menu";
 import { Shelf } from "../sortable";
 import styles from "./styles.module.css";
@@ -19,6 +20,7 @@ export function SectionGroup({
   empty: boolean;
   children: ReactNode;
 }) {
+  const t = useTranslate();
   const items = () => fishSectionItems(section);
 
   return (
@@ -40,7 +42,7 @@ export function SectionGroup({
         </Sidebar.GroupHeader>
       </SpecContextMenu>
       {children}
-      {empty ? <Sidebar.Empty>Drag a fish here</Sidebar.Empty> : null}
+      {empty ? <Sidebar.Empty>{t("Drag a fish here")}</Sidebar.Empty> : null}
     </Shelf>
   );
 }

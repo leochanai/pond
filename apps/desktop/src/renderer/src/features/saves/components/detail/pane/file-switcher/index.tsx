@@ -1,6 +1,7 @@
 import { IconArrowLeft, IconArrowRight } from "@pond/icons";
 import { Button, Tooltip } from "@pond/ui";
 import { ShortcutKeys } from "@/shared/components/shortcut-keys";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface FilePager {
@@ -18,6 +19,7 @@ export function FileSwitcher({
   /** The viewer's slide shortcuts only apply while it's open. */
   shortcuts?: boolean;
 }) {
+  const t = useTranslate();
   const { index, count, onPrevious, onNext } = pager;
   if (count < 2) return null;
 
@@ -33,7 +35,7 @@ export function FileSwitcher({
           icon
           size="sm"
           variant="ghost"
-          aria-label="Previous Slide"
+          aria-label={t("Previous Slide")}
           disabled={index <= 0}
           onClick={onPrevious}
         >
@@ -53,7 +55,7 @@ export function FileSwitcher({
           icon
           size="sm"
           variant="ghost"
-          aria-label="Next Slide"
+          aria-label={t("Next Slide")}
           disabled={index >= count - 1}
           onClick={onNext}
         >

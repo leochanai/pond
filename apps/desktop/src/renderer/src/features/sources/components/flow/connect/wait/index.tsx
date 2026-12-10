@@ -20,10 +20,12 @@ import {
 import { sourceFlow } from "@/features/sources/state/source-flow";
 import { syncMonitor } from "@/features/sources/state/sync-monitor";
 import { BrowserExtensionDialog } from "@/shared/components/browser-extension-dialog";
+import { useTranslate } from "@/shared/lib/i18n";
 import { findArrivedAccount } from "./arrival";
 import styles from "./styles.module.css";
 
 export function ConnectWaitSection() {
+  const t = useTranslate();
   const source = useConnectSource();
   const completed = useConnectCompleted();
   const problem = useConnectProblem();
@@ -70,15 +72,15 @@ export function ConnectWaitSection() {
           <p className={styles.description}>
             {choosing ? (
               <>
-                Next, choose what Pond imports.
+                {t("Next, choose what Pond imports.")}
                 <br />
-                Nothing syncs until you start the import.
+                {t("Nothing syncs until you start the import.")}
               </>
             ) : next ? (
               <>
-                Pond is syncing your saved posts now.
+                {t("Pond is syncing your saved posts now.")}
                 <br />
-                New saves keep arriving in your library.
+                {t("New saves keep arriving in your library.")}
               </>
             ) : step === "unavailable" ? (
               byHandle ? (
@@ -88,16 +90,18 @@ export function ConnectWaitSection() {
               )
             ) : step === "signed_out" ? (
               <>
-                Pond&apos;s extension found a browser profile signed out of{" "}
+                {t("Pond's extension found a browser profile signed out of")}{" "}
                 {label}.
                 <br />
-                Sign in there, or add the extension to the profile you use.
+                {t(
+                  "Sign in there, or add the extension to the profile you use.",
+                )}
               </>
             ) : (
               <>
-                Sign in to {label} in your browser.
+                {t("Sign in to")} {label} {t("in your browser.")}
                 <br />
-                Pond will finish the connection here.
+                {t("Pond will finish the connection here.")}
               </>
             )}
           </p>
@@ -135,10 +139,11 @@ function ConnectPromises({
   label: string;
   byHandle: boolean;
 }) {
+  const t = useTranslate();
   return (
     <>
       <div className={styles.details}>
-        <p className={styles.heading}>Pond will</p>
+        <p className={styles.heading}>{t("Pond will")}</p>
         <ul className={styles.checklist}>
           {(byHandle ? HANDLE_PROMISES : SESSION_PROMISES).map((promise) => (
             <li key={promise}>
@@ -152,14 +157,14 @@ function ConnectPromises({
         <>
           {byHandle ? null : <ExtensionNote />}
           <p className={styles.note}>
-            You&apos;re responsible for following {label}&apos;s terms while
-            Pond syncs your account.{" "}
+            {t("You're responsible for following")} {label}
+            {t("'s terms while Pond syncs your account.")}{" "}
             <Button
               variant="link"
               size="xs"
               onClick={() => void window.pond.openExternal(RESPONSIBLE_USE_URL)}
             >
-              Responsible Use
+              {t("Responsible Use")}
             </Button>
           </p>
         </>
@@ -207,6 +212,7 @@ function useExtensionSilent(): boolean {
 }
 
 function ExtensionNote() {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const silent = useExtensionSilent();
   return (
@@ -215,7 +221,7 @@ function ExtensionNote() {
         ? "Pond hasn't heard from its extension yet. Open the extension in the browser you sign in with to check that it can reach Pond."
         : "Pond gets your session through its browser extension. Install it in the browser you sign in with."}{" "}
       <Button variant="link" size="xs" onClick={() => setOpen(true)}>
-        Get Extension
+        {t("Get Extension")}
       </Button>
       <BrowserExtensionDialog open={open} onOpenChange={setOpen} />
     </p>
@@ -223,6 +229,7 @@ function ExtensionNote() {
 }
 
 export function ConnectActions() {
+  const t = useTranslate();
   const completed = useConnectCompleted();
   const problem = useConnectProblem();
   const account = useConnectedAccount();
@@ -235,7 +242,7 @@ export function ConnectActions() {
           openSources({ type: "inspect-account", id: account.id });
         }}
       >
-        Continue
+        {t("Continue")}
       </Dialog.Confirm>
     );
   }
@@ -244,11 +251,11 @@ export function ConnectActions() {
       <Dialog.Cancel />
       {problem === "unavailable" ? (
         <Dialog.Confirm onClick={() => connectFlow.retry()}>
-          Try Again
+          {t("Try Again")}
         </Dialog.Confirm>
       ) : problem === "signed_out" ? (
         <Dialog.Confirm onClick={() => connectFlow.retry()}>
-          Open Sign-In Page
+          {t("Open Sign-In Page")}
         </Dialog.Confirm>
       ) : null}
     </>

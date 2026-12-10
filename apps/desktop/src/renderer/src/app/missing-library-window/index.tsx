@@ -5,6 +5,7 @@ import type {
 } from "@shared/missing-library-contracts";
 import { MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { PondMissingLibraryApi } from "../../../../preload/missing-library";
 import { Finder } from "./finder";
 import styles from "./styles.module.css";
@@ -43,6 +44,7 @@ function useView(): MissingLibraryView | null {
 }
 
 export function MissingLibraryWindow() {
+  const t = useTranslate();
   const view = useView();
   const [answer, setAnswer] = useState<{
     attempt: number;
@@ -63,9 +65,9 @@ export function MissingLibraryWindow() {
         <div className={styles.drag} />
         {view ? (
           <Empty.Root className={styles.empty}>
-            <Empty.Title>Library Not Found</Empty.Title>
+            <Empty.Title>{t("Library Not Found")}</Empty.Title>
             <Empty.Description aria-live="polite">
-              Pond can&apos;t find {view.name} at{" "}
+              {t("Pond can't find")} {view.name} {t("at")}{" "}
               <span className={styles.path}>{view.path}</span>. {view.detail}
             </Empty.Description>
             <Finder file={fileName(view.path)} />
@@ -75,25 +77,25 @@ export function MissingLibraryWindow() {
                 disabled={busy}
                 onClick={() => choose("retry")}
               >
-                Try Again
+                {t("Try Again")}
               </Button>
               <Button
                 variant="secondary"
                 disabled={busy}
                 onClick={() => choose("locate")}
               >
-                Locate Library
+                {t("Locate Library")}
               </Button>
             </Empty.Action>
             <p className={styles.hint}>
-              Can&apos;t find it?{" "}
+              {t("Can't find it?")}{" "}
               <Button
                 variant="link"
                 size="xs"
                 disabled={busy}
                 onClick={() => choose("new")}
               >
-                Create a New Library
+                {t("Create a New Library")}
               </Button>
             </p>
           </Empty.Root>

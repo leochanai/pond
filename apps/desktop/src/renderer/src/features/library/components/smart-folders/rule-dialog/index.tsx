@@ -11,6 +11,7 @@ import {
 import type { RuleChoices } from "@/shared/components/conditions-editor";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface RuleDialogProps {
@@ -45,6 +46,7 @@ function firstIncomplete(editor: HTMLElement | null): HTMLElement | null {
 }
 
 export function RuleDialog(props: RuleDialogProps) {
+  const t = useTranslate();
   const {
     kind,
     inheritedQuery,
@@ -205,7 +207,9 @@ export function RuleDialog(props: RuleDialogProps) {
                 className={styles.name}
                 invalid={invalid.name || undefined}
               >
-                <Field.Label>{label} Name</Field.Label>
+                <Field.Label>
+                  {label} {t("Name")}
+                </Field.Label>
                 <Input.Root size="sm">
                   <Field.Control
                     ref={nameField}
@@ -222,7 +226,7 @@ export function RuleDialog(props: RuleDialogProps) {
                 </Input.Root>
                 {invalid.name ? (
                   <Field.Error match>
-                    Name the {label.toLowerCase()}.
+                    {t("Name the")} {label.toLowerCase()}.
                   </Field.Error>
                 ) : null}
               </Field.Root>
@@ -233,11 +237,11 @@ export function RuleDialog(props: RuleDialogProps) {
               </Dialog.Description>
               {parentName ? (
                 <p className={styles.inherited}>
-                  Also matches the rules in {parentName}.
+                  {t("Also matches the rules in")} {parentName}.
                 </p>
               ) : null}
               <fieldset ref={editor} className={styles.editor} disabled={busy}>
-                <legend className={styles.hidden}>Matching Rules</legend>
+                <legend className={styles.hidden}>{t("Matching Rules")}</legend>
                 <RuleEditor
                   query={query}
                   choices={choices}
@@ -246,7 +250,7 @@ export function RuleDialog(props: RuleDialogProps) {
               </fieldset>
               {invalid.rules && !ready ? (
                 <p role="alert" className={styles.error}>
-                  Complete every rule to save.
+                  {t("Complete every rule to save.")}
                 </p>
               ) : null}
               {error ? (

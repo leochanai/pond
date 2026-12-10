@@ -9,6 +9,7 @@ import {
   reseedRandomSort,
   toggleSortDir,
 } from "@/features/library/state/view-store";
+import { useTranslate } from "@/shared/lib/i18n";
 import { ViewMenuRow } from "../row";
 import styles from "./styles.module.css";
 
@@ -39,6 +40,7 @@ function sortOptionLabel(key: SortKey): string {
 }
 
 export function SortSection({ onArrange }: { onArrange?: () => void }) {
+  const t = useTranslate();
   const nav = useLibraryNav();
   const { state, actions } = useView();
   const { key, dir } = state.sort;
@@ -53,14 +55,16 @@ export function SortSection({ onArrange }: { onArrange?: () => void }) {
         }}
       >
         <ViewMenuRow.Root>
-          <Select.Label className={ViewMenuRow.Label}>Sort By</Select.Label>
+          <Select.Label className={ViewMenuRow.Label}>
+            {t("Sort By")}
+          </Select.Label>
           <div className={styles.controls}>
             <Button
               icon
               size="sm"
               variant="secondary"
               className={styles.direction}
-              aria-label="Toggle Sort Direction"
+              aria-label={t("Toggle Sort Direction")}
               onClick={toggleSortDir}
             >
               {dir === "asc" ? (
@@ -87,17 +91,19 @@ export function SortSection({ onArrange }: { onArrange?: () => void }) {
       </Select.Root>
       {key === "random" ? (
         <ViewMenuRow.Root>
-          <span className={ViewMenuRow.Label}>Random Order</span>
+          <span className={ViewMenuRow.Label}>{t("Random Order")}</span>
           <Button size="sm" variant="secondary" onClick={reseedRandomSort}>
-            Reshuffle
+            {t("Reshuffle")}
           </Button>
         </ViewMenuRow.Root>
       ) : null}
       {nav?.kind === "folder" ? (
         <ViewMenuRow.Root>
-          <span className={ViewMenuRow.Label}>Saved for this folder</span>
+          <span className={ViewMenuRow.Label}>
+            {t("Saved for this folder")}
+          </span>
           <Button size="sm" variant="secondary" onClick={onArrange}>
-            Arrange Folder
+            {t("Arrange Folder")}
           </Button>
         </ViewMenuRow.Root>
       ) : null}

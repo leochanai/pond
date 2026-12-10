@@ -12,12 +12,14 @@ import {
 import { filterMenuItems } from "@/shared/components/spec-context-menu/filter";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
 import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-payload";
+import { useTranslate } from "@/shared/lib/i18n";
 import { LibraryRepairDialog } from "../repair-dialog";
 import { SaveDialog } from "./save-dialog";
 import { buildNewMenuItems } from "./spec";
 import styles from "./styles.module.css";
 
 export function NewMenu() {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const [open, setOpen] = useState(false);
   const documents = useBlankDocuments();
@@ -45,7 +47,7 @@ export function NewMenu() {
         }}
       >
         <Tooltip label="New">
-          <Menu.Trigger icon size="sm" variant="ghost" aria-label="New">
+          <Menu.Trigger icon size="sm" variant="ghost" aria-label={t("New")}>
             <IconPlus />
           </Menu.Trigger>
         </Tooltip>
@@ -54,13 +56,13 @@ export function NewMenu() {
             <Menu.Popup className={styles.popup}>
               <Menu.Input
                 autoFocus
-                aria-label="Search Actions"
-                placeholder="Search…"
+                aria-label={t("Search Actions")}
+                placeholder={t("Search…")}
               />
               <Menu.FilterList>
                 <Menu.Items items={items} />
               </Menu.FilterList>
-              <Menu.Empty>No matches</Menu.Empty>
+              <Menu.Empty>{t("No matches")}</Menu.Empty>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>

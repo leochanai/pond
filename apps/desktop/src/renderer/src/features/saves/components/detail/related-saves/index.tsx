@@ -13,6 +13,7 @@ import { openSave } from "@/features/saves/lib/save-nav";
 import { displayTitleForSave } from "@/features/saves/lib/text";
 import { layoutAspectFor } from "@/features/saves/state/aspect";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function reasonLabel(reason: RelatedItem["reason"]): string {
@@ -52,6 +53,7 @@ function RelatedCard({ item, save }: { item: RelatedItem; save: Save }) {
 const LOADING_DELAY_MS = 400;
 
 export function RelatedSaves({ saveId }: { saveId: string }) {
+  const t = useTranslate();
   const [attempt, setAttempt] = useState(0);
   const request = `${attempt}:${saveId}`;
   const [result, setResult] = useState<{
@@ -103,13 +105,13 @@ export function RelatedSaves({ saveId }: { saveId: string }) {
   if (failed) {
     return (
       <div className={styles.message} role="alert">
-        <span>Couldn&apos;t load related Saves.</span>
+        <span>{t("Couldn't load related Saves.")}</span>
         <Button
           size="xs"
           variant="ghost"
           onClick={() => setAttempt((n) => n + 1)}
         >
-          Try Again
+          {t("Try Again")}
         </Button>
       </div>
     );
@@ -117,17 +119,17 @@ export function RelatedSaves({ saveId }: { saveId: string }) {
   if (items === null) {
     return slow ? (
       <p className={styles.message} role="status">
-        Finding related Saves
+        {t("Finding related Saves")}
       </p>
     ) : null;
   }
   if (items.length === 0) {
-    return <p className={styles.message}>No related Saves found.</p>;
+    return <p className={styles.message}>{t("No related Saves found.")}</p>;
   }
 
   const byId = new Map(saves.map((save) => [save.id, save]));
   return (
-    <ul className={styles.list} aria-label="Related Saves">
+    <ul className={styles.list} aria-label={t("Related Saves")}>
       {items.flatMap((item) => {
         const save = byId.get(item.id);
         return save

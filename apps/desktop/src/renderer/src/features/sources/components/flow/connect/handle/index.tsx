@@ -1,6 +1,7 @@
 import { Button, Field, Input } from "@pond/ui";
 import { useRef, useState } from "react";
 import { connectFlow } from "@/features/sources/state/connect-flow";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface HandleFormProps {
@@ -9,6 +10,7 @@ interface HandleFormProps {
 }
 
 export function HandleForm({ label, notFound }: HandleFormProps) {
+  const t = useTranslate();
   const [handle, setHandle] = useState("");
   const [missing, setMissing] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -33,14 +35,16 @@ export function HandleForm({ label, notFound }: HandleFormProps) {
       }}
     >
       <Field.Root invalid={missing || notFound || undefined}>
-        <Field.Label>Your {label} Handle</Field.Label>
+        <Field.Label>
+          {t("Your")} {label} {t("Handle")}
+        </Field.Label>
         <Input.Root>
           <Input.Prefix>@</Input.Prefix>
           <Input.Field
             ref={field}
             autoFocus
             value={handle}
-            placeholder="you.bsky.social"
+            placeholder={t("you.bsky.social")}
             spellCheck={false}
             autoCapitalize="none"
             onChange={(event) => {
@@ -50,20 +54,23 @@ export function HandleForm({ label, notFound }: HandleFormProps) {
           />
         </Input.Root>
         {missing ? (
-          <Field.Error match>Enter your {label} handle.</Field.Error>
+          <Field.Error match>
+            {t("Enter your")} {label} {t("handle.")}
+          </Field.Error>
         ) : notFound ? (
           <Field.Error match>
-            Pond couldn&apos;t find that handle. Check the spelling and try
-            again.
+            {t(
+              "Pond couldn't find that handle. Check the spelling and try again.",
+            )}
           </Field.Error>
         ) : (
           <Field.Description>
-            Pond reads your public likes. You don&apos;t sign in.
+            {t("Pond reads your public likes. You don't sign in.")}
           </Field.Description>
         )}
       </Field.Root>
       <Button type="submit" loading={busy}>
-        Connect
+        {t("Connect")}
       </Button>
     </form>
   );

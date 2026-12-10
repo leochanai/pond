@@ -6,6 +6,7 @@ import type { NodeProps } from "@xyflow/react";
 import { useRef, useState } from "react";
 import { CardThumb } from "@/features/saves";
 import { useSave } from "@/features/saves/pool";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { SaveNode } from "../../lib/document";
 import { cropOf } from "../../lib/edit";
 import { MIN_SIZE } from "../../lib/transform";
@@ -20,6 +21,7 @@ export function SaveItem({
   draggable,
   width,
 }: NodeProps<SaveNode>) {
+  const t = useTranslate();
   const board = useBoard();
   const save = useSave(data.saveId);
   const missing = !save && board.savesReady;
@@ -89,7 +91,7 @@ export function SaveItem({
           ) : missing ? (
             <span className={styles.status}>
               <IconCircleWarning size={18} />
-              Not in this library
+              {t("Not in this library")}
             </span>
           ) : null}
           {cropping ? (
@@ -145,7 +147,7 @@ export function SaveItem({
           {save?.deletedAt ? (
             <span className={styles.meta}>
               <IconTrash size={12} />
-              In Trash
+              {t("In Trash")}
             </span>
           ) : domain && domain !== title ? (
             <span className={styles.meta}>{domain}</span>

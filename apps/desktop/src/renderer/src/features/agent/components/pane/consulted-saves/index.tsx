@@ -7,6 +7,7 @@ import { pickPrimaryFile } from "@/features/saves/media";
 import { openSave } from "@/features/saves/navigation";
 import { useSave } from "@/features/saves/pool";
 import { formatAbsolute } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { SaveMenu, SourceThumbnail, useSourceCovers } from "../save-preview";
 import styles from "./styles.module.css";
 
@@ -53,6 +54,7 @@ export function SavePreview({
   onOpenSave: (id: string) => void;
   onAttach: (sources: Array<AssistantSource>) => void;
 }) {
+  const t = useTranslate();
   const attached = attachedIds.includes(item.id);
   return (
     <Popover.Portal>
@@ -72,7 +74,7 @@ export function SavePreview({
                 />
               }
             >
-              Open Save
+              {t("Open Save")}
             </Popover.Close>
             <Popover.Close
               render={
@@ -130,6 +132,7 @@ export function ConsultedSaves({
   onAttach: (sources: Array<AssistantSource>) => void;
   renderMedia?: (source: AssistantSource) => ReactNode;
 }) {
+  const t = useTranslate();
   const [expanded, setExpanded] = useState(false);
   const items = toReferenceItems(
     saveIds ?? sources.map((source) => source.id),
@@ -171,7 +174,7 @@ export function ConsultedSaves({
     </article>
   );
   return (
-    <section className={styles.card} aria-label="Consulted Saves">
+    <section className={styles.card} aria-label={t("Consulted Saves")}>
       <div className={styles.rows} data-scroll-fade="vertical">
         {items.slice(0, 3).map(renderRow)}
         <Reveal visible={expanded}>
@@ -211,6 +214,7 @@ export function ReferencedSavesPopover({
   onAttach: (sources: Array<AssistantSource>) => void;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   return (
     <Popover.Root
       open={open}
@@ -226,7 +230,10 @@ export function ReferencedSavesPopover({
           align="start"
           sideOffset={8}
         >
-          <Popover.Popup className={styles.popup} aria-label="Referenced Saves">
+          <Popover.Popup
+            className={styles.popup}
+            aria-label={t("Referenced Saves")}
+          >
             <ConsultedSaves
               sources={sources}
               attachedIds={attachedIds}

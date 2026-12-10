@@ -6,6 +6,7 @@ import type {
 import { useEffect, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const LABELS = {
@@ -40,6 +41,7 @@ export function LibraryRepairDialog({
   open: boolean;
   onClose: () => void;
 }) {
+  const t = useTranslate();
   const [job, setJob] = useState<LibraryRepairJob | null>(null);
   const [error, setError] = useState<string | null>(null);
   const running = job?.status === "queued" || job?.status === "running";
@@ -166,11 +168,14 @@ export function LibraryRepairDialog({
                       ))}
                     </div>
                     <div className={styles.confirmation}>
-                      <span>Pond backs up every file it changes first.</span>
+                      <span>
+                        {t("Pond backs up every file it changes first.")}
+                      </span>
                       {preview.confirmation.movesToTrash ? (
                         <span>
-                          These saves move to Trash. Their folders on disk stay
-                          in place.
+                          {t(
+                            "These saves move to Trash. Their folders on disk stay in place.",
+                          )}
                         </span>
                       ) : null}
                       <span>
@@ -195,7 +200,7 @@ export function LibraryRepairDialog({
                 disabled={running}
                 onClick={() => void apply()}
               >
-                Repair
+                {t("Repair")}
               </Dialog.Confirm>
             ) : null}
           </Dialog.Footer>

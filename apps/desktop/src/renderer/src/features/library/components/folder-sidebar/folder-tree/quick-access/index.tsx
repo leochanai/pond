@@ -9,6 +9,7 @@ import {
 } from "@/features/library/operations/enter-folder";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
 import { FolderIcon, folderColorCss } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { LibraryNav } from "@/shared/lib/library-nav";
 import { usePrefs } from "@/shared/state/prefs";
 import { useOrganizationTree } from "../../../../hooks/use-organization-tree";
@@ -54,6 +55,7 @@ export function QuickAccess({
   destination,
   includeSubfolders,
 }: QuickAccessProps) {
+  const t = useTranslate();
   const [savedViewViews] = usePrefs("savedViewViews");
   const views = useSavedViews();
   const activeViewId = useActiveViewId();
@@ -175,10 +177,10 @@ export function QuickAccess({
     <Sidebar.Group
       ref={quickRoot}
       role="tree"
-      aria-label="Quick Access"
+      aria-label={t("Quick Access")}
       aria-multiselectable
     >
-      <Sidebar.GroupLabel>Quick Access</Sidebar.GroupLabel>
+      <Sidebar.GroupLabel>{t("Quick Access")}</Sidebar.GroupLabel>
       {quickViews.map((view, index) => {
         const presentation = savedViewViews[view.id];
         const color = folderColorCss(presentation?.color);

@@ -1,11 +1,13 @@
 import type { LibraryCardView } from "@/features/saves/components/card/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ArchiveCardPreview({ view }: { view?: LibraryCardView }) {
+  const t = useTranslate();
   return (
     <div className={styles.archive} data-view={view}>
       <svg className={styles.icon} viewBox="0 0 64 80" aria-hidden>
-        <title>Archive</title>
+        <title>{t("Archive")}</title>
         <path className={styles.page} d="M9 2h29l17 17v56H9z" />
         <path className={styles.fold} d="M38 2v17h17" />
         <path

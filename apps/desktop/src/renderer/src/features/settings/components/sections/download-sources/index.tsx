@@ -11,11 +11,13 @@ import {
   sourceSectionId,
 } from "@/features/settings/lib/download-sources";
 import { BrandTile } from "@/features/sources";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
 export function DownloadSources() {
+  const t = useTranslate();
   const { data } = useDownloadSettings();
   return (
     <Settings.List>
@@ -28,7 +30,9 @@ export function DownloadSources() {
               <Settings.ItemDetails>
                 <Settings.ItemTitle>{label}</Settings.ItemTitle>
                 {data && hasSourceOverrides(data, source) ? (
-                  <Settings.ItemDescription>Custom</Settings.ItemDescription>
+                  <Settings.ItemDescription>
+                    {t("Custom")}
+                  </Settings.ItemDescription>
                 ) : null}
               </Settings.ItemDetails>
             </div>
@@ -39,7 +43,7 @@ export function DownloadSources() {
                 aria-label={`Edit ${label}`}
                 onClick={() => openSettings(sourceSectionId(source))}
               >
-                Edit
+                {t("Edit")}
               </Button>
             </Settings.ItemControl>
           </Settings.Item>
@@ -50,6 +54,7 @@ export function DownloadSources() {
 }
 
 export function MissingVideos({ source }: { source?: ExternalSource }) {
+  const t = useTranslate();
   const [queued, setQueued] = useState(false);
   const [pending, setPending] = useState(false);
   const { data, refetch } = useQuery({
@@ -87,7 +92,9 @@ export function MissingVideos({ source }: { source?: ExternalSource }) {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Download Missing Videos</Settings.ItemTitle>
+          <Settings.ItemTitle>
+            {t("Download Missing Videos")}
+          </Settings.ItemTitle>
           <Settings.ItemDescription>
             {data ? missingVideosDescription(count) : null}
           </Settings.ItemDescription>

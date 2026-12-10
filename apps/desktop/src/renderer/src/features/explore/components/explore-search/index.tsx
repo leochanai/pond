@@ -2,6 +2,7 @@ import { IconXmark } from "@pond/icons";
 import { Button, Input } from "@pond/ui";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import styles from "./styles.module.css";
 
@@ -25,6 +26,7 @@ export function ExploreSearch({
   /** Shared with the selection bar that takes the search's place, so each grows out of the other. */
   layoutId?: string;
 }) {
+  const t = useTranslate();
   const [query, setQuery] = useState("");
   return (
     <form
@@ -51,7 +53,7 @@ export function ExploreSearch({
             icon
             size="xs"
             variant="ghost"
-            aria-label="Show Every Save"
+            aria-label={t("Show Every Save")}
             onClick={() => {
               setQuery("");
               onClear();
@@ -77,8 +79,8 @@ export function ExploreSearch({
         >
           <Input.Root size="md" rounding="full" className={styles.field}>
             <Input.Field
-              aria-label="Search the map"
-              placeholder="Search…"
+              aria-label={t("Search the map")}
+              placeholder={t("Search…")}
               value={query}
               disabled={busy}
               onChange={(event) => setQuery(event.currentTarget.value)}

@@ -3,6 +3,7 @@ import { Menu } from "@pond/ui";
 import type { MenuItemSpec } from "@pond/ui";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 export const ZOOM_RATIOS = [5, 10, 25, 50, 100, 200, 400, 800] as const;
 
@@ -32,8 +33,9 @@ export function ZoomPill({
   onIn: () => void;
   onRatio: (ratio: number) => void;
 }) {
+  const t = useTranslate();
   return (
-    <ViewerHud.Tools tooltipSide="bottom" role="group" aria-label="Zoom">
+    <ViewerHud.Tools tooltipSide="bottom" role="group" aria-label={t("Zoom")}>
       <ViewerHud.Tool label="Zoom Out" onClick={onOut}>
         <IconMinus />
       </ViewerHud.Tool>
@@ -45,7 +47,7 @@ export function ZoomPill({
           size="sm"
           variant="ghost"
           rounding="full"
-          aria-label="Zoom Ratio"
+          aria-label={t("Zoom Ratio")}
         >
           {Math.round(actual * 100)}%
         </Menu.Trigger>

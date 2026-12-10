@@ -2,6 +2,7 @@ import { IconCheck } from "@pond/icons";
 import { Button, Empty, EmptyPreview } from "@pond/ui";
 import { countOutcomes } from "@/features/library/lib/review-queue";
 import type { ReviewQueue } from "@/features/library/lib/review-queue";
+import { useTranslate } from "@/shared/lib/i18n";
 
 const LIST = new Intl.ListFormat("en", { type: "conjunction" });
 
@@ -31,6 +32,7 @@ export function ReviewFinished({
   onRestart,
   onExit,
 }: ReviewFinishedProps) {
+  const t = useTranslate();
   return (
     <Empty.Root role="status">
       <Empty.Media>
@@ -46,7 +48,7 @@ export function ReviewFinished({
           </EmptyPreview.Row>
         </EmptyPreview.Root>
       </Empty.Media>
-      <Empty.Title>Review Complete</Empty.Title>
+      <Empty.Title>{t("Review Complete")}</Empty.Title>
       <Empty.Description>
         {reviewSummary(queue)}
         {remaining > 0
@@ -56,11 +58,11 @@ export function ReviewFinished({
       <Empty.Action>
         {remaining > 0 ? (
           <Button variant="text" size="sm" onClick={onRestart}>
-            Review Again
+            {t("Review Again")}
           </Button>
         ) : null}
         <Button variant="secondary" size="sm" onClick={onExit}>
-          Back to Library
+          {t("Back to Library")}
         </Button>
       </Empty.Action>
     </Empty.Root>

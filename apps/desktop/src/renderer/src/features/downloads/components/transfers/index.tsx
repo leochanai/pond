@@ -2,6 +2,7 @@ import { Button } from "@pond/ui";
 import type { TransferJob } from "@shared/transfer-contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { TRANSFER_LABELS as labels } from "../../lib/transfer-rows";
 import styles from "./styles.module.css";
 
@@ -30,6 +31,7 @@ function canDismiss(status: TransferJob["status"]): boolean {
 }
 
 export function TransferJobsPanel() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const jobs = useQuery({
@@ -59,10 +61,10 @@ export function TransferJobsPanel() {
   const visible = (jobs.data ?? []).slice(0, 30);
   if (!visible.length && !jobs.isError) return null;
   return (
-    <section className={styles.panel} aria-label="Library transfers">
-      <h2>Library Transfers</h2>
+    <section className={styles.panel} aria-label={t("Library transfers")}>
+      <h2>{t("Library Transfers")}</h2>
       {jobs.isError ? (
-        <p role="alert">Couldn&apos;t load transfer history.</p>
+        <p role="alert">{t("Couldn't load transfer history.")}</p>
       ) : null}
       {error ? <p role="alert">{error}</p> : null}
       {visible.map((job) => {
@@ -106,7 +108,7 @@ export function TransferJobsPanel() {
                       action.mutate({ id: job.id, kind: "cancel" })
                     }
                   >
-                    Cancel
+                    {t("Cancel")}
                   </Button>
                 ) : null}
                 {canRetry(job.status) ? (
@@ -117,7 +119,7 @@ export function TransferJobsPanel() {
                     loading={acting(job.id, "retry")}
                     onClick={() => action.mutate({ id: job.id, kind: "retry" })}
                   >
-                    Retry
+                    {t("Retry")}
                   </Button>
                 ) : null}
                 {canDismiss(job.status) ? (
@@ -130,7 +132,7 @@ export function TransferJobsPanel() {
                       action.mutate({ id: job.id, kind: "dismiss" })
                     }
                   >
-                    Dismiss
+                    {t("Dismiss")}
                   </Button>
                 ) : null}
               </div>

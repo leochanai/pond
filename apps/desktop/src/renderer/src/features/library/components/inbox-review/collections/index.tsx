@@ -11,6 +11,7 @@ import {
 } from "@/features/library/state/folders";
 import { FolderMenu } from "@/features/saves";
 import type { FolderMenuItem } from "@/features/saves";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 
 export type FolderChoice = Pick<Folder, "id" | "name">;
@@ -48,6 +49,7 @@ export function ReviewFolderPicker({
   side = "top",
   finalFocus,
 }: ReviewFolderPickerProps) {
+  const t = useTranslate();
   const rows = useFolders();
   const memberships = useFolderMemberships();
   const [folderViews] = usePrefs("folderViews");
@@ -103,7 +105,7 @@ export function ReviewFolderPicker({
       <PickerPanel.Portal>
         <PickerPanel.Positioner side={side}>
           <PickerPanel.Popup
-            aria-label="Choose Folders"
+            aria-label={t("Choose Folders")}
             finalFocus={finalFocus}
           >
             <FolderMenu

@@ -4,6 +4,7 @@ import type { QueueSourceGate } from "@shared/queue-contracts";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { useClientHeight } from "@/shared/hooks/use-client-height";
+import { useTranslate } from "@/shared/lib/i18n";
 import { mergeDownloadRows } from "../../../lib/status-feed";
 import type { DownloadRow } from "../../../lib/status-feed";
 import { DownloadTable } from "../table";
@@ -54,6 +55,7 @@ function LoadMoreSentinel({
 }
 
 export function DownloadsView(props: DownloadsViewProps) {
+  const t = useTranslate();
   const rows = mergeDownloadRows(props.rows, props.completed);
   const { ref, height } = useClientHeight();
   const tableMeasured = height > 88;
@@ -62,9 +64,9 @@ export function DownloadsView(props: DownloadsViewProps) {
     : rows.slice(0, PRE_MEASUREMENT_ROW_LIMIT);
   const extra = props.historyError ? (
     <div className={styles.message} role="alert">
-      Couldn&apos;t load download history.
+      {t("Couldn't load download history.")}
       <Button size="sm" variant="text" onClick={props.onRetryHistory}>
-        Try Again
+        {t("Try Again")}
       </Button>
     </div>
   ) : props.hasMore ? (
@@ -74,7 +76,7 @@ export function DownloadsView(props: DownloadsViewProps) {
     />
   ) : props.historyLoading && rows.length === 0 ? (
     <p className={styles.message} role="status">
-      Loading download history
+      {t("Loading download history")}
     </p>
   ) : null;
   if (rows.length === 0 && !extra) {

@@ -3,6 +3,7 @@ import { Button } from "@pond/ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { buildPondUrl, thumbUrlFor } from "@/features/saves/lib/media/url";
 import { SpecContextMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import type { CombineImage } from "../preview";
 import styles from "./styles.module.css";
@@ -18,6 +19,7 @@ export function Strip({
   onReorder: (from: number, to: number) => void;
   onRemove: (id: string) => void;
 }) {
+  const t = useTranslate();
   const [dragging, setDragging] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
   const [announcement, setAnnouncement] = useState("");
@@ -44,7 +46,7 @@ export function Strip({
   });
   return (
     <>
-      <ol className={styles.strip} aria-label="Image order">
+      <ol className={styles.strip} aria-label={t("Image order")}>
         {images.map(({ save, file }, index) => {
           const title = save.title || "Untitled";
           return (

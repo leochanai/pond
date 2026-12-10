@@ -9,9 +9,11 @@ import {
   showLibrarySwitch,
 } from "@/features/library/state/library-switch";
 import defaultAppIcon from "@/generated/app-icon-previews/aqua.png";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function LibrarySwitchCover() {
+  const t = useTranslate();
   const state = useSelector(librarySwitchStore, (value) => value);
   const failed = state?.phase === "failed";
 
@@ -59,7 +61,7 @@ export function LibrarySwitchCover() {
         ) : state.phase === "downloading" ? (
           <>
             <Empty.Description id="library-switch-detail">
-              Waiting for iCloud Drive to download this library.
+              {t("Waiting for iCloud Drive to download this library.")}
             </Empty.Description>
             <Progress.Root
               className={styles.meter}
@@ -76,7 +78,7 @@ export function LibrarySwitchCover() {
           </>
         ) : state.waiting === "transfer" ? (
           <Empty.Description id="library-switch-detail">
-            Finishing an import or export in this library first.
+            {t("Finishing an import or export in this library first.")}
           </Empty.Description>
         ) : null}
         {failed ? (
@@ -86,7 +88,7 @@ export function LibrarySwitchCover() {
               autoFocus
               onClick={dismissLibrarySwitch}
             >
-              Back to Library
+              {t("Back to Library")}
             </Button>
           </Empty.Action>
         ) : state.phase === "downloading" ? (
@@ -95,7 +97,7 @@ export function LibrarySwitchCover() {
               variant="secondary"
               onClick={() => void cancelLibrarySwitch()}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           </Empty.Action>
         ) : null}

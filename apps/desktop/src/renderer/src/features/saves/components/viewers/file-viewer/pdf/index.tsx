@@ -1,6 +1,7 @@
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FileBar } from "../file-bar";
 import { pdfPageWidth, stepPdfZoom } from "../pdf-render-window";
 import type { ViewerProps } from "../types";
@@ -11,6 +12,7 @@ import type { PdfFitMode } from "./toolbar";
 import styles from "./styles.module.css";
 
 export function PdfViewer(props: ViewerProps & { url: string }) {
+  const t = useTranslate();
   const bodyRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollFrameRef = useRef<number | null>(null);
@@ -147,7 +149,7 @@ export function PdfViewer(props: ViewerProps & { url: string }) {
           <nav
             ref={setThumbnailRoot}
             className={styles.thumbnails}
-            aria-label="Page thumbnails"
+            aria-label={t("Page thumbnails")}
           >
             {Array.from(
               { length: document.numPages },
@@ -172,11 +174,13 @@ export function PdfViewer(props: ViewerProps & { url: string }) {
           onScroll={syncCurrentPage}
         >
           {!document && !error ? (
-            <div className={styles.status}>Loading PDF</div>
+            <div className={styles.status}>{t("Loading PDF")}</div>
           ) : null}
           {error ? (
             <div className={styles.status}>
-              This PDF could not be rendered. You can still open or export it.
+              {t(
+                "This PDF could not be rendered. You can still open or export it.",
+              )}
             </div>
           ) : null}
           {document ? (

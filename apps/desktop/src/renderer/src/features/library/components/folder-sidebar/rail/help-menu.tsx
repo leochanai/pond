@@ -20,6 +20,7 @@ import {
 } from "@/features/library/components/new-menu/actions";
 import { requestUpdateCheck } from "@/features/settings/update-check";
 import { BrowserExtensionDialog } from "@/shared/components/browser-extension-dialog";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { shortcutGlyphs } from "@/shared/lib/shortcuts";
 import { whatsNewDialog } from "@/shared/state/whats-new";
@@ -110,6 +111,7 @@ export function buildHelpMenuItems({
 }
 
 export function HelpMenu() {
+  const t = useTranslate();
   const [extensionOpen, setExtensionOpen] = useState(false);
   const items = buildHelpMenuItems({
     onBrowserExtension: () => setExtensionOpen(true),
@@ -124,7 +126,7 @@ export function HelpMenu() {
             icon
             variant="ghost"
             rounding="rounded"
-            aria-label="Help"
+            aria-label={t("Help")}
           >
             <Logo size={16} aria-hidden />
           </Menu.Trigger>

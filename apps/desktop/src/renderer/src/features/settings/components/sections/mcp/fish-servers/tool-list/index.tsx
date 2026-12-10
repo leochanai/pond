@@ -6,6 +6,7 @@ import type {
 } from "@shared/fish-mcp-contracts";
 import { useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const ACCESS_ITEMS: Array<{ value: FishMcpToolAccess; label: string }> = [
@@ -21,6 +22,7 @@ interface ToolListProps {
 }
 
 export function ToolList({ status, onChanged, onClose }: ToolListProps) {
+  const t = useTranslate();
   const { server, state, tools } = status;
   const [testing, setTesting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +51,9 @@ export function ToolList({ status, onChanged, onClose }: ToolListProps) {
         <Dialog.Backdrop />
         <Dialog.Popup>
           <Dialog.Header>
-            <Dialog.Title>{server.name} Tools</Dialog.Title>
+            <Dialog.Title>
+              {server.name} {t("Tools")}
+            </Dialog.Title>
           </Dialog.Header>
           <Dialog.Content className={styles.content}>
             {tools.length ? (
@@ -79,8 +83,9 @@ export function ToolList({ status, onChanged, onClose }: ToolListProps) {
               </Dialog.Description>
             ) : null}
             <Dialog.Description>
-              Servers describe their own tools. Choose Run Without Review only
-              for tools you trust.
+              {t(
+                "Servers describe their own tools. Choose Run Without Review only for tools you trust.",
+              )}
             </Dialog.Description>
           </Dialog.Content>
           <Dialog.Footer>
@@ -91,10 +96,10 @@ export function ToolList({ status, onChanged, onClose }: ToolListProps) {
                 disabled={!server.enabled}
                 onClick={() => void test()}
               >
-                Test Connection
+                {t("Test Connection")}
               </Button>
             )}
-            <Button onClick={onClose}>Done</Button>
+            <Button onClick={onClose}>{t("Done")}</Button>
           </Dialog.Footer>
         </Dialog.Popup>
       </Dialog.Portal>
@@ -113,6 +118,7 @@ function ToolRow({
   onChanged: () => Promise<void>;
   onError: (message: string | null) => void;
 }) {
+  const t = useTranslate();
   const [pending, setPending] = useState<FishMcpToolAccess | null>(null);
 
   async function change(access: FishMcpToolAccess) {
@@ -139,7 +145,7 @@ function ToolRow({
           <span className={styles.name} title={tool.name}>
             {tool.name}
           </span>
-          {tool.readOnlyHint ? <Badge>Read-only</Badge> : null}
+          {tool.readOnlyHint ? <Badge>{t("Read-only")}</Badge> : null}
         </span>
         {tool.description ? (
           <span className={styles.description} title={tool.description}>

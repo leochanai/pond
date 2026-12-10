@@ -1,6 +1,7 @@
 import { Button, Settings } from "@pond/ui";
 import { useReducedMotion } from "motion/react";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { sectionForCategory } from "../lib/sections";
 import { storageSegments } from "./storage-segments";
 import type { Breakdown, StorageSegment } from "./storage-segments";
@@ -23,6 +24,7 @@ function Entry({ segment }: { segment: StorageSegment }) {
 }
 
 export function StorageBreakdown({ breakdown }: { breakdown: Breakdown }) {
+  const t = useTranslate();
   const reduceMotion = useReducedMotion();
   const segments = storageSegments(breakdown);
   if (!segments.length) return null;
@@ -49,7 +51,10 @@ export function StorageBreakdown({ breakdown }: { breakdown: Breakdown }) {
               />
             ))}
         </div>
-        <ul className={styles.legend} aria-label="Library storage by category">
+        <ul
+          className={styles.legend}
+          aria-label={t("Library storage by category")}
+        >
           {segments.map((segment) => {
             const target = sectionForCategory(segment.key);
             return (

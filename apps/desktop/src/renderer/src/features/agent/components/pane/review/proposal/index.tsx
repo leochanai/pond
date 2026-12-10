@@ -6,6 +6,7 @@ import { Fragment, useState } from "react";
 import type { ReactElement } from "react";
 import { selectLibraryNav } from "@/features/library";
 import { openSave } from "@/features/saves/navigation";
+import { useTranslate } from "@/shared/lib/i18n";
 import { InlineReference, SaveReference } from "../../save-preview";
 import { proposalList, reviewTitle, shortTitle } from "../lib";
 import type { ProposalClause, ProposalPlace, ProposalSegment } from "../lib";
@@ -28,6 +29,7 @@ function spoken(items: ReadonlyArray<ReactElement>) {
 }
 
 function Saves({ changes }: { changes: ReadonlyArray<AssistantChange> }) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const shown = open ? changes : changes.slice(0, SHOWN);
   const hidden = changes.length - shown.length;
@@ -50,7 +52,7 @@ function Saves({ changes }: { changes: ReadonlyArray<AssistantChange> }) {
             className={styles.more}
             onClick={() => setOpen(true)}
           >
-            {hidden} more
+            {hidden} {t("more")}
           </Button>,
         ]
       : references,
@@ -143,10 +145,11 @@ export function Proposal({
 }: {
   clauses: ReadonlyArray<ProposalClause>;
 }) {
+  const t = useTranslate();
   if (clauses.length < SEPARATE_FROM) {
     return (
       <Message.Bubble className={styles.proposal}>
-        I&apos;ll{" "}
+        {t("I'll")}{" "}
         {spoken(
           byContent(clauses, clauseKey).map(({ key, item }) => (
             <Clause key={key} clause={item} />

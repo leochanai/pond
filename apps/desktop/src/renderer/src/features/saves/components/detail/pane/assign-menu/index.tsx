@@ -2,6 +2,7 @@ import { IconPlus } from "@pond/icons";
 import { Button, Chip, Menu } from "@pond/ui";
 import type { ReactNode } from "react";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { placeCreateOptionLast } from "@/shared/lib/picker-order";
 import styles from "./styles.module.css";
 
@@ -34,6 +35,7 @@ export function AssignMenu({
   onCreate,
   onSelectMultiple,
 }: AssignMenuProps) {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const plural = `${noun}s`;
   const needle = query.trim().toLowerCase();
@@ -123,12 +125,12 @@ export function AssignMenu({
             <Chip.Popup className={styles.popup} aria-label={plural}>
               <Menu.Input
                 aria-label={`Search ${plural}`}
-                placeholder="Search…"
+                placeholder={t("Search…")}
               />
               <Menu.FilterList className={styles.list}>
                 {picks.length ? (
                   <>
-                    <Menu.SectionLabel>Suggested</Menu.SectionLabel>
+                    <Menu.SectionLabel>{t("Suggested")}</Menu.SectionLabel>
                     {picks.map(row)}
                     {rest.length ? <Menu.Separator /> : null}
                   </>
@@ -163,7 +165,7 @@ export function AssignMenu({
                 <>
                   <Menu.Separator />
                   <Menu.Item onClick={onSelectMultiple}>
-                    <Menu.ItemLabel>Select Multiple</Menu.ItemLabel>
+                    <Menu.ItemLabel>{t("Select Multiple")}</Menu.ItemLabel>
                   </Menu.Item>
                 </>
               ) : null}

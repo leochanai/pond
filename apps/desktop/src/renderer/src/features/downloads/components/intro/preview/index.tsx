@@ -2,6 +2,7 @@ import { IconWindowDownload } from "@pond/icons";
 import type { Source } from "@pond/schema/db";
 import { BrandTile } from "@/features/sources";
 import { Intro } from "@/shared/components/intro";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const ROWS: ReadonlyArray<{
@@ -17,8 +18,11 @@ const ROWS: ReadonlyArray<{
 ];
 
 function Status({ progress }: { progress: number }) {
-  if (progress === 100) return <Intro.Label tone="faint">Done</Intro.Label>;
-  if (progress === 0) return <Intro.Label tone="faint">Queued</Intro.Label>;
+  const t = useTranslate();
+  if (progress === 100)
+    return <Intro.Label tone="faint">{t("Done")}</Intro.Label>;
+  if (progress === 0)
+    return <Intro.Label tone="faint">{t("Queued")}</Intro.Label>;
   return (
     <span className={styles.track}>
       <span className={styles.fill} style={{ width: `${progress}%` }} />
@@ -28,11 +32,12 @@ function Status({ progress }: { progress: number }) {
 
 /** A still of the queue with the download dialog open over it. */
 export function DownloadsPreview() {
+  const t = useTranslate();
   return (
     <Intro.Preview>
       <Intro.Window>
         <Intro.Heading icon={<IconWindowDownload size={12} />}>
-          Downloads
+          {t("Downloads")}
         </Intro.Heading>
         <span className={styles.rows}>
           {ROWS.map((row) => (
@@ -45,14 +50,16 @@ export function DownloadsPreview() {
         </span>
       </Intro.Window>
       <Intro.Card elevation="raised" className={styles.dialog}>
-        <Intro.Label>Download Video or Audio</Intro.Label>
+        <Intro.Label>{t("Download Video or Audio")}</Intro.Label>
         <span className={styles.field}>
           <BrandTile source="youtube" size={12} />
-          <Intro.Label tone="faint">youtube.com/watch?v=VvINNQ</Intro.Label>
+          <Intro.Label tone="faint">
+            {t("youtube.com/watch?v=VvINNQ")}
+          </Intro.Label>
         </span>
         <span className={styles.actions}>
-          <Intro.Pill>Audio</Intro.Pill>
-          <Intro.Pill variant="solid">Download</Intro.Pill>
+          <Intro.Pill>{t("Audio")}</Intro.Pill>
+          <Intro.Pill variant="solid">{t("Download")}</Intro.Pill>
         </span>
       </Intro.Card>
     </Intro.Preview>

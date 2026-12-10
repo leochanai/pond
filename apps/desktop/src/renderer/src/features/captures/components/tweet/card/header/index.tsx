@@ -1,10 +1,12 @@
 import { IconTweetVerified } from "@pond/icons";
 import { useState } from "react";
 import type { TweetCardAuthor } from "@/features/captures/components/tweet/card/lib/data";
+import { useTranslate } from "@/shared/lib/i18n";
 import { initials } from "@/shared/lib/initials";
 import styles from "./styles.module.css";
 
 export function Header({ author }: { author: TweetCardAuthor }) {
+  const t = useTranslate();
   return (
     <div className={styles.header}>
       <Avatar author={author} />
@@ -15,7 +17,7 @@ export function Header({ author }: { author: TweetCardAuthor }) {
             <IconTweetVerified
               className={styles.verified}
               size={19}
-              title="Verified"
+              title={t("Verified")}
             />
           ) : null}
         </span>

@@ -23,6 +23,7 @@ import { flushTagsDump } from "../../core/tags-bundle";
 import { runTransferJob } from "../../core/transfer-jobs";
 import { mergeLibraryFrom } from "../../core/transfer-operations";
 import { closeDb } from "../../db";
+import { tMain } from "../../lib/i18n";
 import { libraryRoot as libraryRootDir } from "../../paths";
 import {
   ensurePondSuffix,
@@ -45,8 +46,8 @@ export const libraryLocationMaintenanceQueries = {
       let source = params.source?.trim();
       if (!source) {
         const picked = await dialog.showOpenDialog({
-          title: "Merge Library",
-          buttonLabel: "Merge",
+          title: tMain("Merge Library"),
+          buttonLabel: tMain("Merge"),
           properties: ["openDirectory", "openFile"],
         });
         source = picked.filePaths[0];

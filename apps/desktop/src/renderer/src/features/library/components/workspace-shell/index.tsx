@@ -21,6 +21,7 @@ import type {
   ShellLayout,
 } from "@/features/library/state/shell-layout";
 import { ShortcutKeys } from "@/shared/components/shortcut-keys";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /** A route that swaps or removes a column snaps it, so the new page mounts at its final width instead of reflowing through the push. */
@@ -94,10 +95,11 @@ function Rail(props: RailProps) {
 type ColumnProps = ComponentPropsWithoutRef<"aside">;
 
 function Sidebar(props: ColumnProps) {
+  const t = useTranslate();
   const width = useSidebarWidth();
   return (
     <Window.Left
-      aria-label="Sidebar"
+      aria-label={t("Sidebar")}
       minWidth={SIDEBAR_WIDTH_MIN}
       maxWidth={SIDEBAR_WIDTH_MAX}
       defaultWidth={SIDEBAR_WIDTH_DEFAULT}
@@ -111,10 +113,11 @@ function Sidebar(props: ColumnProps) {
 }
 
 function Details(props: ColumnProps) {
+  const t = useTranslate();
   const width = useDetailsWidth();
   return (
     <Window.Right
-      aria-label="Details"
+      aria-label={t("Details")}
       minWidth={DETAILS_WIDTH_MIN}
       maxWidth={DETAILS_WIDTH_MAX}
       defaultWidth={DETAILS_WIDTH_DEFAULT}

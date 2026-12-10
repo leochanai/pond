@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { pool } from "@/features/saves/state/pool";
 import type { Save } from "@/features/saves/types";
 import { formatAbsolute } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { notify } from "@/shared/lib/toast";
 import { compactDiff, diffLines } from "../version-diff";
@@ -31,6 +32,7 @@ export function NoteVersionsDialog({
   onClose,
   onRestored,
 }: NoteVersionsDialogProps) {
+  const t = useTranslate();
   const [versions, setVersions] = useState<Array<NoteVersionEntry> | null>(
     null,
   );
@@ -152,19 +154,20 @@ export function NoteVersionsDialog({
         <Dialog.Backdrop />
         <Dialog.Popup>
           <Dialog.Header>
-            <Dialog.Title>Version History</Dialog.Title>
+            <Dialog.Title>{t("Version History")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Content className={styles.content}>
             {error ? (
               <p className={styles.empty}>{error}</p>
             ) : versions === null ? (
               <div className={styles.loading}>
-                <Loader.Root>Loading versions</Loader.Root>
+                <Loader.Root>{t("Loading versions")}</Loader.Root>
               </div>
             ) : versions.length === 0 ? (
               <p className={styles.empty}>
-                No versions yet. Pond keeps the text a Note replaces each time
-                your editing settles, so you can always come back to it.
+                {t(
+                  "No versions yet. Pond keeps the text a Note replaces each time your editing settles, so you can always come back to it.",
+                )}
               </p>
             ) : (
               <div className={styles.columns}>
@@ -192,15 +195,15 @@ export function NoteVersionsDialog({
                 <div className={styles.preview} data-scroll-fade="vertical">
                   {selectedText === undefined ? (
                     <div className={styles.loading}>
-                      <Loader.Root>Loading</Loader.Root>
+                      <Loader.Root>{t("Loading")}</Loader.Root>
                     </div>
                   ) : selectedText === null ? (
                     <p className={styles.empty}>
-                      That version couldn’t be read.
+                      {t("That version couldn’t be read.")}
                     </p>
                   ) : identical ? (
                     <p className={styles.empty}>
-                      This version is what the Note says now.
+                      {t("This version is what the Note says now.")}
                     </p>
                   ) : (
                     <pre className={styles.diff}>
@@ -208,7 +211,7 @@ export function NoteVersionsDialog({
                         line.kind === "gap" ? (
                           <span key={key} className={styles.gap}>
                             {line.count} {line.count === 1 ? "line" : "lines"}{" "}
-                            unchanged
+                            {t("unchanged")}
                           </span>
                         ) : (
                           <span
@@ -245,7 +248,7 @@ export function NoteVersionsDialog({
               loading={busy}
               onClick={() => void restore()}
             >
-              Restore This Version
+              {t("Restore This Version")}
             </Button>
           </Dialog.Footer>
         </Dialog.Popup>

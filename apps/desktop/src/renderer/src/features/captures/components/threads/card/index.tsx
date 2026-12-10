@@ -7,6 +7,7 @@ import { Body } from "@/features/captures/components/tweet/card/body";
 import type { TweetCardData } from "@/features/captures/components/tweet/card/lib/data";
 import { LinkCard } from "@/features/captures/components/tweet/card/link-card";
 import { formatTimestampLine } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 type Scheme = "light" | "dark";
@@ -18,6 +19,7 @@ export function ThreadsCard({
   data: TweetCardData;
   scheme?: Scheme;
 }) {
+  const t = useTranslate();
   const { author, text, media, metrics, quoted, card, publishedAt, isReply } =
     data;
   const timestamp = formatTimestampLine(publishedAt);
@@ -30,7 +32,8 @@ export function ThreadsCard({
 
       {isReply && data.replyingTo && !data.replyTo ? (
         <p className={styles["reply-context"]}>
-          Replying to <span className={styles.entity}>@{data.replyingTo}</span>
+          {t("Replying to")}{" "}
+          <span className={styles.entity}>@{data.replyingTo}</span>
         </p>
       ) : null}
 

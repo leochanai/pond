@@ -3,6 +3,7 @@ import type { ApiTokenScope } from "@pond/schema/api";
 import { Button, Checkbox, Dialog, Field, Input } from "@pond/ui";
 import { useId, useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const SCOPE_DESCRIPTIONS = {
@@ -21,6 +22,7 @@ export function CreateTokenDialog({
   onCreated,
   onClose,
 }: CreateTokenDialogProps) {
+  const t = useTranslate();
   const id = useId();
   const [name, setName] = useState("");
   const [scopes, setScopes] = useState<Array<ApiTokenScope>>(["search"]);
@@ -93,15 +95,15 @@ export function CreateTokenDialog({
           {token ? (
             <>
               <Dialog.Header>
-                <Dialog.Title>Copy Your Token</Dialog.Title>
+                <Dialog.Title>{t("Copy Your Token")}</Dialog.Title>
               </Dialog.Header>
               <Dialog.Content>
                 <Dialog.Description>
-                  Pond won&apos;t show it again. Treat it like a password.
+                  {t("Pond won't show it again. Treat it like a password.")}
                 </Dialog.Description>
                 <Input.Root size="md">
                   <Input.Field
-                    aria-label="Token"
+                    aria-label={t("Token")}
                     value={token}
                     readOnly
                     onFocus={(event) => event.currentTarget.select()}
@@ -115,9 +117,9 @@ export function CreateTokenDialog({
               </Dialog.Content>
               <Dialog.Footer>
                 <Button variant="secondary" onClick={() => void copy(token)}>
-                  {copied ? "Copied" : "Copy Token"}
+                  {copied ? t("Copied") : t("Copy Token")}
                 </Button>
-                <Button onClick={onClose}>Done</Button>
+                <Button onClick={onClose}>{t("Done")}</Button>
               </Dialog.Footer>
             </>
           ) : (
@@ -129,25 +131,25 @@ export function CreateTokenDialog({
               }}
             >
               <Dialog.Header>
-                <Dialog.Title>New Token</Dialog.Title>
+                <Dialog.Title>{t("New Token")}</Dialog.Title>
               </Dialog.Header>
               <Dialog.Content className={styles.content}>
                 <Field.Root invalid={(invalid.name && !trimmed) || undefined}>
-                  <Field.Label>Name</Field.Label>
+                  <Field.Label>{t("Name")}</Field.Label>
                   <Input.Root size="md">
                     <Field.Control
                       ref={nameField}
                       render={<Input.Field />}
                       value={name}
                       onValueChange={setName}
-                      placeholder="Alfred workflow"
+                      placeholder={t("Alfred workflow")}
                       maxLength={80}
                       disabled={busy}
                       autoFocus
                     />
                   </Input.Root>
                   {invalid.name && !trimmed ? (
-                    <Field.Error match>Name the token.</Field.Error>
+                    <Field.Error match>{t("Name the token.")}</Field.Error>
                   ) : null}
                 </Field.Root>
                 <fieldset
@@ -160,7 +162,7 @@ export function CreateTokenDialog({
                       : undefined
                   }
                 >
-                  <legend className={styles.legend}>Access</legend>
+                  <legend className={styles.legend}>{t("Access")}</legend>
                   {API_TOKEN_SCOPES.map((scope) => (
                     <label
                       key={scope}
@@ -192,7 +194,7 @@ export function CreateTokenDialog({
                       role="alert"
                       className={styles.error}
                     >
-                      Choose at least one access level.
+                      {t("Choose at least one access level.")}
                     </p>
                   ) : null}
                 </fieldset>
@@ -205,7 +207,7 @@ export function CreateTokenDialog({
               <Dialog.Footer>
                 <Dialog.Cancel disabled={busy} />
                 <Dialog.Confirm type="submit" loading={busy}>
-                  Create
+                  {t("Create")}
                 </Dialog.Confirm>
               </Dialog.Footer>
             </form>

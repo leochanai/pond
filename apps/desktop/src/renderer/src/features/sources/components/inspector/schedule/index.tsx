@@ -8,6 +8,7 @@ import {
   intervalLabel,
 } from "@/features/sources/lib/fetch-prefs";
 import type { SourceFetchPrefs } from "@/features/sources/lib/fetch-prefs";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
@@ -30,6 +31,7 @@ export function SourceSchedule({
   onChanged: () => void;
   actions: ReactNode;
 }) {
+  const t = useTranslate();
   const [prefs] = usePrefs("sync");
   const schedule = prefs.cron;
   const [draft, setDraft] = useState<ScheduleDraft>({
@@ -68,7 +70,7 @@ export function SourceSchedule({
       <Settings.List>
         <Settings.Item disabled={off}>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Automatic Fetching</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Automatic Fetching")}</Settings.ItemTitle>
             <Settings.ItemDescription>
               {off
                 ? "Automatic fetching is off for every source in Settings."
@@ -77,7 +79,7 @@ export function SourceSchedule({
           </Settings.ItemDetails>
           <Settings.ItemControl>
             <Switch.Root
-              aria-label="Automatic Fetching"
+              aria-label={t("Automatic Fetching")}
               checked={!off && !draft.paused}
               disabled={off}
               onCheckedChange={(checked) =>
@@ -88,9 +90,9 @@ export function SourceSchedule({
         </Settings.Item>
         <Settings.Item disabled={off || draft.paused}>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Fetch Interval</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Fetch Interval")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Default follows your schedule in Settings.
+              {t("Default follows your schedule in Settings.")}
             </Settings.ItemDescription>
           </Settings.ItemDetails>
           <Settings.ItemControl>
@@ -105,7 +107,7 @@ export function SourceSchedule({
                 });
               }}
             >
-              <Select.Trigger aria-label="Fetch Interval">
+              <Select.Trigger aria-label={t("Fetch Interval")}>
                 <Select.Value>
                   {(selected: string) =>
                     items.find((item) => item.value === selected)?.label ??
@@ -125,7 +127,7 @@ export function SourceSchedule({
         </Settings.Item>
         <Settings.Item>
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Schedule in Settings</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Schedule in Settings")}</Settings.ItemTitle>
             <Settings.ItemDescription>
               {describeSyncSchedule(schedule)}
             </Settings.ItemDescription>
@@ -134,16 +136,16 @@ export function SourceSchedule({
             <Button
               size="sm"
               variant="secondary"
-              aria-label="Open Schedule Settings"
+              aria-label={t("Open Schedule Settings")}
               onClick={() => openSettings("schedule")}
             >
-              Open
+              {t("Open")}
             </Button>
           </Settings.ItemControl>
         </Settings.Item>
       </Settings.List>
       <Settings.Section>
-        <Settings.SectionTitle>Fetch Now</Settings.SectionTitle>
+        <Settings.SectionTitle>{t("Fetch Now")}</Settings.SectionTitle>
         {actions}
       </Settings.Section>
     </>

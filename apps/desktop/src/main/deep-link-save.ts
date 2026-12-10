@@ -1,5 +1,6 @@
 import { Notification } from "electron";
 import log from "electron-log/main.js";
+import { tMain } from "./lib/i18n";
 
 export interface SaveLink {
   url: string;
@@ -67,10 +68,10 @@ export function createSaveLinkHandler(deps: SaveLinkDeps) {
       const { id } = await deps.enqueue(link.url, { trigger: TRIGGER });
       if (link.tags.length > 0) await deps.addTags([id], link.tags, TRIGGER);
       if (link.folderId) await deps.addToFolder(link.folderId, [id]);
-      deps.notify("Saved to Pond", host);
+      deps.notify(tMain("Saved to Pond"), host);
     } catch (error) {
       log.warn("[pond deep-link] save failed", link.url, error);
-      deps.notify("Pond can't save that link", host);
+      deps.notify(tMain("Pond can't save that link"), host);
     }
   };
 }

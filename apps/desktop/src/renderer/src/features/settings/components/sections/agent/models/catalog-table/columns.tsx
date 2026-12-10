@@ -1,6 +1,7 @@
 import { Button, Checkbox } from "@pond/ui";
 import type { TableColumn } from "@pond/ui/data-table";
 import type { AssistantProvider } from "@shared/assistant";
+import { translateNow } from "@/shared/lib/i18n";
 import type { CatalogModel } from "../types";
 import {
   compactTokens,
@@ -60,8 +61,8 @@ export function modelColumns({
     {
       id: "input",
       header: (
-        <Hint label="Price per million input tokens.">
-          <span>Input</span>
+        <Hint label={translateNow("Price per million input tokens.")}>
+          <span>{translateNow("Input")}</span>
         </Hint>
       ),
       sortLabel: "Input",
@@ -78,7 +79,7 @@ export function modelColumns({
       id: "output",
       header: (
         <Hint label="Price per million output tokens.">
-          <span>Output</span>
+          <span>{translateNow("Output")}</span>
         </Hint>
       ),
       sortLabel: "Output",
@@ -95,7 +96,7 @@ export function modelColumns({
       id: "context",
       header: (
         <Hint label="Context window in tokens.">
-          <span>Context</span>
+          <span>{translateNow("Context")}</span>
         </Hint>
       ),
       sortLabel: "Context",

@@ -3,6 +3,7 @@ import type { ApiTokenInfo } from "@pond/schema/api";
 import { Button, Dialog, Settings } from "@pond/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { THIS_DEVICE } from "@/shared/lib/platform";
 import { relativeTimeFromMs } from "@/shared/lib/relative-time";
 import { CreateTokenDialog } from "./create-dialog";
@@ -10,6 +11,7 @@ import { CreateTokenDialog } from "./create-dialog";
 const TOKENS_KEY = ["api-tokens"];
 
 export function LocalApiSection() {
+  const t = useTranslate();
   const client = useQueryClient();
   const [creating, setCreating] = useState(false);
   const tokens = useQuery({
@@ -22,23 +24,23 @@ export function LocalApiSection() {
     <Settings.Page>
       <Settings.Header>
         <Settings.HeaderText>
-          <Settings.Title>Local API</Settings.Title>
+          <Settings.Title>{t("Local API")}</Settings.Title>
           <Settings.Description>
-            Let scripts and apps on {THIS_DEVICE} use this library over HTTP
-            while Pond is open.
+            {t("Let scripts and apps on")} {THIS_DEVICE}{" "}
+            {t("use this library over HTTP while Pond is open.")}
           </Settings.Description>
         </Settings.HeaderText>
       </Settings.Header>
       <Settings.Section>
         <Settings.SectionDetails>
-          <Settings.SectionTitle>Tokens</Settings.SectionTitle>
+          <Settings.SectionTitle>{t("Tokens")}</Settings.SectionTitle>
           <Settings.SectionAction>
             <Button
               size="sm"
               variant="secondary"
               onClick={() => setCreating(true)}
             >
-              New Token
+              {t("New Token")}
             </Button>
           </Settings.SectionAction>
         </Settings.SectionDetails>
@@ -54,7 +56,9 @@ export function LocalApiSection() {
                   {tokens.isPending ? "Loading tokens" : "No tokens"}
                 </Settings.ItemTitle>
                 <Settings.ItemDescription>
-                  Give each tool its own token so you can revoke it alone.
+                  {t(
+                    "Give each tool its own token so you can revoke it alone.",
+                  )}
                 </Settings.ItemDescription>
               </Settings.ItemDetails>
             </Settings.Item>
@@ -78,6 +82,7 @@ function TokenRow({
   token: ApiTokenInfo;
   onRevoked: () => Promise<void>;
 }) {
+  const t = useTranslate();
   const access = token.scopes
     .map((scope) => API_TOKEN_SCOPE_LABELS[scope])
     .join(", ");
@@ -112,7 +117,7 @@ function TokenRow({
             })
           }
         >
-          Revoke
+          {t("Revoke")}
         </Button>
       </Settings.ItemControl>
     </Settings.Item>

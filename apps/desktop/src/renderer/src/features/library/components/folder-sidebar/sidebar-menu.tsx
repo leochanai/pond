@@ -29,6 +29,7 @@ import {
   SpecContextMenu,
   SpecMoreMenu,
 } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import { shortcutGlyphs } from "@/shared/lib/shortcuts";
 import { usePrefs } from "@/shared/state/prefs";
 
@@ -143,12 +144,13 @@ export function SidebarMenu({ children }: { children: ReactElement }) {
 
 /** The ⋯ button puts Library maintenance and the sidebar menu in reach without a right-click. */
 export function LibraryHeader() {
+  const t = useTranslate();
   const { buildItems, dialog } = useSidebarMenu();
 
   return (
     <>
       <Sidebar.GroupHeader>
-        <Sidebar.GroupLabel>Library</Sidebar.GroupLabel>
+        <Sidebar.GroupLabel>{t("Library")}</Sidebar.GroupLabel>
         <SpecMoreMenu
           label="More Library Actions"
           buildItems={() => [

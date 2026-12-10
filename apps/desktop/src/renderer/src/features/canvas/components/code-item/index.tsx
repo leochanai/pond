@@ -3,6 +3,7 @@ import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
 import { clsx as cn } from "clsx";
 import { useEffect, useRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { CodeNode } from "../../lib/document";
 import { useHighlight } from "../../lib/highlight";
 import { languageLabel } from "../../lib/text-style";
@@ -19,6 +20,7 @@ export function CodeItem({
   selected,
   draggable,
 }: NodeProps<CodeNode>) {
+  const t = useTranslate();
   const board = useBoard();
   const editing = board.editingId === id;
   const field = useRef<HTMLTextAreaElement>(null);
@@ -54,8 +56,8 @@ export function CodeItem({
             appearance="bare"
             rows={2}
             className={cn(styles.source, "nodrag", "nowheel", "nopan")}
-            aria-label="Code"
-            placeholder="Write code"
+            aria-label={t("Code")}
+            placeholder={t("Write code")}
             value={data.text}
             spellCheck={false}
             onChange={(event) => board.setText(id, event.currentTarget.value)}

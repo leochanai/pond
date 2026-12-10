@@ -12,6 +12,7 @@ import { OriginalFileActions } from "@/features/saves/components/viewers/origina
 import { ViewerSaveNav } from "@/features/saves/components/viewers/viewer-save-nav";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
 import type { Save, SaveFile } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import styles from "./styles.module.css";
 
@@ -27,6 +28,7 @@ export function TextFileViewer({
   url: string;
   active?: boolean;
 }) {
+  const t = useTranslate();
   const [text, setText] = useState("");
   const [encoding, setEncoding] = useState<TextEncoding>("utf8");
   const source = `${file.path}\n${url}`;
@@ -142,7 +144,7 @@ export function TextFileViewer({
       <div className={styles.scroll} data-scroll-fade="vertical">
         {failed ? (
           <p className={styles.status}>
-            Pond couldn&apos;t read this text file.
+            {t("Pond couldn't read this text file.")}
           </p>
         ) : (
           <pre>{text}</pre>

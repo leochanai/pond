@@ -11,6 +11,7 @@ import type {
 } from "../../../../shared/fish-mcp-contracts";
 import { userError } from "../../../../shared/user-error";
 import { deleteSecret, getSecret, setSecret } from "../../../keychain";
+import { tMain } from "../../../lib/i18n";
 import { renameWithRetry } from "../../../lib/rename-retry";
 
 interface Keychain {
@@ -110,7 +111,7 @@ export function createFishMcpStore(
     return serial(async () => {
       const servers = await list();
       const server = servers.find((s) => s.id === id);
-      if (!server) throw userError("That server no longer exists.");
+      if (!server) throw userError(tMain("That server no longer exists."));
       const updated = {
         ...server,
         toolAccess: { ...server.toolAccess, [tool]: access },

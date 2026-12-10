@@ -9,6 +9,7 @@ import {
   useSplitAllRunning,
 } from "@/features/saves/split-all";
 import { useDownloadSettings } from "@/features/settings/components/sections/downloads";
+import { useTranslate } from "@/shared/lib/i18n";
 
 function split() {
   Dialog.confirm({
@@ -23,6 +24,7 @@ function split() {
 }
 
 export function SplitExistingSaves() {
+  const t = useTranslate();
   const running = useSplitAllRunning();
   const minMedia = useDownloadSettings().data?.imageDownload.splitMinMedia;
   const { data, refetch } = useQuery({
@@ -44,7 +46,7 @@ export function SplitExistingSaves() {
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Split Existing Saves</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Split Existing Saves")}</Settings.ItemTitle>
         <Settings.ItemDescription>
           {data ? splittableDescription(count) : null}
         </Settings.ItemDescription>

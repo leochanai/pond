@@ -11,6 +11,7 @@ import { Menu } from "@pond/ui";
 import { useState } from "react";
 import { FIELD_ICONS } from "@/features/search/query";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { choiceIsSearchable } from "../layout";
 import type { FilterOption } from "../options";
 import { isChoiceSelected } from "../selection";
@@ -77,6 +78,7 @@ export function ChoiceFilter({
   search: string;
   onChange: (rows: Array<Predicate>) => void;
 }) {
+  const t = useTranslate();
   const [expanded, setExpanded] = useState(false);
   const meta = FIELD_META[field];
   const { counts, empty } = useChoiceCounts(field);
@@ -156,7 +158,10 @@ export function ChoiceFilter({
   return (
     <>
       {choiceIsSearchable(field, options.length) ? (
-        <Menu.Input aria-label={`Filter ${meta.label}`} placeholder="Search…" />
+        <Menu.Input
+          aria-label={`Filter ${meta.label}`}
+          placeholder={t("Search…")}
+        />
       ) : null}
       <Menu.FilterList className={styles.list}>
         {showEmpty ? (

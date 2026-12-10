@@ -36,6 +36,7 @@ import {
 } from "@/features/downloads/state/downloads-filters";
 import { useSaves } from "@/features/saves/pool";
 import { SpecMoreMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 
 const STATUS_ICONS = {
   active: <IconMediaPlay />,
@@ -82,6 +83,7 @@ function Row({
 }
 
 export function DownloadsSidebar() {
+  const t = useTranslate();
   const saves = useSaves();
   const { statuses } = useDownloadsFilters();
   const pause = usePipelinePause();
@@ -98,25 +100,25 @@ export function DownloadsSidebar() {
   function moreItems(): Array<MenuItemSpec> {
     return [
       {
-        label: "Download Video or Audio",
+        label: t("Download Video or Audio"),
         icon: <IconArchiveDownload />,
         onClick: () => downloadDialog.open(),
       },
       { type: "separator" },
       {
-        label: "Retry Failed",
+        label: t("Retry Failed"),
         icon: <IconRefresh />,
         disabled: !live.some(canRetryDownload),
         onClick: () => void retryDownloadRows(live),
       },
       {
-        label: pause.paused ? "Resume Queue" : "Pause Queue",
+        label: pause.paused ? t("Resume Queue") : t("Pause Queue"),
         icon: pause.paused ? <IconMediaPlay /> : <IconMediaPause />,
         disabled: !pause.ready || pause.pending,
         onClick: pause.toggle,
       },
       {
-        label: "Clear Unfinished",
+        label: t("Clear Unfinished"),
         icon: <IconBroom />,
         disabled: !live.some(canTrashDownload),
         onClick: () => void clearUnfinishedDownloads(),
@@ -132,12 +134,12 @@ export function DownloadsSidebar() {
   return (
     <Sidebar.Group>
       <Sidebar.GroupHeader>
-        <Sidebar.GroupLabel>Downloads</Sidebar.GroupLabel>
+        <Sidebar.GroupLabel>{t("Downloads")}</Sidebar.GroupLabel>
         <SpecMoreMenu label="More Download Actions" buildItems={moreItems} />
       </Sidebar.GroupHeader>
-      <Sidebar.GroupContent aria-label="Status">
+      <Sidebar.GroupContent aria-label={t("Status")}>
         <Row
-          label="Unfinished"
+          label={t("Unfinished")}
           icon={<IconWindowDownload />}
           count={unfinishedCount}
           active={sameStatuses(statuses, unfinished)}
@@ -146,7 +148,7 @@ export function DownloadsSidebar() {
         {STATUS_FILTER_OPTIONS.map((option) => (
           <Row
             key={option.id}
-            label={option.label}
+            label={t(option.label)}
             icon={STATUS_ICONS[option.id]}
             count={
               option.id === "complete"

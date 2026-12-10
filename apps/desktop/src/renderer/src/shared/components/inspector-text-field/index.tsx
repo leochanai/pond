@@ -4,6 +4,7 @@ import { clsx as cn } from "clsx";
 import type { CSSProperties, ReactNode } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 interface ClampStyle extends CSSProperties {
@@ -57,6 +58,7 @@ export function InspectorTextField({
   inputRef?: React.Ref<HTMLInputElement>;
   commit: (value: string) => Promise<void>;
 }) {
+  const t = useTranslate();
   const [, update] = useState(0);
   const cancelled = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -181,7 +183,7 @@ export function InspectorTextField({
           variant="ghost"
           onClick={() => setExpanded(true)}
         >
-          Read More
+          {t("Read More")}
           <IconChevronDown size={12} />
         </Button>
       ) : null}
@@ -189,7 +191,7 @@ export function InspectorTextField({
         <div role="alert" className={styles.error}>
           {draft.error}
           <Button size="sm" variant="ghost" onClick={() => void save()}>
-            Try Again
+            {t("Try Again")}
           </Button>
         </div>
       ) : null}

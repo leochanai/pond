@@ -3,6 +3,7 @@ import type { XYPosition } from "@xyflow/react";
 import { useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   boardBounds,
   fitFrame,
@@ -39,6 +40,7 @@ function pointIn(event: PointerEvent<SVGSVGElement>): XYPosition {
 }
 
 export function Minimap({ items, shown }: MinimapProps) {
+  const t = useTranslate();
   const flow = useReactFlow();
   const viewport = useViewport();
   const width = useStore((state) => state.width);
@@ -70,7 +72,7 @@ export function Minimap({ items, shown }: MinimapProps) {
         height={MAP.height}
         viewBox={`0 0 ${MAP.width} ${MAP.height}`}
         role="img"
-        aria-label="Minimap"
+        aria-label={t("Minimap")}
         data-dragging={held ? "" : undefined}
         onPointerDown={(event) => {
           if (event.button !== 0 || !width || !height) return;

@@ -4,6 +4,7 @@ import { FISH_SCOPE_CAP } from "@shared/fish-contracts";
 import { useId } from "react";
 import type { ReactNode } from "react";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export interface ScopeItem {
@@ -21,6 +22,7 @@ interface FieldProps {
 }
 
 function Field({ noun, value, items, onChange }: FieldProps) {
+  const t = useTranslate();
   const id = useId();
   const plural = `${noun}s`;
   const byValue = new Map(items.map((item) => [item.value, item]));
@@ -72,7 +74,9 @@ function Field({ noun, value, items, onChange }: FieldProps) {
         </div>
       ) : (
         <Empty.Root size="inline" variant="dashed">
-          <Empty.Description>No {plural} Selected</Empty.Description>
+          <Empty.Description>
+            {t("No")} {plural} {t("Selected")}
+          </Empty.Description>
         </Empty.Root>
       )}
     </section>
@@ -94,6 +98,7 @@ function Picker({
   value: Array<string>;
   onToggle: (value: string) => void;
 }) {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const plural = `${noun}s`;
   const needle = query.trim().toLowerCase();
@@ -128,7 +133,7 @@ function Picker({
             <Chip.Popup className={styles.popup} aria-label={plural}>
               <Menu.Input
                 aria-label={`Search ${plural}`}
-                placeholder="Search…"
+                placeholder={t("Search…")}
               />
               <Menu.FilterList className={styles.menu}>
                 {matches.map((item) => (

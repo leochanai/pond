@@ -25,6 +25,7 @@ import {
   SORTABLE_DROP_ANIMATION,
 } from "@/shared/lib/dnd-kit";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import { useOrganizationTree } from "../../../hooks/use-organization-tree";
 import { useSidebarCounts } from "../../../hooks/use-sidebar-counts";
@@ -87,6 +88,7 @@ function folderGroupMenuItems(
 }
 
 export function FolderTree({ destination, folderRows }: FolderTreeProps) {
+  const t = useTranslate();
   const editingFolderId = useEditingFolderId();
   const [foldersOpen, setFoldersOpen] = useState(true);
   const [folderViews] = usePrefs("folderViews");
@@ -288,7 +290,7 @@ export function FolderTree({ destination, folderRows }: FolderTreeProps) {
           >
             <Sidebar.GroupHeader>
               <Sidebar.CollapsibleGroupLabel>
-                Folders
+                {t("Folders")}
               </Sidebar.CollapsibleGroupLabel>
               {organization.selected.length > 1 ? (
                 <Sidebar.Count aria-live="polite">
@@ -299,7 +301,7 @@ export function FolderTree({ destination, folderRows }: FolderTreeProps) {
                 icon
                 size="sm"
                 variant="ghost"
-                aria-label="New Folder"
+                aria-label={t("New Folder")}
                 disabled={creatingFolder}
                 onClick={() => void createFolder()}
               >
@@ -325,7 +327,7 @@ export function FolderTree({ destination, folderRows }: FolderTreeProps) {
               <Sidebar.CollapsibleGroupContent
                 ref={treeRoot}
                 role="tree"
-                aria-label="Folders"
+                aria-label={t("Folders")}
                 aria-multiselectable
                 inert={!foldersOpen}
                 aria-hidden={!foldersOpen}
@@ -447,7 +449,7 @@ export function FolderTree({ destination, folderRows }: FolderTreeProps) {
                 <Sidebar.Icon>
                   <IconPlus />
                 </Sidebar.Icon>
-                <Sidebar.ItemLabel>New Folder</Sidebar.ItemLabel>
+                <Sidebar.ItemLabel>{t("New Folder")}</Sidebar.ItemLabel>
               </Sidebar.Item>
             ) : null}
             <FolderRootDrop

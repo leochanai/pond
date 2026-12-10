@@ -2,6 +2,7 @@ import { nativeTheme, Tray } from "electron";
 import log from "electron-log/main.js";
 import type { MenuActionId } from "../shared/constants";
 import { pipelineSnapshot } from "./core/pipeline/reconciler";
+import { subscribePrefs } from "./core/prefs";
 import { createTrayController } from "./tray-controller";
 import type { TraySurface } from "./tray-controller";
 import { loadTrayIcon } from "./tray-icon";
@@ -39,6 +40,14 @@ export function ensureTray(opts: TrayOptions): Promise<void> {
 export function queueTrayRefresh(): void {
   controller.queueRefresh();
 }
+
+let seenLocale: string | undefined;
+/** The tray menu is built in one language, so a language change rebuilds it. */
+subscribePrefs((prefs) => {
+  if (prefs.preferences.locale === seenLocale) return;
+  seenLocale = prefs.preferences.locale;
+  queueTrayRefresh();
+});
 
 function createTray(opts: TrayOptions): TraySurface<TrayContents> {
   let tray: Tray;

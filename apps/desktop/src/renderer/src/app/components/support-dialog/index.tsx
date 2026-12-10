@@ -1,5 +1,6 @@
 import { IconCircleCheck } from "@pond/icons";
 import { Button, Dialog } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import { supportDialog, useSupportDialogOpen } from "@/shared/state/support";
 import { SupportVisual } from "./visual";
 import styles from "./styles.module.css";
@@ -20,6 +21,7 @@ function visit(url: string) {
 }
 
 export function SupportDialog() {
+  const t = useTranslate();
   const open = useSupportDialogOpen();
 
   return (
@@ -38,16 +40,16 @@ export function SupportDialog() {
               <SupportVisual />
               <div className={styles.copy}>
                 <Dialog.Title className={styles.title}>
-                  Help Pond Keep Growing
+                  {t("Help Pond Keep Growing")}
                 </Dialog.Title>
                 <Dialog.Description className={styles.description}>
-                  Pond is made by one person.
+                  {t("Pond is made by one person.")}
                   <br />
-                  If it helps you, a coffee funds its development.
+                  {t("If it helps you, a coffee funds its development.")}
                 </Dialog.Description>
               </div>
               <div className={styles.details}>
-                <p className={styles.heading}>Pond Stays</p>
+                <p className={styles.heading}>{t("Pond Stays")}</p>
                 <ul className={styles.checklist}>
                   {PROMISES.map((promise) => (
                     <li key={promise}>
@@ -58,10 +60,11 @@ export function SupportDialog() {
                 </ul>
               </div>
               <div className={styles.spread}>
-                <p className={styles.heading}>Other Ways to Help</p>
+                <p className={styles.heading}>{t("Other Ways to Help")}</p>
                 <p className={styles.text}>
-                  Money is never expected. A star on GitHub or a follow on X
-                  helps more people find Pond.
+                  {t(
+                    "Money is never expected. A star on GitHub or a follow on X helps more people find Pond.",
+                  )}
                 </p>
                 <div className={styles.links}>
                   <Button
@@ -69,23 +72,23 @@ export function SupportDialog() {
                     size="sm"
                     onClick={() => visit(GITHUB)}
                   >
-                    Star on GitHub
+                    {t("Star on GitHub")}
                   </Button>
                   <Button
                     variant="secondary"
                     size="sm"
                     onClick={() => visit(X)}
                   >
-                    Follow on X
+                    {t("Follow on X")}
                   </Button>
                 </div>
               </div>
             </div>
           </Dialog.Content>
           <Dialog.Footer layout="fill">
-            <Dialog.Cancel>Not Now</Dialog.Cancel>
+            <Dialog.Cancel>{t("Not Now")}</Dialog.Cancel>
             <Dialog.Confirm onClick={() => visit(BUY_ME_A_COFFEE)}>
-              Buy Me a Coffee
+              {t("Buy Me a Coffee")}
             </Dialog.Confirm>
           </Dialog.Footer>
         </Dialog.Popup>

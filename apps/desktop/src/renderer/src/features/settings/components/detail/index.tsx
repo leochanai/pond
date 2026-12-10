@@ -6,6 +6,7 @@ import {
   isBespokeSection,
   sectionForPath,
 } from "@/features/settings/lib/registry";
+import { useTranslateNode } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 function useScrollToHashField(hash: string | null) {
@@ -48,6 +49,7 @@ export function SettingsDetail({
   hash?: string | null;
 }) {
   useScrollToHashField(hash);
+  const tn = useTranslateNode();
   const def = sectionForPath(section);
   if (!def) return null;
 
@@ -62,10 +64,10 @@ export function SettingsDetail({
             {def.config.title ? (
               <Settings.Header>
                 <Settings.HeaderText>
-                  <Settings.Title>{def.config.title}</Settings.Title>
+                  <Settings.Title>{tn(def.config.title)}</Settings.Title>
                   {def.config.description ? (
                     <Settings.Description>
-                      {def.config.description}
+                      {tn(def.config.description)}
                     </Settings.Description>
                   ) : null}
                 </Settings.HeaderText>

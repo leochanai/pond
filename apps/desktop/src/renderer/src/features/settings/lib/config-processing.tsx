@@ -4,8 +4,10 @@ import { z } from "zod";
 import { ProcessingStatus } from "@/features/settings/components/sections/processing";
 import { defineSection } from "@/features/settings/lib/engine-types";
 import type { Binding } from "@/features/settings/lib/engine-types";
+import { useTranslate } from "@/shared/lib/i18n";
 
 function MediaModelIdControl({ binding }: { binding: Binding }) {
+  const t = useTranslate();
   const titleId = useId();
   const descriptionId = useId();
   const modelId = z
@@ -21,9 +23,9 @@ function MediaModelIdControl({ binding }: { binding: Binding }) {
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle id={titleId}>Local Model</Settings.ItemTitle>
+        <Settings.ItemTitle id={titleId}>{t("Local Model")}</Settings.ItemTitle>
         <Settings.ItemDescription id={descriptionId}>
-          Paste the model name as Ollama or LM Studio lists it.
+          {t("Paste the model name as Ollama or LM Studio lists it.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>

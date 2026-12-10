@@ -4,6 +4,7 @@ import { OriginalFileActions } from "@/features/saves/components/viewers/origina
 import { ViewerSaveNav } from "@/features/saves/components/viewers/viewer-save-nav";
 import { useReportMediaReady } from "@/features/saves/hooks/use-media-ready";
 import type { Save, SaveFile } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export type ViewerFallbackReason = "decode" | "preview";
@@ -23,6 +24,7 @@ export function ViewerFallback({
   reason,
   active = true,
 }: ViewerFallbackProps) {
+  const t = useTranslate();
   useReportMediaReady(true);
   const detail =
     reason === "preview"
@@ -32,7 +34,7 @@ export function ViewerFallback({
   return (
     <div className={styles.root} data-viewer-fallback>
       <div className={styles.card} role="status" aria-live="polite">
-        <h2>This preview could not be rendered.</h2>
+        <h2>{t("This preview could not be rendered.")}</h2>
         <p>{detail}</p>
         <p className={styles.path}>{file.path}</p>
       </div>

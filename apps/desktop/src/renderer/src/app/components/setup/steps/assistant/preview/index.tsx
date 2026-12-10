@@ -1,6 +1,7 @@
 import { IconXmark } from "@pond/icons";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Composer } from "./composer";
 import { Review } from "./review";
 import {
@@ -55,6 +56,7 @@ function useTyped(text: string, active: boolean): string {
 }
 
 export function AssistantPreview() {
+  const t = useTranslate();
   const phase = useTimeline();
   const at = PHASES.indexOf(phase);
   const typed = useTyped(ASK, phase === "typing");
@@ -67,7 +69,7 @@ export function AssistantPreview() {
   return (
     <div className={styles.preview} aria-hidden>
       <div className={styles.header}>
-        Beach Photos
+        {t("Beach Photos")}
         <IconXmark size={12} />
       </div>
       <motion.div

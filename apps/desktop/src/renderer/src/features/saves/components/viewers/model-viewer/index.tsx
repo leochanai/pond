@@ -22,6 +22,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { ViewerHud } from "@/features/saves/components/viewers/hud";
 import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/chrome";
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
+import { useTranslate } from "@/shared/lib/i18n";
 import { bindCameraKeys } from "./camera-keyboard";
 import { loadModel } from "./load-model";
 import styles from "./styles.module.css";
@@ -41,6 +42,7 @@ export function ModelViewer({
   toolbarStart,
   toolbarActions,
 }: ModelViewerProps) {
+  const t = useTranslate();
   const rootRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<(() => void) | null>(null);
   const gridRef = useRef<GridHelper | null>(null);
@@ -176,7 +178,7 @@ export function ModelViewer({
       <div ref={rootRef} className={styles.canvas} />
       {loading ? (
         <div className={styles.status} role="status">
-          Loading 3D model
+          {t("Loading 3D model")}
         </div>
       ) : null}
       <ChromePortal slot="top">

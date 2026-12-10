@@ -15,6 +15,7 @@ import {
 import type { ViewerNav, ViewerPosition } from "@/features/saves";
 import { pickPrimaryFile } from "@/features/saves/media";
 import { useSave } from "@/features/saves/pool";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openExplore } from "@/shared/lib/open-explore";
 import { RediscoverFiling } from "./filing";
 import styles from "./styles.module.css";
@@ -26,6 +27,7 @@ function openFull(id: string): void {
 
 /** One older Save at a time. The popup keeps its size, so Show Another stays under the pointer. */
 export function RediscoverDialog() {
+  const t = useTranslate();
   const { open, saveId } = useRediscover();
   const save = useSave(saveId);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +55,7 @@ export function RediscoverDialog() {
         <Dialog.Popup
           className={styles.popup}
           initialFocus={nextRef}
-          aria-label="Rediscover"
+          aria-label={t("Rediscover")}
           onKeyDown={(event) => {
             /** Base UI stops arrow keys at the popup, so they'd never reach the viewer. */
             if (!controlKeepsKey(event.nativeEvent)) {
@@ -75,14 +77,14 @@ export function RediscoverDialog() {
               variant="secondary"
               onClick={() => void rediscover.show()}
             >
-              Show Another
+              {t("Show Another")}
             </Button>
             <Button
               size="sm"
               variant="ghost"
               onClick={() => rediscover.openRelated(save.id)}
             >
-              Related
+              {t("Related")}
             </Button>
             <Button
               size="sm"
@@ -92,7 +94,7 @@ export function RediscoverDialog() {
                 openExplore(undefined, { saveId: save.id });
               }}
             >
-              Show in Explore
+              {t("Show in Explore")}
             </Button>
           </PreviewBar.Bar>
           <div key={save.id} className={styles.viewer}>

@@ -12,6 +12,7 @@ import {
   renameRecentLibrary,
 } from "./core/recent-libraries";
 import { recentLibrariesFile } from "./ipc/queries/library-location-paths";
+import { tMain } from "./lib/i18n";
 import {
   LIBRARY_METADATA_RECOVERY,
   LibraryMetadataError,
@@ -32,24 +33,26 @@ function metadataProblem(error: LibraryMetadataError): OpenProblem {
   return { message: error.summary, detail: LIBRARY_METADATA_RECOVERY };
 }
 
-const UNUSABLE_LIBRARY: OpenProblem = {
-  message: "Couldn't open that Library.",
-  detail: "Choose another Library.",
-};
+function unusableLibrary(): OpenProblem {
+  return {
+    message: tMain("Couldn't open that Library."),
+    detail: tMain("Choose another Library."),
+  };
+}
 
 function checkLibrary(path: string): OpenProblem | null {
   try {
     if (readLibraryId(path) === null) {
-      return UNUSABLE_LIBRARY;
+      return unusableLibrary();
     }
   } catch (error) {
     if (error instanceof LibraryMetadataError) {
       return metadataProblem(error);
     }
     log.warn("[pond library-recovery] Library check failed", error);
-    return UNUSABLE_LIBRARY;
+    return unusableLibrary();
   }
-  return checkPointerSafety(path).ok ? null : UNUSABLE_LIBRARY;
+  return checkPointerSafety(path).ok ? null : unusableLibrary();
 }
 
 function displayPath(path: string): string {
@@ -160,7 +163,7 @@ export async function recoverUnreadableLibrary(
   for (;;) {
     const { response } = await dialog.showMessageBox({
       type: "error",
-      title: "Library can't be opened",
+      title: tMain("Library can't be opened"),
       message: problem.message,
       detail: problem.detail,
       buttons: ["Choose Another Library", "Quit"],
@@ -172,8 +175,8 @@ export async function recoverUnreadableLibrary(
       return;
     }
     const picked = await dialog.showOpenDialog({
-      title: "Open an Existing Pond",
-      buttonLabel: "Open",
+      title: tMain("Open an Existing Pond"),
+      buttonLabel: tMain("Open"),
       properties: ["openFile", "openDirectory"],
     });
     const path = picked.filePaths[0];

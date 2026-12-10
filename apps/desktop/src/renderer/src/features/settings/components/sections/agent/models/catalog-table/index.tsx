@@ -3,6 +3,7 @@ import { Accordion, Button, Input, Settings } from "@pond/ui";
 import { DataTable } from "@pond/ui/data-table";
 import type { AssistantProvider } from "@shared/assistant";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { ProviderLogo } from "../../icons";
 import type { CatalogModel, VisibleModelIds } from "../types";
@@ -21,6 +22,7 @@ export function ModelCatalogTable({
   onSave: (visibleModelIds: VisibleModelIds) => Promise<void>;
   onOpenProviders?: () => void;
 }) {
+  const t = useTranslate();
   const [search, setSearch] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -97,8 +99,8 @@ export function ModelCatalogTable({
       <div className={styles.toolbar}>
         <Input.Root size="sm">
           <Input.Field
-            aria-label="Search models"
-            placeholder="Search…"
+            aria-label={t("Search models")}
+            placeholder={t("Search…")}
             value={search}
             onValueChange={(value) => {
               setSearch(value);
@@ -114,7 +116,7 @@ export function ModelCatalogTable({
           }
           onClick={() => void save(allVisible())}
         >
-          Show All
+          {t("Show All")}
         </Button>
         <Button
           size="xs"
@@ -122,7 +124,7 @@ export function ModelCatalogTable({
           disabled={pending || !shownCount}
           onClick={() => void save(noneVisible())}
         >
-          Hide All
+          {t("Hide All")}
         </Button>
       </div>
       <Accordion.Root
@@ -162,9 +164,9 @@ export function ModelCatalogTable({
                   className={styles.connection}
                   id={`connection-${provider}`}
                 >
-                  <p>Check the provider connection to select models.</p>
+                  <p>{t("Check the provider connection to select models.")}</p>
                   <Button size="xs" variant="ghost" onClick={onOpenProviders}>
-                    Open Providers
+                    {t("Open Providers")}
                   </Button>
                 </div>
               ) : null}

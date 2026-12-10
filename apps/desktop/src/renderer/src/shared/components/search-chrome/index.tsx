@@ -4,6 +4,7 @@ import { clsx as cn } from "clsx";
 import { forwardRef } from "react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePageToolbarHost } from "@/shared/state/page-toolbar";
 import styles from "./styles.module.css";
 
@@ -66,12 +67,13 @@ const Field = forwardRef<
   HTMLInputElement,
   ComponentPropsWithoutRef<typeof Base.Field>
 >(function Field(props, ref) {
+  const t = useTranslate();
   return (
     <Shell>
       <Base.Field
         ref={ref}
         spellCheck={false}
-        placeholder="Search…"
+        placeholder={t("Search…")}
         {...props}
       />
     </Shell>

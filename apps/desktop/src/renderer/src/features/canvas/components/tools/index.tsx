@@ -17,6 +17,7 @@ import {
 import { Button, Keyboard, Toolbar, Tooltip } from "@pond/ui";
 import type { CanvasColor, CanvasOutline } from "@shared/canvas-contracts";
 import { useLayoutEffect, useRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import { AddSaves } from "../add-saves";
 import { Picker } from "../picker";
@@ -172,6 +173,7 @@ export function Tools({
   onKeep,
   onAddSaves,
 }: ToolsProps) {
+  const t = useTranslate();
   const indicator = useRef<HTMLSpanElement>(null);
   const buttons = useRef(new Map<CanvasTool, HTMLElement>());
   const placed = useRef(false);
@@ -199,7 +201,7 @@ export function Tools({
   return (
     <Tooltip.Group>
       <div className={styles.dock}>
-        <Toolbar.Root className={styles.bar} aria-label="Canvas Tools">
+        <Toolbar.Root className={styles.bar} aria-label={t("Canvas Tools")}>
           <span
             ref={indicator}
             className={styles.indicator}
@@ -243,7 +245,7 @@ export function Tools({
                   size="sm"
                   variant="text"
                   rounding="full"
-                  aria-label="Add Saves"
+                  aria-label={t("Add Saves")}
                 />
               }
               className={styles.mode}
@@ -271,7 +273,7 @@ export function Tools({
           }
         >
           {tool === "pen" ? (
-            <fieldset className={styles.choices} aria-label="Marker">
+            <fieldset className={styles.choices} aria-label={t("Marker")}>
               {PENS.map(({ mode, label, Icon }) => (
                 <Tooltip key={mode} label={label} side="top">
                   <Button
@@ -291,14 +293,14 @@ export function Tools({
             </fieldset>
           ) : null}
           {STAMP_TOOLS.has(tool) ? (
-            <fieldset className={styles.choices} aria-label="Placement">
+            <fieldset className={styles.choices} aria-label={t("Placement")}>
               <Tooltip label="Keep Selected" side="top">
                 <Button
                   rounding="full"
                   icon
                   size="sm"
                   variant="ghost"
-                  aria-label="Keep Selected"
+                  aria-label={t("Keep Selected")}
                   aria-pressed={kept}
                   data-pressed={kept || undefined}
                   onClick={() => onKeep(!kept)}
@@ -308,7 +310,7 @@ export function Tools({
               </Tooltip>
             </fieldset>
           ) : null}
-          <fieldset className={styles.choices} aria-label="Style">
+          <fieldset className={styles.choices} aria-label={t("Style")}>
             {showOutlines ? (
               <Picker.Outlines value={outline} size="sm" onChange={onOutline} />
             ) : null}

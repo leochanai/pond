@@ -7,6 +7,7 @@ import type {
   RefObject,
 } from "react";
 import { SearchChrome } from "@/shared/components/search-chrome";
+import { useTranslate } from "@/shared/lib/i18n";
 import { RESULTS_ID } from "../results-list";
 import styles from "./styles.module.css";
 
@@ -42,6 +43,7 @@ export function SearchField({
   onFocus,
   onBlur,
 }: SearchFieldProps) {
+  const t = useTranslate();
   return (
     <div className={styles.search}>
       {crumb ? (
@@ -86,9 +88,12 @@ export function SearchField({
           spellCheck={false}
         />
         {busy ? (
-          <Loader.Spinner className={styles.spinner} aria-label="Searching" />
+          <Loader.Spinner
+            className={styles.spinner}
+            aria-label={t("Searching")}
+          />
         ) : null}
-        <Keyboard.Key aria-hidden>esc</Keyboard.Key>
+        <Keyboard.Key aria-hidden>{t("esc")}</Keyboard.Key>
       </div>
     </div>
   );

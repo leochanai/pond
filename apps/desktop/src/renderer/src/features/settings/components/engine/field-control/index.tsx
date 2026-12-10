@@ -26,6 +26,7 @@ import type {
   SelectOption,
 } from "@/features/settings/lib/engine-types";
 import { EnumSelect } from "@/shared/components/enum-select";
+import { useTranslate, useTranslateNode } from "@/shared/lib/i18n";
 import { clamp } from "@/shared/lib/math";
 import styles from "./styles.module.css";
 
@@ -45,6 +46,8 @@ function isNumberList(
 }
 
 export function ItemView({ item, binding }: { item: Item; binding: Binding }) {
+  const t = useTranslate();
+  const tn = useTranslateNode();
   const titleId = useId();
   const descriptionId = useId();
   const labelled = {
@@ -60,17 +63,17 @@ export function ItemView({ item, binding }: { item: Item; binding: Binding }) {
     <>
       <Settings.ItemDetails>
         <Settings.ItemTitle id={titleId}>
-          {item.title}
+          {tn(item.title)}
           {item.tooltip ? (
             <Tooltip.Info
-              label={item.tooltip}
-              aria-label={`About ${item.title}`}
+              label={t(item.tooltip)}
+              aria-label={t("About {title}", { title: t(item.title) })}
             />
           ) : null}
         </Settings.ItemTitle>
         {item.description ? (
           <Settings.ItemDescription id={descriptionId}>
-            {item.description}
+            {tn(item.description)}
           </Settings.ItemDescription>
         ) : null}
       </Settings.ItemDetails>
@@ -102,6 +105,7 @@ function ButtonControl({
   item: ButtonItem;
   binding: Binding;
 }) {
+  const tn = useTranslateNode();
   return (
     <Button
       size="sm"
@@ -109,7 +113,7 @@ function ButtonControl({
       disabled={item.disabled?.(binding.values) ?? false}
       onClick={item.onClick}
     >
-      {item.label}
+      {tn(item.label)}
     </Button>
   );
 }
@@ -123,6 +127,8 @@ function FieldControl({
   binding: Binding;
   labelled: { "aria-labelledby": string; "aria-describedby"?: string };
 }): ReactNode {
+  const t = useTranslate();
+  const tn = useTranslateNode();
   const { values } = binding;
   const patch = (delta: Parameters<Binding["patch"]>[0]) => {
     void Promise.resolve(binding.patch(delta)).then(() => item.apply?.());
@@ -152,7 +158,10 @@ function FieldControl({
           onValueChange={(next) => {
             patch({ [item.key]: next });
           }}
-          options={item.options}
+          options={item.options.map((option) => ({
+            ...option,
+            label: tn(option.label),
+          }))}
           placeholder={item.placeholder}
         />
       );
@@ -196,7 +205,7 @@ function FieldControl({
       return (
         <Stepper
           {...labelled}
-          aria-label={item.title}
+          aria-label={t(item.title)}
           min={item.min}
           max={item.max}
           step={item.step}
@@ -240,7 +249,7 @@ function FieldControl({
       return (
         <ColorField.Root
           aria-describedby={labelled["aria-describedby"]}
-          aria-label={item.title}
+          aria-label={t(item.title)}
           value={HexColorSchema.parse(current)}
           onChange={(hex) => {
             patch({ [item.key]: hex });

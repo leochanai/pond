@@ -9,6 +9,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { InspectorTextField } from "@/shared/components/inspector-text-field";
 import type { InspectorDrafts } from "@/shared/components/inspector-text-field";
 import { FolderIcon } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { updateFish } from "../../lib/menu";
 import { fish as fishStore, useFish, useFishEditingId } from "../../state/fish";
 import { FishAppearance } from "./appearance";
@@ -105,13 +106,14 @@ function Details({
   onNewRoutine?: () => void;
   onEditRoutine?: (routine: FishRoutine) => void;
 }) {
+  const t = useTranslate();
   const instructionsId = useId();
   const routinesId = useId();
   return (
     <>
       <section className={styles.note} aria-labelledby={instructionsId}>
         <h3 id={instructionsId} className={styles["note-title"]}>
-          Instructions
+          {t("Instructions")}
         </h3>
         <InspectorTextField
           className={styles["note-field"]}
@@ -123,7 +125,9 @@ function Details({
           variant="raised"
           padding="compact"
           maxLength={8000}
-          placeholder="How it talks, what it cares about, and what it should never touch."
+          placeholder={t(
+            "How it talks, what it cares about, and what it should never touch.",
+          )}
           commit={async (value) => {
             await fishStore.update(fish.id, { instructions: value.trim() });
           }}
@@ -132,14 +136,14 @@ function Details({
       <section className={styles.note} aria-labelledby={routinesId}>
         <div className={styles["section-header"]}>
           <h3 id={routinesId} className={styles["note-title"]}>
-            Routines
+            {t("Routines")}
           </h3>
           {onNewRoutine ? (
             <Button
               icon
               variant="ghost"
               size="xs"
-              aria-label="New Routine"
+              aria-label={t("New Routine")}
               onClick={onNewRoutine}
             >
               <IconPlus />
@@ -233,6 +237,7 @@ function LearnSwitch({
 
 /** Off until the person turns it on. Learning from Saves needs a folder or tag, so it never reads the whole Library. */
 function Learning({ fish }: { fish: FishSummary }) {
+  const t = useTranslate();
   const id = useId();
   const learn: FishLearn = fish.learn ?? { saves: false, chats: false };
   const scoped = fish.scope.folderIds.length > 0 || fish.scope.tags.length > 0;
@@ -241,7 +246,7 @@ function Learning({ fish }: { fish: FishSummary }) {
   return (
     <section className={styles.note} aria-labelledby={id}>
       <h3 id={id} className={styles["note-title"]}>
-        Memory
+        {t("Memory")}
       </h3>
       <div className={styles.learn}>
         <LearnSwitch

@@ -11,7 +11,9 @@ import type {
   RefObject,
 } from "react";
 import { useMenuFilterQuery } from "@/shared/hooks/use-menu-filter-query";
+import { useTranslate } from "@/shared/lib/i18n";
 import { filterMenuItems } from "./filter";
+import { translateMenuItems } from "./translate";
 import styles from "./styles.module.css";
 
 type RootProps = ComponentProps<typeof ContextMenu.Root>;
@@ -136,6 +138,7 @@ function SearchResults({
   items: Array<MenuItemSpec>;
   Items: typeof ContextMenu.Items;
 }) {
+  const t = useTranslate();
   const bodyRef = useRef<HTMLDivElement>(null);
   const { contentRef, sized, style } = useMenuBodyHeight(bodyRef, items);
 
@@ -149,7 +152,7 @@ function SearchResults({
     >
       <div ref={contentRef}>
         <Items items={items} />
-        <Menu.Empty>No matching operations</Menu.Empty>
+        <Menu.Empty>{t("No matching operations")}</Menu.Empty>
       </div>
     </Menu.FilterList>
   );
@@ -188,9 +191,12 @@ export function SpecContextMenu({
   minWidth,
   children,
 }: SpecMenuChromeProps) {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const [mounted, setMounted] = useState(false);
-  const items = mounted ? filterMenuItems(buildItems(), query) : [];
+  const items = mounted
+    ? translateMenuItems(filterMenuItems(buildItems(), query), t)
+    : [];
   const popupStyle: PopupStyle = minWidth
     ? { "--ds-popup-width": minWidth, "--ds-popup-min-width": minWidth }
     : DEFAULT_POPUP_STYLE;
@@ -223,7 +229,7 @@ export function SpecContextMenu({
                   <ContextMenu.Input
                     autoFocus
                     aria-label={searchLabel}
-                    placeholder="Search…"
+                    placeholder={t("Search…")}
                   />
                   <SearchResults items={items} Items={ContextMenu.Items} />
                 </>
@@ -261,9 +267,12 @@ export function SpecMenu({
   minWidth,
   children,
 }: SpecMenuProps) {
+  const t = useTranslate();
   const { query, onValueChange, reset } = useMenuFilterQuery();
   const [mounted, setMounted] = useState(false);
-  const items = mounted ? filterMenuItems(buildItems(), query) : [];
+  const items = mounted
+    ? translateMenuItems(filterMenuItems(buildItems(), query), t)
+    : [];
   const popupStyle: PopupStyle = minWidth
     ? { "--ds-popup-width": minWidth, "--ds-popup-min-width": minWidth }
     : DEFAULT_POPUP_STYLE;
@@ -292,7 +301,7 @@ export function SpecMenu({
                   <Menu.Input
                     autoFocus
                     aria-label={searchLabel}
-                    placeholder="Search…"
+                    placeholder={t("Search…")}
                   />
                   <SearchResults items={items} Items={Menu.Items} />
                 </>

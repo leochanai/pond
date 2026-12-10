@@ -4,6 +4,7 @@ import { NodeResizer } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
 import { clsx as cn } from "clsx";
 import { useEffect, useRef } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FIGURE_EDGE, NOTE_FILL } from "../../lib/colors";
 import type { TableNode } from "../../lib/document";
 import { MIN_SIZE } from "../../lib/transform";
@@ -28,6 +29,7 @@ export function TableItem({
   selected,
   draggable,
 }: NodeProps<TableNode>) {
+  const t = useTranslate();
   const board = useBoard();
   const editing = board.editingId === id;
   const grid = useRef<HTMLTableElement>(null);
@@ -77,7 +79,7 @@ export function TableItem({
       >
         <table
           ref={grid}
-          aria-label="Table"
+          aria-label={t("Table")}
           className={styles.table}
           data-size={data.textSize}
           data-font={data.font}

@@ -6,6 +6,7 @@ import { z } from "zod";
 import defaultAppIcon from "@/generated/app-icon-previews/aqua.png";
 import { LogoCropDialog } from "@/shared/components/logo-crop-dialog";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const LibraryInfoSchema = z.object({
@@ -26,6 +27,7 @@ function libraryFolderName(path: string): string {
 }
 
 export function LibrarySettings() {
+  const t = useTranslate();
   const { data: info } = useQuery({
     queryKey: ["library-info"],
     queryFn: async () =>
@@ -51,9 +53,9 @@ export function LibrarySettings() {
       {recent.length > 1 ? (
         <Settings.Item id="setting-library-recent">
           <Settings.ItemDetails>
-            <Settings.ItemTitle>Recent Libraries</Settings.ItemTitle>
+            <Settings.ItemTitle>{t("Recent Libraries")}</Settings.ItemTitle>
             <Settings.ItemDescription>
-              Switch to a library you&apos;ve opened before.
+              {t("Switch to a library you've opened before.")}
               <StatusNote error={openRecent.error?.message} />
             </Settings.ItemDescription>
           </Settings.ItemDetails>
@@ -65,7 +67,7 @@ export function LibrarySettings() {
                 if (path) openRecent.mutate(path);
               }}
             >
-              <Select.Trigger aria-label="Recent Libraries">
+              <Select.Trigger aria-label={t("Recent Libraries")}>
                 <Select.Value>
                   {(path: string) =>
                     recent.find((entry) => entry.path === path)?.name ??
@@ -97,6 +99,7 @@ export function LibrarySettings() {
 }
 
 function LibraryIdentitySettings({ info }: { info?: LibraryInfo }) {
+  const t = useTranslate();
   const client = useQueryClient();
   const [name, setName] = useState(info?.name ?? "");
   const [logo, setLogo] = useState<string | null>(info?.icon ?? null);
@@ -219,9 +222,9 @@ function LibraryIdentitySettings({ info }: { info?: LibraryInfo }) {
     <>
       <Settings.Item id="setting-library-logo">
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Logo</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Logo")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Recommended size is 256 × 256 px.
+            {t("Recommended size is 256 × 256 px.")}
             <StatusNote error={logoError} />
           </Settings.ItemDescription>
         </Settings.ItemDetails>
@@ -233,7 +236,7 @@ function LibraryIdentitySettings({ info }: { info?: LibraryInfo }) {
               disabled={logoBusy}
               onClick={() => void resetLogo()}
             >
-              Reset
+              {t("Reset")}
             </Button>
           ) : null}
           <Tooltip label={logo ? "Change Logo" : "Choose Logo"} side="bottom">
@@ -260,13 +263,13 @@ function LibraryIdentitySettings({ info }: { info?: LibraryInfo }) {
       </Settings.Item>
       <Settings.Item id="setting-library-name">
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Name</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Name")}</Settings.ItemTitle>
           <StatusNote error={nameError} />
         </Settings.ItemDetails>
         <Settings.ItemControl>
           <Input.Root className={styles.name}>
             <Input.Field
-              aria-label="Library Name"
+              aria-label={t("Library Name")}
               value={name}
               disabled={!info || nameBusy}
               onValueChange={(value) => {

@@ -3,6 +3,7 @@ import { Button, Tooltip } from "@pond/ui";
 import { clsx as cn } from "clsx";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ComponentProps, ReactNode } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import styles from "./styles.module.css";
 
@@ -24,6 +25,7 @@ function Toggle({
   className,
   ...props
 }: ToggleProps) {
+  const t = useTranslate();
   return (
     <Tooltip label={open ? "Hide Filters" : "Show Filters"} side="bottom">
       <Button
@@ -32,7 +34,7 @@ function Toggle({
         variant="ghost"
         className={cn(styles.toggle, className)}
         data-pressed={open || active || undefined}
-        aria-label="Filter"
+        aria-label={t("Filter")}
         aria-expanded={open}
         aria-controls={controlsId}
         onClick={onToggle}

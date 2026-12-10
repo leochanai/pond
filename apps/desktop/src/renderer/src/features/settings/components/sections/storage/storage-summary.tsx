@@ -1,11 +1,13 @@
 import { Button, Settings } from "@pond/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { systemLocale } from "@/shared/lib/system-locale";
 import { StorageBreakdown } from "./breakdown";
 import { refreshStorage, useStorageSnapshot } from "./lib/queries";
 
 export function StorageSummary() {
+  const t = useTranslate();
   const query = useStorageSnapshot();
   const client = useQueryClient();
   const data = query.data;
@@ -13,7 +15,7 @@ export function StorageSummary() {
     <Settings.List>
       <Settings.Item>
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Library Size</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Library Size")}</Settings.ItemTitle>
           <Settings.ItemDescription>
             {data
               ? `${formatBytes(data.pondBytes)} used · ${formatBytes(data.deviceFreeBytes)} available of ${formatBytes(data.deviceTotalBytes)} · Updated ${new Date(data.computedAt).toLocaleTimeString(systemLocale, { hour: "numeric", minute: "2-digit" })}`
@@ -29,7 +31,7 @@ export function StorageSummary() {
             loading={query.isFetching}
             onClick={() => void refreshStorage(client)}
           >
-            Refresh
+            {t("Refresh")}
           </Button>
         </Settings.ItemControl>
       </Settings.Item>

@@ -26,6 +26,7 @@ import {
   rememberFolderDestinations,
 } from "@/features/library/lib/recent-folders";
 import { FolderIcon } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { PondRingApi } from "../../../../preload/file-ring";
 import { paintShell } from "../boot-shell";
 import { dropPayload } from "./drop-payload";
@@ -75,6 +76,7 @@ function dismiss() {
 
 /** The File To ring as its own window over other apps: click a sector to open it, or drop files and links on a folder. */
 export function FileRingOverlay() {
+  const t = useTranslate();
   const [snapshot, setSnapshot] = useState<FileRingOverlaySnapshot | null>(
     null,
   );
@@ -232,7 +234,7 @@ export function FileRingOverlay() {
       ref={menuRef}
       className={styles.root}
       role="menu"
-      aria-label="File To"
+      aria-label={t("File To")}
       tabIndex={0}
       aria-activedescendant={active ? slotId(active) : undefined}
       onKeyDown={onKeyDown}

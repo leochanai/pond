@@ -1,4 +1,5 @@
 import { Button, Empty } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 
 interface ListQuery {
   isError: boolean;
@@ -19,12 +20,15 @@ export function ListEmpty({
   filter?: { term: string; clear: () => void };
   emptyTitle: string;
 }) {
+  const t = useTranslate();
   if (query.isError) {
     return (
       <Empty.Root role="alert">
-        <Empty.Title>Couldn&apos;t Load {noun}</Empty.Title>
+        <Empty.Title>
+          {t("Couldn't Load")} {noun}
+        </Empty.Title>
         <Empty.Description>
-          Check that the Library is available, then try again.
+          {t("Check that the Library is available, then try again.")}
         </Empty.Description>
         <Empty.Action>
           <Button
@@ -33,7 +37,7 @@ export function ListEmpty({
             loading={query.isFetching}
             onClick={() => void query.refetch()}
           >
-            Try Again
+            {t("Try Again")}
           </Button>
         </Empty.Action>
       </Empty.Root>
@@ -42,7 +46,9 @@ export function ListEmpty({
   if (query.isPending) {
     return (
       <Empty.Root role="status">
-        <Empty.Title>Loading {noun}</Empty.Title>
+        <Empty.Title>
+          {t("Loading")} {noun}
+        </Empty.Title>
       </Empty.Root>
     );
   }
@@ -56,7 +62,7 @@ export function ListEmpty({
         </Empty.Title>
         <Empty.Action>
           <Button size="sm" variant="secondary" onClick={filter.clear}>
-            Clear Filters
+            {t("Clear Filters")}
           </Button>
         </Empty.Action>
       </Empty.Root>

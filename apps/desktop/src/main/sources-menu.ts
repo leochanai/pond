@@ -1,11 +1,13 @@
 import { SOURCES, sourceLabel } from "@pond/schema";
 import log from "electron-log/main.js";
 import type { MenuActionId } from "../shared/constants";
+import type { Translate } from "../shared/i18n";
 import type { ShortcutId } from "../shared/shortcuts";
 import { syncAllSources, syncSource } from "./core/sync";
 
 interface SourcesMenuOptions {
   accelerator: (id: ShortcutId) => string | undefined;
+  t: Translate;
   sendMenuAction: (
     id: MenuActionId,
   ) => NonNullable<Electron.MenuItemConstructorOptions["click"]>;
@@ -14,11 +16,12 @@ interface SourcesMenuOptions {
 export function sourcesSubmenu({
   accelerator,
   sendMenuAction,
+  t,
 }: SourcesMenuOptions): Array<Electron.MenuItemConstructorOptions> {
   const syncItems: Array<Electron.MenuItemConstructorOptions> = SOURCES.filter(
     (source) => source !== "local",
   ).map((source) => ({
-    label: `Sync ${sourceLabel(source)}`,
+    label: t("Sync {source}", { source: sourceLabel(source) }),
     click: () => {
       void syncSource(source, { trigger: "manual" }).catch((cause: unknown) =>
         log.warn(`[pond menu] sync ${source} failed`, cause),
@@ -27,7 +30,7 @@ export function sourcesSubmenu({
   }));
   return [
     {
-      label: "Sync All",
+      label: t("Sync All"),
       accelerator: accelerator("sources.sync-all"),
       registerAccelerator: false,
       click: () => void syncAllSources({ trigger: "manual" }),
@@ -35,11 +38,11 @@ export function sourcesSubmenu({
     ...syncItems,
     { type: "separator" },
     {
-      label: "Refresh All Metadata",
+      label: t("Refresh All Metadata"),
       click: sendMenuAction("refresh.all"),
     },
     {
-      label: "Cancel Metadata Refresh",
+      label: t("Cancel Metadata Refresh"),
       click: sendMenuAction("refresh.cancel"),
     },
   ];

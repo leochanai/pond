@@ -13,6 +13,7 @@ import type { Ref, RefObject } from "react";
 import { z } from "zod";
 import { isLibrarySaveDrag, saveDropIds } from "@/features/saves";
 import { stopAppHotkeysFromEditable } from "@/shared/lib/editable-target";
+import { useTranslate } from "@/shared/lib/i18n";
 import { SourceThumbnail } from "../pane/save-preview";
 import { SaveMentionChip, saveMentionCodec, saveMentionIds } from "./mention";
 import styles from "./styles.module.css";
@@ -63,6 +64,7 @@ export function ComposerEditor({
   onRemove,
   onDropIds,
 }: ComposerEditorProps) {
+  const t = useTranslate();
   const [input] = useState(TokenInput.createController);
   const [menu] = useState(TokenInput.createMenuController);
   const [initial] = useState(() =>
@@ -211,7 +213,7 @@ export function ComposerEditor({
       >
         <TokenInput.Editor
           className={styles.editor}
-          aria-label="Message"
+          aria-label={t("Message")}
           placeholder={placeholder}
           onKeyDown={stopAppHotkeysFromEditable}
         />
@@ -239,7 +241,7 @@ export function ComposerEditor({
                       : (result.error ?? "No Saves found. Try another search.")
               }
             </TokenInput.Empty>
-            <TokenInput.List aria-label="Saves">
+            <TokenInput.List aria-label={t("Saves")}>
               {result.saves.map((save) => (
                 <TokenInput.Item
                   key={save.id}

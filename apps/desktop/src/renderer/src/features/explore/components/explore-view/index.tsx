@@ -47,6 +47,7 @@ import { useLibrarySaveRadius } from "@/features/library/view-state";
 import { getSourceLabel, SaveSelectionBar } from "@/features/saves";
 import { SelectionBar } from "@/shared/components/selection-bar";
 import { getAppHistory } from "@/shared/lib/app-router";
+import { useTranslate } from "@/shared/lib/i18n";
 import { onSyncRefetch } from "@/shared/lib/sync-refetch";
 import styles from "./styles.module.css";
 
@@ -192,6 +193,7 @@ export function ExploreView({
   /** A Save's Details pane, shown beside a card opened on its own. */
   details?: (id: string) => ReactNode;
 }) {
+  const t = useTranslate();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const controlsRef = useRef<ExploreControls | null>(null);
   const explorerRef = useRef<Explorer | null>(null);
@@ -666,7 +668,7 @@ export function ExploreView({
   return (
     <div className={styles.explore}>
       {failed ? (
-        <p className={styles.message}>Explore couldn’t draw this map.</p>
+        <p className={styles.message}>{t("Explore couldn’t draw this map.")}</p>
       ) : (
         <canvas
           ref={canvasRef}
@@ -691,7 +693,7 @@ export function ExploreView({
           icon
           variant="secondary"
           className={styles.close}
-          aria-label="Close Explore"
+          aria-label={t("Close Explore")}
           onClick={() => getAppHistory()?.push("/")}
         >
           <IconXmark />
@@ -700,7 +702,7 @@ export function ExploreView({
       {map?.arranging ? (
         <Loader.Root className={styles.status}>
           <Loader.Spinner />
-          Arranging {map.cards.toLocaleString()} Saves by meaning
+          {t("Arranging")} {map.cards.toLocaleString()} {t("Saves by meaning")}
         </Loader.Root>
       ) : null}
       {map && !failed && !map.arranging && selected.length > 0 && !opened ? (

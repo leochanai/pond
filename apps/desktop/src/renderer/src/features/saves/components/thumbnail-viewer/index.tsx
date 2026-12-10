@@ -9,6 +9,7 @@ import {
   useThumbnailViewer,
 } from "@/features/saves/state/thumbnail-viewer";
 import { useRetainedDialogPayload } from "@/shared/hooks/use-retained-dialog-payload";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function ThumbnailViewerHost() {
@@ -24,6 +25,7 @@ export function ThumbnailViewerHost() {
 }
 
 function ThumbnailViewer({ open, saveId }: { open: boolean; saveId: string }) {
+  const t = useTranslate();
   const save = useSave(saveId);
   const pickOptions = useMediaPickOptions();
   const url = save ? cardThumbnailUrl(save, pickOptions) : null;
@@ -38,7 +40,7 @@ function ThumbnailViewer({ open, saveId }: { open: boolean; saveId: string }) {
     >
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup variant="media" aria-label="Thumbnail">
+        <Dialog.Popup variant="media" aria-label={t("Thumbnail")}>
           {save && url && failed !== url ? (
             <img
               className={styles.image}
@@ -49,7 +51,7 @@ function ThumbnailViewer({ open, saveId }: { open: boolean; saveId: string }) {
             />
           ) : (
             <Empty.Root>
-              <Empty.Title>Couldn&apos;t load the thumbnail</Empty.Title>
+              <Empty.Title>{t("Couldn't load the thumbnail")}</Empty.Title>
             </Empty.Root>
           )}
         </Dialog.Popup>

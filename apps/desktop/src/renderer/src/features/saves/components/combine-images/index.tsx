@@ -14,6 +14,7 @@ import { ensureSaves } from "@/features/saves/lib/ensure-saves";
 import { savesStore } from "@/features/saves/state/pool";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { readStoredOptions, storeOptions } from "./options";
 import type { Highlight } from "./options";
@@ -67,6 +68,7 @@ export function CombineImages({
     callback: (action: CombineImagesZoomAction) => void,
   ) => () => void;
 }) {
+  const t = useTranslate();
   const [options, setOptions] =
     useState<CombineImagesOptions>(readStoredOptions);
   const [order, setOrder] = useState(() => [...new Set(ids)]);
@@ -153,7 +155,7 @@ export function CombineImages({
   return (
     <main
       className={styles.window}
-      aria-label="Combine Images"
+      aria-label={t("Combine Images")}
       onDragOver={(event) => {
         if (!carriesFiles(event)) return;
         event.preventDefault();

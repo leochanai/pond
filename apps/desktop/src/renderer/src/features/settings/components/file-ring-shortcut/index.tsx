@@ -1,14 +1,16 @@
 import { Button, Settings } from "@pond/ui";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import { chordGlyphs, useShortcutBindings } from "@/shared/lib/shortcuts";
 
 /** Opens the same ring the global shortcut does, so you can try it without leaving Settings. */
 export function FileRingShortcutSetting() {
+  const t = useTranslate();
   const keys = useShortcutBindings()["app.file-ring"].keys;
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Ring Over Any App</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Ring Over Any App")}</Settings.ItemTitle>
         <Settings.ItemDescription>
           {keys
             ? `Press ${chordGlyphs(keys).join("")} in any app to open the ring at your pointer.`
@@ -24,7 +26,7 @@ export function FileRingShortcutSetting() {
               openSettings("shortcuts", "setting-shortcuts-app.file-ring")
             }
           >
-            Set Shortcut
+            {t("Set Shortcut")}
           </Button>
         )}
         <Button
@@ -32,7 +34,7 @@ export function FileRingShortcutSetting() {
           variant="secondary"
           onClick={() => void window.pond.openFileRing()}
         >
-          Open Ring
+          {t("Open Ring")}
         </Button>
       </Settings.ItemControl>
     </>

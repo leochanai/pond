@@ -11,6 +11,7 @@ import {
 } from "@/features/saves";
 import type { Save } from "@/features/saves/types";
 import { TagMenu } from "@/features/tags";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 import { usePrefs } from "@/shared/state/prefs";
 
@@ -47,6 +48,7 @@ export function RediscoverFiling({ save, home }: FilingProps) {
 }
 
 function Favorite({ save, home }: FilingProps) {
+  const t = useTranslate();
   const favorited = save.favorite === true;
   return (
     <Tooltip label={favorited ? "Unfavorite" : "Favorite"} side="bottom">
@@ -54,7 +56,7 @@ function Favorite({ save, home }: FilingProps) {
         icon
         size="sm"
         variant="ghost"
-        aria-label="Favorite"
+        aria-label={t("Favorite")}
         aria-pressed={favorited}
         onMouseDown={keepFocus}
         onClick={() => {
@@ -69,6 +71,7 @@ function Favorite({ save, home }: FilingProps) {
 }
 
 function Folder({ save, home }: FilingProps) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   function file(folders: ReadonlyArray<FolderChoice>) {
     void changeSaveFolders({
@@ -91,7 +94,7 @@ function Folder({ save, home }: FilingProps) {
       side="bottom"
       finalFocus={home}
       trigger={
-        <Button icon size="sm" variant="ghost" aria-label="Add to Folder">
+        <Button icon size="sm" variant="ghost" aria-label={t("Add to Folder")}>
           <IconFolder />
         </Button>
       }
@@ -100,6 +103,7 @@ function Folder({ save, home }: FilingProps) {
 }
 
 function Tags({ save, home }: FilingProps) {
+  const t = useTranslate();
   const [open, setOpen] = useState(false);
   const [preferences] = usePrefs("tagPicker");
   const applied = new Set(save.tags.map((tag) => tag.toLowerCase()));
@@ -134,14 +138,14 @@ function Tags({ save, home }: FilingProps) {
     >
       <PickerPanel.Trigger
         render={
-          <Button icon size="sm" variant="ghost" aria-label="Add Tags">
+          <Button icon size="sm" variant="ghost" aria-label={t("Add Tags")}>
             <IconTag />
           </Button>
         }
       />
       <PickerPanel.Portal>
         <PickerPanel.Positioner side="bottom" align="end">
-          <PickerPanel.Popup aria-label="Add Tags" finalFocus={home}>
+          <PickerPanel.Popup aria-label={t("Add Tags")} finalFocus={home}>
             <TagMenu
               appliedKeys={applied}
               onToggle={toggle}

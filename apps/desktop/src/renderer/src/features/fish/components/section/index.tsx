@@ -41,6 +41,7 @@ import {
   SORTABLE_DROP_ANIMATION,
 } from "@/shared/lib/dnd-kit";
 import { formatNumber } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import {
   fishLayout,
@@ -69,6 +70,7 @@ interface Drag {
 }
 
 export function FishSection({ activeId }: { activeId: string | null }) {
+  const t = useTranslate();
   useHydrateFish();
   const school = useFishList();
   const sections = useFishSections();
@@ -229,14 +231,14 @@ export function FishSection({ activeId }: { activeId: string | null }) {
         buildItems={sectionItems}
       >
         <Sidebar.GroupHeader>
-          <Sidebar.GroupLabel>Fish</Sidebar.GroupLabel>
+          <Sidebar.GroupLabel>{t("Fish")}</Sidebar.GroupLabel>
           {selectedCount > 1 ? (
             <Sidebar.Count aria-live="polite">
               {`${formatNumber(selectedCount)} selected`}
             </Sidebar.Count>
           ) : null}
           <SpecMenu align="end" buildItems={newItems}>
-            <Menu.Trigger icon size="sm" variant="ghost" aria-label="New">
+            <Menu.Trigger icon size="sm" variant="ghost" aria-label={t("New")}>
               <IconPlus />
             </Menu.Trigger>
           </SpecMenu>
@@ -248,7 +250,7 @@ export function FishSection({ activeId }: { activeId: string | null }) {
         </Sidebar.GroupHeader>
       </SidebarSectionMenu>
       <Sidebar.GroupContent
-        aria-label="Fish"
+        aria-label={t("Fish")}
         onClick={(event) => {
           if (
             isElement(event.target) &&
@@ -308,7 +310,7 @@ export function FishSection({ activeId }: { activeId: string | null }) {
                     })}
                   </Sidebar.Tiles>
                 ) : (
-                  <Sidebar.Empty>Drag here to pin</Sidebar.Empty>
+                  <Sidebar.Empty>{t("Drag here to pin")}</Sidebar.Empty>
                 )}
               </SortableContext>
             </Shelf>
@@ -321,7 +323,9 @@ export function FishSection({ activeId }: { activeId: string | null }) {
               {rows(loose)}
             </SortableContext>
             {drag && loose.length === 0 && sections.length > 0 ? (
-              <Sidebar.Empty>Drag here to leave its section</Sidebar.Empty>
+              <Sidebar.Empty>
+                {t("Drag here to leave its section")}
+              </Sidebar.Empty>
             ) : null}
           </Shelf>
           {sections.map((section) => {

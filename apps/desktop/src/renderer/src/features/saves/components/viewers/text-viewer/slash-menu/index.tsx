@@ -42,6 +42,7 @@ import type {
   ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC } from "@/shared/lib/platform";
 import { platformGlyphs } from "@/shared/lib/shortcuts";
 import {
@@ -417,8 +418,9 @@ export function SlashMenu() {
 }
 
 function SlashSurface({ children }: { children: ReactNode }) {
+  const t = useTranslate();
   return (
-    <Menu.Surface className={styles.slash} aria-label="Commands">
+    <Menu.Surface className={styles.slash} aria-label={t("Commands")}>
       <div className={styles.commands} data-scroll-fade="vertical">
         {children}
       </div>

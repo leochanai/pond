@@ -5,6 +5,7 @@ import { Accordion, Button, Changelog, Dialog } from "@pond/ui";
 import { useReducedMotion } from "motion/react";
 import { useEffect } from "react";
 import { loadAppInfo } from "@/shared/lib/app-info";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   readWhatsNewSeen,
   useWhatsNewDialog,
@@ -125,6 +126,7 @@ function Details({
   latest: ChangelogEntry;
   earlier: ReadonlyArray<ChangelogEntry>;
 }) {
+  const t = useTranslate();
   const important = latest.sections.some((s) => s.category === "important");
 
   return (
@@ -150,7 +152,7 @@ function Details({
         <Accordion.Item key={entry.version} value={entry.version}>
           <Accordion.Header>
             <Accordion.Trigger>
-              Pond {entry.version}
+              {t("Pond")} {entry.version}
               <span className={styles.count}>{formatDate(entry.date)}</span>
               <IconChevronDown size={12} />
             </Accordion.Trigger>
@@ -177,6 +179,7 @@ function Details({
 }
 
 export function WhatsNewDialog() {
+  const t = useTranslate();
   const { open, versions } = useWhatsNewDialog();
   useAnnounceAfterUpdate();
 
@@ -205,7 +208,7 @@ export function WhatsNewDialog() {
               className={styles.link}
               onClick={() => void window.pond.openExternal(RELEASES_URL)}
             >
-              What&apos;s New
+              {t("What's New")}
               <IconArrowUpRight size={12} />
             </Button>
             <Dialog.Close />

@@ -1,5 +1,6 @@
 import { FIELD_DESCRIPTORS } from "@pond/schema/filters/fields";
 import type { Predicate, PredicateValue } from "@pond/schema/filters/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { orderRuleChoices } from "../choices";
 import { FieldInput } from "../field-input";
 import {
@@ -20,6 +21,7 @@ interface ChoiceValueProps {
 }
 
 function ChoiceValue({ rule, choices, onChange }: ChoiceValueProps) {
+  const t = useTranslate();
   const selected = listValueSchema.safeParse(rule.value);
   const values = selected.success ? selected.data.map(String) : [];
   const known = new Set(choices.map((choice) => choice.value));
@@ -38,7 +40,7 @@ function ChoiceValue({ rule, choices, onChange }: ChoiceValueProps) {
       value={values}
       items={items}
       label={`${FIELD_DESCRIPTORS[rule.field].label} Values`}
-      placeholder="Choose Values"
+      placeholder={t("Choose Values")}
       onChange={onChange}
     />
   );
@@ -90,10 +92,11 @@ interface RuleValueProps {
 }
 
 export function RuleValue({ rule, choices, onChange }: RuleValueProps) {
+  const t = useTranslate();
   const field = FIELD_DESCRIPTORS[rule.field];
   const label = `${field.label} Value`;
   if (rule.operator === "empty") {
-    return <span className={styles["no-value"]}>No values</span>;
+    return <span className={styles["no-value"]}>{t("No values")}</span>;
   }
   if (rule.operator === "exists") {
     return (
@@ -182,7 +185,7 @@ export function RuleValue({ rule, choices, onChange }: RuleValueProps) {
       <FieldInput
         label={label}
         value={parsed.success ? parsed.data.join(", ") : ""}
-        placeholder="Separate values with commas"
+        placeholder={t("Separate values with commas")}
         width="full"
         onChange={(next) =>
           onChange(next.split(",").map((value) => value.trim()))

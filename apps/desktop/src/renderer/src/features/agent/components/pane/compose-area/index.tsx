@@ -8,6 +8,7 @@ import { assistant } from "@/features/agent/state/assistant";
 import type { AssistantState } from "@/features/agent/state/assistant";
 import { isLibrarySaveDrag, saveDropIds } from "@/features/saves";
 import { ModelPicker } from "@/shared/components/model-picker";
+import { useTranslate } from "@/shared/lib/i18n";
 import { openSettings } from "@/shared/lib/open-settings";
 import type { ComposerEditorHandle } from "../../composer";
 import { ComposerView } from "../../composer-view";
@@ -71,6 +72,7 @@ export function ComposeArea({
   submit,
   queue,
 }: ComposeAreaProps) {
+  const t = useTranslate();
   const [dropping, setDropping] = useState(false);
   const composer = useRef<HTMLDivElement>(null);
   const { scrollToBottom } = useThreadScroll();
@@ -95,10 +97,10 @@ export function ComposeArea({
         />
         {!provider ? (
           <ErrorNotice
-            title="Connect a provider in Settings before you can send."
+            title={t("Connect a provider in Settings before you can send.")}
             actions={
               <Button size="sm" onClick={() => openSettings("models")}>
-                Open Settings
+                {t("Open Settings")}
               </Button>
             }
           />
@@ -118,14 +120,14 @@ export function ComposeArea({
                   variant="ghost"
                   onClick={() => openSettings("agent-models")}
                 >
-                  Open Models
+                  {t("Open Models")}
                 </Button>
                 <Button
                   size="sm"
                   variant="ghost"
                   onClick={() => assistant.clearError()}
                 >
-                  Dismiss
+                  {t("Dismiss")}
                 </Button>
               </>
             }
@@ -206,7 +208,7 @@ export function ComposeArea({
             <Suspense
               fallback={
                 <div className={styles.pending} aria-hidden>
-                  Message {name}
+                  {t("Message")} {name}
                 </div>
               }
             >

@@ -8,6 +8,8 @@ import {
 import type { IconComponent } from "@pond/icons/types";
 import { SETTINGS_SECTIONS } from "@pond/schema";
 import type { Folder } from "@pond/schema/db";
+import { createTranslator } from "@shared/i18n";
+import type { Translate } from "@shared/i18n";
 import { pathForLibraryNav } from "@/shared/lib/library-nav";
 import type { LibraryNav } from "@/shared/lib/library-nav";
 import type { RouteMeta } from "@/shared/lib/route-meta";
@@ -35,7 +37,11 @@ interface BreadcrumbInput {
   saveOpen?: boolean;
   labels?: BreadcrumbLabels;
   searchResultCount?: number;
+  /** Translates the fixed labels in this file; folder and tag names are user data and stay as written. */
+  t?: Translate;
 }
+
+const englishTranslate: Translate = createTranslator("en");
 
 const SETTINGS_BY_PATH = new Map(
   SETTINGS_SECTIONS.map((section) => [section.path, section]),
@@ -44,18 +50,21 @@ const SETTINGS_BY_ID = new Map(
   SETTINGS_SECTIONS.map((section) => [section.id, section]),
 );
 
-function settingsCrumbs(section: string | undefined): Array<Breadcrumb> {
+function settingsCrumbs(
+  section: string | undefined,
+  t: Translate,
+): Array<Breadcrumb> {
   const crumbs: Array<Breadcrumb> = [
-    { label: "Settings", path: "/settings", icon: IconNut },
+    { label: t("Settings"), path: "/settings", icon: IconNut },
   ];
   if (!section) return crumbs;
   const entry = SETTINGS_BY_PATH.get(section);
   const parent = entry?.parent ? SETTINGS_BY_ID.get(entry.parent) : null;
   if (parent) {
-    crumbs.push({ label: parent.label, path: `/settings/${parent.path}` });
+    crumbs.push({ label: t(parent.label), path: `/settings/${parent.path}` });
   }
   crumbs.push({
-    label: entry?.label ?? "Settings",
+    label: t(entry?.label ?? "Settings"),
     path: `/settings/${section}`,
   });
   return crumbs;
@@ -65,22 +74,33 @@ function crumbFor(nav: LibraryNav, label: string): Breadcrumb {
   return { label, path: pathForLibraryNav(nav), nav };
 }
 
-const ALL: Breadcrumb = {
-  ...crumbFor({ kind: "all" }, "All"),
-  icon: IconAlbum2,
-};
-const SOURCES: Breadcrumb = {
-  ...crumbFor({ kind: "sources" }, "Sources"),
-  icon: IconNodes3,
-};
-const SPLIT_POSTS: Breadcrumb = {
-  ...crumbFor({ kind: "splitPosts" }, "Split Posts"),
-  icon: IconLayers,
-};
+interface FixedCrumbs {
+  all: Breadcrumb;
+  sources: Breadcrumb;
+  splitPosts: Breadcrumb;
+}
+
+function fixedCrumbs(t: Translate): FixedCrumbs {
+  return {
+    all: {
+      ...crumbFor({ kind: "all" }, t("All")),
+      icon: IconAlbum2,
+    },
+    sources: {
+      ...crumbFor({ kind: "sources" }, t("Sources")),
+      icon: IconNodes3,
+    },
+    splitPosts: {
+      ...crumbFor({ kind: "splitPosts" }, t("Split Posts")),
+      icon: IconLayers,
+    },
+  };
+}
 
 function folderCrumbs(
   id: string,
   folders: BreadcrumbInput["folders"],
+  t: Translate,
 ): Array<Breadcrumb> {
   const byId = new Map(folders.map((folder) => [folder.id, folder]));
   const ancestors: Array<Breadcrumb> = [];
@@ -93,78 +113,102 @@ function folderCrumbs(
   }
   return ancestors.length
     ? ancestors
-    : [crumbFor({ kind: "folder", id }, "Folder")];
+    : [crumbFor({ kind: "folder", id }, t("Folder"))];
 }
 
 function navCrumbs(
   nav: LibraryNav,
   meta: BreadcrumbInput["meta"],
   input: BreadcrumbInput,
+  t: Translate,
+  fixed: FixedCrumbs,
 ): Array<Breadcrumb> {
   const labels = input.labels ?? {};
   switch (nav.kind) {
     case "folder":
-      return [ALL, ...folderCrumbs(nav.id, input.folders)];
+      return [fixed.all, ...folderCrumbs(nav.id, input.folders, t)];
     case "inbox": {
       const inbox = {
-        ...crumbFor({ kind: "inbox" }, "Inbox"),
+        ...crumbFor({ kind: "inbox" }, t("Inbox")),
         icon: IconAlbum2,
       };
-      return nav.snoozed ? [inbox, crumbFor(nav, "Snoozed")] : [inbox];
+      return nav.snoozed ? [inbox, crumbFor(nav, t("Snoozed"))] : [inbox];
     }
     case "uncategorized":
-      return [ALL, crumbFor(nav, "Uncategorized")];
+      return [fixed.all, crumbFor(nav, t("Uncategorized"))];
     case "tag":
-      return [ALL, crumbFor(nav, nav.name)];
+      return [fixed.all, crumbFor(nav, nav.name)];
     case "post":
-      return [SPLIT_POSTS, crumbFor(nav, labels.post || "Post")];
+      return [fixed.splitPosts, crumbFor(nav, labels.post || t("Post"))];
     default:
       return meta.crumb
-        ? [{ ...crumbFor(nav, meta.crumb.label), icon: meta.crumb.icon }]
-        : [ALL];
+        ? [
+            {
+              ...crumbFor(nav, t(meta.crumb.label)),
+              icon: meta.crumb.icon,
+            },
+          ]
+        : [fixed.all];
   }
 }
 
-function routeCrumbs(input: BreadcrumbInput): Array<Breadcrumb> {
+function routeCrumbs(
+  input: BreadcrumbInput,
+  t: Translate,
+  fixed: FixedCrumbs,
+): Array<Breadcrumb> {
   const { meta, pathname, labels = {} } = input;
   const routeId = meta.routeId ?? "";
   if (routeId.startsWith("/_library/settings")) {
-    return settingsCrumbs(meta.params.section);
+    return settingsCrumbs(meta.params.section, t);
   }
   if (routeId === "/_library/canvas/$id") {
     return [
-      { label: labels.canvas || "Canvas", path: pathname, icon: IconCanvas },
+      {
+        label: labels.canvas || t("Canvas"),
+        path: pathname,
+        icon: IconCanvas,
+      },
     ];
   }
   if (routeId === "/_library/fish/$fishId") {
-    return [{ label: labels.fish || "Fish", path: pathname }];
+    return [{ label: labels.fish || t("Fish"), path: pathname }];
   }
   if (routeId === "/_library/sources_/$kind/$id") {
-    return [SOURCES, { label: labels.source || "Source", path: pathname }];
+    return [
+      fixed.sources,
+      { label: labels.source || t("Source"), path: pathname },
+    ];
   }
   if (meta.nav) {
-    return navCrumbs(meta.nav, meta, input);
+    return navCrumbs(meta.nav, meta, input, t, fixed);
   }
   if (meta.crumb) {
-    return [{ label: meta.crumb.label, path: pathname, icon: meta.crumb.icon }];
+    return [
+      { label: t(meta.crumb.label), path: pathname, icon: meta.crumb.icon },
+    ];
   }
-  return [ALL];
+  return [fixed.all];
 }
 
 export function buildBreadcrumbs(input: BreadcrumbInput): Array<Breadcrumb> {
-  const crumbs = routeCrumbs(input);
+  const t = input.t ?? englishTranslate;
+  const crumbs = routeCrumbs(input, t, fixedCrumbs(t));
   if (
     !input.saveOpen &&
     input.meta.surface === "grid" &&
     input.searchResultCount !== undefined
   ) {
     crumbs.push({
-      label: `Search results (${input.searchResultCount})`,
+      label: t("Search results ({count})", { count: input.searchResultCount }),
       path: input.pathname,
     });
   }
   if (input.saveOpen) {
-    crumbs.push({ label: input.labels?.save || "Save", path: input.pathname });
+    crumbs.push({
+      label: input.labels?.save || t("Save"),
+      path: input.pathname,
+    });
   }
   return crumbs;
 }

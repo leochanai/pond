@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { openSave } from "@/features/saves";
 import { formatBytes } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FilterSelect } from "../filter-select";
 import { labelForExtension, labelForKind } from "../lib/labels";
 import { ORDER_OPTIONS } from "../lib/order";
@@ -16,6 +17,7 @@ const LIMIT = 50;
 const ALL = "all";
 
 export function LargestFiles() {
+  const t = useTranslate();
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState(ALL);
   const [extension, setExtension] = useState(ALL);
@@ -56,8 +58,8 @@ export function LargestFiles() {
         <div className={styles.filters}>
           <Input.Root size="sm" className={styles.search}>
             <Input.Field
-              aria-label="Search Largest Files"
-              placeholder="Search…"
+              aria-label={t("Search Largest Files")}
+              placeholder={t("Search…")}
               value={search}
               onChange={(event) => setSearch(event.currentTarget.value)}
             />
@@ -96,7 +98,7 @@ export function LargestFiles() {
       </Settings.Item>
       <Settings.Item>
         {files.length ? (
-          <ol className={styles.files} aria-label="Largest Files">
+          <ol className={styles.files} aria-label={t("Largest Files")}>
             {files.map((file) => (
               <li key={`${file.saveId}:${file.fileIndex}`}>
                 <ContentRow.Root>

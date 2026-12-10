@@ -7,6 +7,7 @@ import { storedFileViewerKind } from "@/features/saves/lib/media/file-viewer";
 import type { StoredFileViewerKind } from "@/features/saves/lib/media/file-viewer";
 import { buildPondUrl } from "@/features/saves/lib/media/url";
 import type { Save, SaveFile } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { FileActions, FileBar } from "./file-bar";
 import { GenericFileCard } from "./file-card";
 import type { ViewerProps } from "./types";
@@ -75,9 +76,12 @@ export function StoredFileViewer({
   file: SaveFile;
   showControls?: boolean;
 }) {
+  const t = useTranslate();
   return (
     <ViewerChrome enabled={showControls}>
-      <Suspense fallback={<div className={styles.status}>Loading preview</div>}>
+      <Suspense
+        fallback={<div className={styles.status}>{t("Loading preview")}</div>}
+      >
         <StoredFileContent
           key={`${save.id}:${file.path}:${file.sha256}`}
           save={save}

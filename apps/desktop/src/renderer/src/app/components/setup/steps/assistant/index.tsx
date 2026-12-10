@@ -4,6 +4,7 @@ import { assistantCatalog, offeredProviders } from "@shared/assistant";
 import type { AssistantProvider, ProviderGroup } from "@shared/assistant";
 import type { ReactNode } from "react";
 import { ProviderLogo } from "@/features/settings";
+import { useTranslate } from "@/shared/lib/i18n";
 import { IS_MAC, THIS_DEVICE } from "@/shared/lib/platform";
 import type { AssistantChoice, StepProps } from "../../model";
 import styles from "./styles.module.css";
@@ -42,6 +43,7 @@ function ProviderSelect({
   value: AssistantProvider;
   onChange: (provider: AssistantProvider) => void;
 }) {
+  const t = useTranslate();
   const providers = providersFor(group);
   const items = providers.map((entry): SelectItemSpec<string> => ({
     value: entry.id,
@@ -60,7 +62,7 @@ function ProviderSelect({
         if (match) onChange(match.id);
       }}
     >
-      <Select.Trigger aria-label="Provider">
+      <Select.Trigger aria-label={t("Provider")}>
         <Select.Value>
           {(id: AssistantProvider) => (
             <span className={styles.option}>
@@ -106,6 +108,7 @@ function Row({
 }
 
 export function AssistantOptions({ choices, update }: StepProps) {
+  const t = useTranslate();
   const { assistant, provider, apiKey, endpoint } = choices;
   const choose = (next: AssistantChoice) => {
     if (next === "later") return update({ assistant: next });
@@ -119,7 +122,7 @@ export function AssistantOptions({ choices, update }: StepProps) {
   return (
     <div className={styles.options}>
       <ToggleGroup
-        aria-label="Connect With"
+        aria-label={t("Connect With")}
         value={[assistant]}
         onValueChange={(value) => {
           const next = CHOICES.find((choice) => choice.value === value[0]);
@@ -135,24 +138,27 @@ export function AssistantOptions({ choices, update }: StepProps) {
       <Settings.List className={styles.list}>
         {assistant === "later" ? (
           <Row
-            title="Set Up Later"
+            title={t("Set Up Later")}
             description="Pond works fully without a model."
           />
         ) : null}
         {assistant === "cloud" ? (
           <>
-            <Row title="Provider" description="Requests go straight to them.">
+            <Row
+              title={t("Provider")}
+              description="Requests go straight to them."
+            >
               <ProviderSelect
                 group="cloud"
                 value={provider}
                 onChange={(next) => update({ provider: next })}
               />
             </Row>
-            <Row title="API Key">
+            <Row title={t("API Key")}>
               <Input.Root className={styles.input}>
                 <Input.Field
                   type="password"
-                  aria-label="API Key"
+                  aria-label={t("API Key")}
                   placeholder={`Enter your ${providerName(provider)} API Key`}
                   value={apiKey}
                   onChange={(event) =>
@@ -166,7 +172,10 @@ export function AssistantOptions({ choices, update }: StepProps) {
           </>
         ) : null}
         {assistant === "subscription" ? (
-          <Row title="Account" description={`Signed in on ${THIS_DEVICE}.`}>
+          <Row
+            title={t("Account")}
+            description={`Signed in on ${THIS_DEVICE}.`}
+          >
             <ProviderSelect
               group="subscription"
               value={provider}
@@ -177,7 +186,7 @@ export function AssistantOptions({ choices, update }: StepProps) {
         {assistant === "local" ? (
           <>
             <Row
-              title="Server"
+              title={t("Server")}
               description={
                 provider === "apple"
                   ? "Built into macOS. Nothing leaves your Mac."
@@ -193,11 +202,11 @@ export function AssistantOptions({ choices, update }: StepProps) {
               />
             </Row>
             {provider === "apple" ? null : (
-              <Row title="Address">
+              <Row title={t("Address")}>
                 <Input.Root className={styles.input}>
                   <Input.Field
                     type="url"
-                    aria-label="Address"
+                    aria-label={t("Address")}
                     value={endpoint}
                     onChange={(event) =>
                       update({ endpoint: event.currentTarget.value })

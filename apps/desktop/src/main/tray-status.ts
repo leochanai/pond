@@ -3,6 +3,7 @@ import { EXTERNAL_SOURCE_IDS, sourceLabel } from "@pond/schema/sources";
 import { isWatchableSource, watchSourceLabel } from "@pond/schema/watches";
 import type { BlankDocumentKind } from "../shared/blank-documents";
 import type { MenuActionId } from "../shared/constants";
+import type { Translate } from "../shared/i18n";
 import {
   FILE_MENU_AUTO_IMPORT_LABELS,
   FILE_MENU_DUPLICATES_LABELS,
@@ -57,32 +58,42 @@ export interface TrayBlankDocument {
 
 export function trayHeaderLabel(
   input: Pick<TrayStatusInput, "libraryName" | "active">,
+  t: Translate,
 ): string {
-  return `${input.libraryName} · ${input.active} saves`;
+  return t("{libraryName} · {count} saves", {
+    libraryName: input.libraryName,
+    count: input.active,
+  });
 }
 
 export function traySavingLabel(
   input: Pick<TrayStatusInput, "ingesting" | "inflight">,
+  t: Translate,
 ): string | null {
   const { ingesting, inflight } = input;
   if (ingesting <= 0) return null;
   if (inflight <= 0) {
     return ingesting === 1
-      ? "Waiting to save 1 item"
-      : `Waiting to save ${ingesting} items`;
+      ? t("Waiting to save 1 item")
+      : t("Waiting to save {count} items", { count: ingesting });
   }
   if (inflight >= ingesting) {
-    return ingesting === 1 ? "Saving 1 item" : `Saving ${ingesting} items`;
+    return ingesting === 1
+      ? t("Saving 1 item")
+      : t("Saving {count} items", { count: ingesting });
   }
-  return `Saving ${inflight} of ${ingesting} items`;
+  return t("Saving {current} of {total} items", {
+    current: inflight,
+    total: ingesting,
+  });
 }
 
 export function trayBadge(input: Pick<TrayStatusInput, "inflight">): string {
   return input.inflight > 0 ? String(input.inflight) : "";
 }
 
-export function trayVersionLabel(version: string): string {
-  return `Pond v${version}`;
+export function trayVersionLabel(version: string, t: Translate): string {
+  return t("Pond v{version}", { version });
 }
 
 export function buildTrayTemplate(
@@ -92,15 +103,17 @@ export function buildTrayTemplate(
     version: string;
     accelerators?: TrayAccelerators;
     blankDocuments?: ReadonlyArray<TrayBlankDocument>;
+    t: Translate;
   },
 ): Array<TrayTemplateItem> {
   const accelerators = options.accelerators ?? {};
+  const t = options.t;
   const run = (
     label: string,
     id: MenuActionId,
     accelerator?: string,
   ): TrayTemplateItem => ({
-    label,
+    label: t(label),
     accelerator,
     registerAccelerator: false,
     click: () => void actions.onMenuAction(id),
@@ -108,12 +121,12 @@ export function buildTrayTemplate(
 
   const template: Array<TrayTemplateItem> = [
     {
-      label: trayHeaderLabel(status),
+      label: trayHeaderLabel(status, t),
       enabled: false,
     },
   ];
 
-  const saving = traySavingLabel(status);
+  const saving = traySavingLabel(status, t);
   if (saving) {
     template.push({
       label: saving,
@@ -124,7 +137,7 @@ export function buildTrayTemplate(
   template.push(
     { type: "separator" },
     {
-      label: "New",
+      label: t("New"),
       submenu: [
         run(
           FILE_MENU_NEW_LABELS[0],
@@ -144,7 +157,7 @@ export function buildTrayTemplate(
       ],
     },
     {
-      label: "Import",
+      label: t("Import"),
       submenu: [
         run(
           FILE_MENU_IMPORT_LABELS[0],
@@ -174,7 +187,7 @@ export function buildTrayTemplate(
         run(FILE_MENU_IMPORT_LABELS[4], "library.import-package"),
         { type: "separator" },
         {
-          label: "Auto Import",
+          label: t("Auto Import"),
           submenu: [
             run(FILE_MENU_AUTO_IMPORT_LABELS[0], "library.auto-import-folder"),
           ],
@@ -182,16 +195,16 @@ export function buildTrayTemplate(
       ],
     },
     {
-      label: "Sources",
+      label: t("Sources"),
       submenu: [
         {
-          label: "New Source",
+          label: t("New Source"),
           submenu: EXTERNAL_SOURCE_IDS.map((source) =>
             run(sourceLabel(source), `library.connect-${source}`),
           ),
         },
         {
-          label: "New Watch",
+          label: t("New Watch"),
           submenu: SOURCES.filter(isWatchableSource).map((source) =>
             run(watchSourceLabel(source), `library.watch-${source}`),
           ),
@@ -199,10 +212,10 @@ export function buildTrayTemplate(
       ],
     },
     {
-      label: "Library",
+      label: t("Library"),
       submenu: [
         {
-          label: "Find Duplicates",
+          label: t("Find Duplicates"),
           submenu: [
             run(FILE_MENU_DUPLICATES_LABELS[0], "library.find-duplicates-all"),
             run(FILE_MENU_DUPLICATES_LABELS[1], "library.find-duplicates-list"),
@@ -218,7 +231,7 @@ export function buildTrayTemplate(
       ],
     },
     {
-      label: "Navigate",
+      label: t("Navigate"),
       submenu: [
         run("Inbox", "nav.inbox"),
         run("Library", "nav.library"),
@@ -233,7 +246,7 @@ export function buildTrayTemplate(
         run("Untagged", "nav.untagged"),
         { type: "separator" },
         {
-          label: "Settings",
+          label: t("Settings"),
           accelerator: accelerators.settings,
           registerAccelerator: false,
           click: () => void actions.onOpenSettings(),
@@ -242,12 +255,12 @@ export function buildTrayTemplate(
     },
     { type: "separator" },
     {
-      label: "Quit",
+      label: t("Quit"),
       accelerator: "CommandOrControl+Q",
       role: "quit",
     },
     { type: "separator" },
-    { label: trayVersionLabel(options.version), enabled: false },
+    { label: trayVersionLabel(options.version, t), enabled: false },
   );
 
   return template;

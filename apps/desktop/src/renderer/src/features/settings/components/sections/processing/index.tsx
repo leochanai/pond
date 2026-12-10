@@ -9,6 +9,7 @@ import type {
 } from "@/features/enrichment/status";
 import { openLibraryRepair } from "@/features/library/repair";
 import { formatNumber, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { THIS_DEVICE } from "@/shared/lib/platform";
 import { usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
@@ -187,6 +188,7 @@ function FailureTitle({ row }: { row: EnrichmentFailure }) {
 }
 
 function FailureSample({ group }: { group: FailureGroup }) {
+  const t = useTranslate();
   const extraId = useId();
   const [step, setStep] = useState<FailureStep>("sample");
   const action = failureAction(group.rows.length, step);
@@ -198,7 +200,7 @@ function FailureSample({ group }: { group: FailureGroup }) {
       <div className={styles["failure-head"]}>
         <span className={styles["task-label"]}>{group.label}</span>
         <span className={styles["failure-count"]}>
-          {formatPlural(group.rows.length, TASKS)} failed
+          {formatPlural(group.rows.length, TASKS)} {t("failed")}
         </span>
       </div>
       <ul className={styles["failure-items"]}>
@@ -247,10 +249,11 @@ function FailureSample({ group }: { group: FailureGroup }) {
 }
 
 function FailureSamples({ rows }: { rows: ReadonlyArray<EnrichmentFailure> }) {
+  const t = useTranslate();
   const groups = groupFailures(rows);
   if (groups.length === 0) return null;
   return (
-    <ul className={styles.failures} aria-label="Failed tasks">
+    <ul className={styles.failures} aria-label={t("Failed tasks")}>
       {groups.map((group) => (
         <FailureSample key={group.task} group={group} />
       ))}
@@ -259,6 +262,7 @@ function FailureSamples({ rows }: { rows: ReadonlyArray<EnrichmentFailure> }) {
 }
 
 function TaskBreakdown({ groups }: { groups: ReadonlyArray<TaskGroup> }) {
+  const t = useTranslate();
   return (
     <span className={styles.breakdown}>
       {groups.map((group) => {
@@ -283,7 +287,7 @@ function TaskBreakdown({ groups }: { groups: ReadonlyArray<TaskGroup> }) {
                 ))}
                 {extra > 0 ? (
                   <span className={styles.extra}>
-                    +{formatNumber(extra)} more
+                    +{formatNumber(extra)} {t("more")}
                   </span>
                 ) : null}
               </span>
@@ -356,6 +360,7 @@ export function ProcessingStatusCard({
   onCheck: () => Promise<void>;
   onRepair: () => void;
 }) {
+  const t = useTranslate();
   const [checking, setChecking] = useState(false);
   const [checkFailed, setCheckFailed] = useState(false);
   const missing = status.missingOriginals ?? [];
@@ -451,7 +456,7 @@ export function ProcessingStatusCard({
               {groups.length > 0 ? (
                 <Tooltip.Info
                   side="top"
-                  aria-label="Task Details"
+                  aria-label={t("Task Details")}
                   label={<TaskBreakdown groups={groups} />}
                 />
               ) : null}

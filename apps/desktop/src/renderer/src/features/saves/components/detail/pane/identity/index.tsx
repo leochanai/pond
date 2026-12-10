@@ -2,6 +2,7 @@ import { mutateSave } from "@/features/saves/lib/mutate";
 import type { Save } from "@/features/saves/types";
 import { InspectorTextField } from "@/shared/components/inspector-text-field";
 import type { InspectorDrafts } from "@/shared/components/inspector-text-field";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 export function SaveIdentity({
@@ -13,6 +14,7 @@ export function SaveIdentity({
   drafts: InspectorDrafts;
   cacheKey: string;
 }) {
+  const t = useTranslate();
   return (
     <InspectorTextField
       className={styles.title}
@@ -24,7 +26,7 @@ export function SaveIdentity({
       disabled={!save}
       variant="borderless"
       padding="compact"
-      placeholder="Untitled"
+      placeholder={t("Untitled")}
       mixedPlaceholder="Multiple titles"
       commit={async (value) => {
         if (!save) return;

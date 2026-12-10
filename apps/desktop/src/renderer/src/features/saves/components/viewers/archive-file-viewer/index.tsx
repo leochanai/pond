@@ -7,6 +7,7 @@ import { ChromePortal } from "@/features/saves/components/viewers/media-viewer/c
 import { ViewerToolbarGroups } from "@/features/saves/components/viewers/viewer-toolbar-groups";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatBytes, formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { archiveSafety } from "./archive";
 import styles from "./styles.module.css";
 
@@ -42,6 +43,7 @@ export function ArchiveFileViewer({
   toolbarStart,
   toolbarActions,
 }: ArchiveFileViewerProps) {
+  const t = useTranslate();
   const [entries, setEntries] = useState<Array<ArchiveEntry> | null>(null);
   const [query, setQuery] = useState("");
   const [inspectError, setInspectError] = useState<string | null>(null);
@@ -146,8 +148,8 @@ export function ArchiveFileViewer({
                   <Input.Field
                     type="search"
                     value={query}
-                    placeholder="Search…"
-                    aria-label="Filter archive files"
+                    placeholder={t("Search…")}
+                    aria-label={t("Filter archive files")}
                     onChange={(event) => setQuery(event.target.value)}
                   />
                 </Input.Root>
@@ -159,7 +161,7 @@ export function ArchiveFileViewer({
       </ChromePortal>
       {error ? <div className={styles.status}>{error}</div> : null}
       {!entries && !error ? (
-        <div className={styles.status}>Reading archive directory</div>
+        <div className={styles.status}>{t("Reading archive directory")}</div>
       ) : null}
       {entries ? (
         <ul className={styles.list} data-scroll-fade="vertical">

@@ -20,6 +20,7 @@ import { GROUP_SPACING } from "@/features/explore/lib/groups";
 import type { GroupAlignment, GroupOrder } from "@/features/explore/lib/groups";
 import { DEPTH, LENS_POWER, LENS_SIZE } from "@/features/explore/lib/lens";
 import type { ExploreLens } from "@/features/explore/lib/lenses";
+import { useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 /** What the Library is sorted by before it's laid out: meaning alone, or a colour or facet first. */
@@ -210,6 +211,7 @@ export function Organize({
   disabled: boolean;
   onChange: (next: Organization) => void;
 }) {
+  const t = useTranslate();
   const [panel, setPanel] = useState<Panel>("settings");
   /** The depth 3D comes back to after Flat. */
   const [lastDepth, setLastDepth] = useState(
@@ -231,7 +233,7 @@ export function Organize({
           icon
           variant="secondary"
           className={styles.trigger}
-          aria-label="Organize"
+          aria-label={t("Organize")}
           disabled={disabled}
         >
           <IconSliders />
@@ -242,10 +244,10 @@ export function Organize({
           {panel === "creator" ? (
             <Popover.Popup
               className={styles.creator}
-              aria-label="Shape Creator"
+              aria-label={t("Shape Creator")}
             >
               <Popover.Title className={styles.title}>
-                Shape Creator
+                {t("Shape Creator")}
               </Popover.Title>
               <SilhouetteCreator
                 initial={value.drawn}
@@ -257,11 +259,11 @@ export function Organize({
               />
             </Popover.Popup>
           ) : (
-            <Popover.Popup className={styles.panel} aria-label="Organize">
+            <Popover.Popup className={styles.panel} aria-label={t("Organize")}>
               <Section label="Style">
                 <ToggleGroup
                   variant="pills"
-                  aria-label="Style"
+                  aria-label={t("Style")}
                   className={styles.styles}
                   value={[value.depth > 0 ? "3d" : "flat"]}
                   onValueChange={([next]) => {
@@ -271,7 +273,7 @@ export function Organize({
                 >
                   <Toggle type="button" value="flat">
                     <IconSquare size={16} />
-                    Flat
+                    {t("Flat")}
                   </Toggle>
                   <Toggle type="button" value="3d">
                     <IconLayers size={16} />
@@ -369,7 +371,7 @@ export function Organize({
                 </Row>
                 <Row label="Separate Groups" disabled={byMeaning}>
                   <Switch.Root
-                    aria-label="Separate Groups"
+                    aria-label={t("Separate Groups")}
                     checked={value.into === "many" && !byMeaning}
                     disabled={byMeaning}
                     onCheckedChange={(many) =>
@@ -383,7 +385,7 @@ export function Organize({
                   className={styles.title}
                   data-disabled={!grouped || undefined}
                 >
-                  Groups
+                  {t("Groups")}
                 </h3>
                 <Row label="Layout" disabled={!grouped}>
                   <Choice

@@ -11,6 +11,7 @@ import type {
 } from "lexical";
 import { useState } from "react";
 import type { JSX } from "react";
+import { translateNow, useTranslate } from "@/shared/lib/i18n";
 import styles from "./styles.module.css";
 
 const YOUTUBE_ID =
@@ -100,13 +101,13 @@ export class YouTubeNode extends DecoratorNode<JSX.Element> {
         <Button
           size="xs"
           variant="ghost"
-          aria-label="Open"
+          aria-label={translateNow("Open")}
           onClick={() => {
             void window.pond.openExternal(watch);
           }}
         >
           <IconArrowUpRight />
-          Open
+          {translateNow("Open")}
         </Button>
       </div>
     );
@@ -114,6 +115,7 @@ export class YouTubeNode extends DecoratorNode<JSX.Element> {
 }
 
 function YouTubeDraft({ nodeKey }: { nodeKey: NodeKey }) {
+  const t = useTranslate();
   const [editor] = useLexicalComposerContext();
   const [value, setValue] = useState("");
   const [invalid, setInvalid] = useState(false);
@@ -140,7 +142,7 @@ function YouTubeDraft({ nodeKey }: { nodeKey: NodeKey }) {
     >
       <Input.Root size="sm">
         <Input.Field
-          aria-label="YouTube link"
+          aria-label={t("YouTube link")}
           placeholder="https://www.youtube.com/watch?v="
           value={value}
           aria-invalid={invalid || undefined}
@@ -151,7 +153,7 @@ function YouTubeDraft({ nodeKey }: { nodeKey: NodeKey }) {
         />
       </Input.Root>
       <Button size="sm" type="submit">
-        Embed
+        {t("Embed")}
       </Button>
     </form>
   );

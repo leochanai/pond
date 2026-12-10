@@ -1,12 +1,14 @@
 import { IconCheck, IconFolderPlus } from "@pond/icons";
 import { Calligraph } from "calligraph";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { Art } from "../../../../demo";
 import { POP, REPLY, SPRING, SWAP, WORD_S } from "../script";
 import type { Phase } from "../script";
 import styles from "./styles.module.css";
 
 export function Review({ phase }: { phase: Phase }) {
+  const t = useTranslate();
   const applied = phase === "applied" || phase === "clearing";
   const delay = REPLY.length * WORD_S + 0.1;
   return (
@@ -42,8 +44,8 @@ export function Review({ phase }: { phase: Phase }) {
         <span className={styles.folder}>
           <IconFolderPlus size={12} />
         </span>
-        Create folder
-        <span className={styles.target}>Summer</span>
+        {t("Create folder")}
+        <span className={styles.target}>{t("Summer")}</span>
       </motion.span>
       <motion.span
         className={styles.change}
@@ -62,24 +64,24 @@ export function Review({ phase }: { phase: Phase }) {
             <Art kind="sunset" size="slot" />
           </span>
         </span>
-        Move 3 Saves
-        <span className={styles.target}>Summer</span>
+        {t("Move 3 Saves")}
+        <span className={styles.target}>{t("Summer")}</span>
       </motion.span>
       <span className={styles.actions}>
         <AnimatePresence mode="popLayout" initial={false}>
           {applied ? (
             <motion.span key="applied" className={styles.result} {...SWAP}>
-              Moved 3 Saves to Summer
-              <span className={styles.undo}>Undo</span>
+              {t("Moved 3 Saves to Summer")}
+              <span className={styles.undo}>{t("Undo")}</span>
             </motion.span>
           ) : (
             <motion.span key="pending" className={styles.buttons} {...SWAP}>
-              <span className={styles.discard}>Discard</span>
+              <span className={styles.discard}>{t("Discard")}</span>
               <span
                 className={styles.apply}
                 data-pressed={phase === "applying" || undefined}
               >
-                Apply
+                {t("Apply")}
               </span>
             </motion.span>
           )}

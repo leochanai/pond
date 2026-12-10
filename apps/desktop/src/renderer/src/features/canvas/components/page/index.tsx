@@ -3,6 +3,7 @@ import type { Canvas } from "@shared/canvas-contracts";
 import { ReactFlowProvider } from "@xyflow/react";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/shared/components/button-link";
+import { useTranslate } from "@/shared/lib/i18n";
 import { canvases } from "../../state/canvases";
 import { Board } from "../board";
 import styles from "./styles.module.css";
@@ -13,6 +14,7 @@ type Loaded =
   | { id: string; status: "failed" };
 
 export function CanvasPage({ id }: { id: string }) {
+  const t = useTranslate();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export function CanvasPage({ id }: { id: string }) {
           </Empty.Description>
           <Empty.Action>
             <ButtonLink to="/" size="sm" variant="secondary">
-              Go to Library
+              {t("Go to Library")}
             </ButtonLink>
           </Empty.Action>
         </Empty.Root>
@@ -75,7 +77,7 @@ export function CanvasPage({ id }: { id: string }) {
           <Empty.Media>
             <Loader.Spinner />
           </Empty.Media>
-          <Empty.Title>Loading Canvas</Empty.Title>
+          <Empty.Title>{t("Loading Canvas")}</Empty.Title>
         </Empty.Root>
       )}
     </div>

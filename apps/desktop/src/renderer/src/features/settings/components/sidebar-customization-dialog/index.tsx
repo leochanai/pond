@@ -7,6 +7,7 @@ import {
   SIDEBAR_DESTINATION_LABELS,
   SIDEBAR_SECTION_LABELS,
 } from "@/features/settings/lib/sidebar-customization";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
@@ -17,6 +18,7 @@ export function SidebarCustomizationDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useTranslate();
   const [sidebar, patch, loaded] = usePrefs("sidebar");
   const id = useId();
 
@@ -34,11 +36,11 @@ export function SidebarCustomizationDialog({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Customize Sidebar</Dialog.Title>
+            <Dialog.Title>{t("Customize Sidebar")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Content className={styles.content}>
             <Dialog.Description>
-              Drag items in the sidebar to change their order.
+              {t("Drag items in the sidebar to change their order.")}
             </Dialog.Description>
             {SIDEBAR_DESTINATION_GROUPS.map((group) => (
               <fieldset className={styles.card} key={group.label}>
@@ -75,7 +77,7 @@ export function SidebarCustomizationDialog({
               </fieldset>
             ))}
             <fieldset className={styles.card}>
-              <legend className={styles.heading}>Sections</legend>
+              <legend className={styles.heading}>{t("Sections")}</legend>
               <div className={styles.grid}>
                 {SIDEBAR_SECTIONS.map((section) => (
                   <label
@@ -101,7 +103,7 @@ export function SidebarCustomizationDialog({
             </fieldset>
             <div className={styles.card} data-row>
               <span className={styles.heading} id={`${id}-count`}>
-                Show Count
+                {t("Show Count")}
               </span>
               <Switch.Root
                 aria-labelledby={`${id}-count`}
@@ -115,7 +117,7 @@ export function SidebarCustomizationDialog({
           </Dialog.Content>
           <Dialog.Footer>
             <Button variant="secondary" onClick={() => onOpenChange(false)}>
-              Done
+              {t("Done")}
             </Button>
           </Dialog.Footer>
         </Dialog.Popup>

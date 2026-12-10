@@ -25,6 +25,7 @@ import {
 import type { ArchiveManifest } from "@/features/saves/lib/media/archive";
 import type { Save } from "@/features/saves/types";
 import { SpecMenu } from "@/shared/components/spec-context-menu";
+import { useTranslate } from "@/shared/lib/i18n";
 import type { PondWebviewElement } from "@/shared/types/electron-webview";
 import {
   currentPageIndex,
@@ -62,6 +63,7 @@ function ArchiveFrame({
   save: Save;
   manifest: ArchiveManifest;
 }) {
+  const t = useTranslate();
   const [history, setHistory] = useState(initialPageHistory);
   const guestIdRef = useRef<number | null>(null);
   const webviewRef = useRef<PondWebviewElement | null>(null);
@@ -175,7 +177,7 @@ function ArchiveFrame({
                   variant="ghost"
                   rounding="full"
                   className={styles.trigger}
-                  aria-label="Archived Pages"
+                  aria-label={t("Archived Pages")}
                   title={page.url}
                 >
                   <span className={styles.address}>{address}</span>

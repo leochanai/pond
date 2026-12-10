@@ -1,6 +1,7 @@
 import { Button, Dialog, Settings } from "@pond/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { z } from "zod";
+import { useTranslate } from "@/shared/lib/i18n";
 import { REVEAL_LABEL } from "@/shared/lib/platform";
 import { prettyPath } from "@/shared/lib/pretty-path";
 import styles from "./styles.module.css";
@@ -34,6 +35,7 @@ function moveError(failure: { reason?: string; error?: string }): string {
 }
 
 export function StorageLocationSettings() {
+  const t = useTranslate();
   const { data: info } = useQuery({
     queryKey: ["library-info"],
     queryFn: async () =>
@@ -55,7 +57,7 @@ export function StorageLocationSettings() {
     <Settings.List>
       <Settings.Item id="setting-storage-location">
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Library Location</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Library Location")}</Settings.ItemTitle>
           {info ? (
             <Settings.ItemDescription>
               {prettyPath(info.path)}
@@ -74,9 +76,9 @@ export function StorageLocationSettings() {
       </Settings.Item>
       <Settings.Item id="setting-storage-move">
         <Settings.ItemDetails>
-          <Settings.ItemTitle>Move Library</Settings.ItemTitle>
+          <Settings.ItemTitle>{t("Move Library")}</Settings.ItemTitle>
           <Settings.ItemDescription>
-            Verify the new copy, switch to it, then remove the original.
+            {t("Verify the new copy, switch to it, then remove the original.")}
             {move.isError ? (
               <span className={styles.error} role="alert">
                 {move.error.message}
@@ -100,7 +102,7 @@ export function StorageLocationSettings() {
               })
             }
           >
-            Move
+            {t("Move")}
           </Button>
         </Settings.ItemControl>
       </Settings.Item>

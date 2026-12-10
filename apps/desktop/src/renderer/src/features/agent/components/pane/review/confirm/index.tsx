@@ -1,5 +1,6 @@
 import { Button } from "@pond/ui";
 import { useId } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { cardKeys } from "../../card-keys";
 import { QuestionCard } from "../../question-card";
 import styles from "./styles.module.css";
@@ -21,6 +22,7 @@ export function Confirm({
   onApprove: () => void;
   onDismiss: () => void;
 }) {
+  const t = useTranslate();
   const titleId = useId();
   const onKeyDown = cardKeys(
     busy ? {} : { submit: onApprove, cancel: onDismiss },
@@ -43,7 +45,7 @@ export function Confirm({
           disabled={busy}
           onClick={onDismiss}
         >
-          Deny
+          {t("Deny")}
         </Button>
         <Button
           size="sm"
@@ -52,7 +54,7 @@ export function Confirm({
           disabled={busy}
           onClick={onApprove}
         >
-          Approve
+          {t("Approve")}
         </Button>
       </QuestionCard.Footer>
     </QuestionCard.Root>

@@ -36,6 +36,7 @@ import {
 } from "@/features/saves/state/aspect";
 import { openThumbnailViewer } from "@/features/saves/state/thumbnail-viewer";
 import type { Save } from "@/features/saves/types";
+import { useTranslate } from "@/shared/lib/i18n";
 import { usePrefs } from "@/shared/state/prefs";
 import styles from "./styles.module.css";
 
@@ -101,6 +102,7 @@ function Preview({
   caption?: boolean;
   viewable?: boolean;
 }) {
+  const t = useTranslate();
   const [ai] = usePrefs("ai");
   const sensitive = shouldBlurSensitiveThumbnail(
     ai.enableSensitiveContent && ai.blurSensitiveThumbnails,
@@ -169,7 +171,7 @@ function Preview({
           variant="bare"
           rounding="rounded"
           className={styles.open}
-          aria-label="View Thumbnail"
+          aria-label={t("View Thumbnail")}
           onClick={() => openThumbnailViewer(save.id)}
         >
           {img}

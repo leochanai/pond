@@ -9,6 +9,7 @@ import { saveFolderPresentation } from "@/features/library/state/folder-presenta
 import { folders } from "@/features/library/state/folders";
 import { FolderIcon, folderColorCss } from "@/shared/lib/folder-icons";
 import type { FolderIconId } from "@/shared/lib/folder-icons";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import { AppearancePicker } from "./appearance-picker";
 import styles from "./styles.module.css";
@@ -28,6 +29,7 @@ export function FolderCustomizeDialog({
   folderIcon,
   onClose,
 }: FolderCustomizeDialogProps) {
+  const t = useTranslate();
   const initialIcon = folderIcon ?? "folder";
   const [name, setName] = useState(folder.name);
   const [icon, setIcon] = useState<FolderIconId>(initialIcon);
@@ -122,7 +124,10 @@ export function FolderCustomizeDialog({
     >
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup className={styles.popup} aria-label="Customize Folder">
+        <Dialog.Popup
+          className={styles.popup}
+          aria-label={t("Customize Folder")}
+        >
           <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -161,7 +166,7 @@ export function FolderCustomizeDialog({
                 </div>
               </div>
               <Field.Root invalid={(nameInvalid && !trimmedName) || undefined}>
-                <Field.Label>Name</Field.Label>
+                <Field.Label>{t("Name")}</Field.Label>
                 <Input.Root>
                   <Field.Control
                     ref={nameField}
@@ -173,11 +178,11 @@ export function FolderCustomizeDialog({
                   />
                 </Input.Root>
                 {nameInvalid && !trimmedName ? (
-                  <Field.Error match>Name the folder.</Field.Error>
+                  <Field.Error match>{t("Name the folder.")}</Field.Error>
                 ) : null}
               </Field.Root>
               <Field.Root>
-                <Field.Label>Description</Field.Label>
+                <Field.Label>{t("Description")}</Field.Label>
                 <Input.Root>
                   <Field.Control
                     render={<Input.Textarea rows={3} />}
@@ -197,7 +202,7 @@ export function FolderCustomizeDialog({
             <Dialog.Footer>
               <Dialog.Cancel disabled={busy} />
               <Dialog.Confirm type="submit" loading={busy} disabled={!changed}>
-                Save
+                {t("Save")}
               </Dialog.Confirm>
             </Dialog.Footer>
           </form>

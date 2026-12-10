@@ -26,6 +26,7 @@ import { listAppIconPreviews } from "@/features/settings";
 import defaultAppIcon from "@/generated/app-icon-previews/aqua.png";
 import { LogoCropDialog } from "@/shared/components/logo-crop-dialog";
 import { errorCopy } from "@/shared/lib/error-copy";
+import { useTranslate } from "@/shared/lib/i18n";
 import { gentleSpring } from "@/shared/lib/motion";
 import { LIBRARY_EMOJI } from "./emoji";
 import {
@@ -131,6 +132,7 @@ export function LibraryCustomizeDialog({
   library,
   onClose,
 }: LibraryCustomizeDialogProps) {
+  const t = useTranslate();
   const client = useQueryClient();
   const tileRef = useRef<HTMLDivElement>(null);
   const editRef = useRef<HTMLSpanElement>(null);
@@ -225,7 +227,10 @@ export function LibraryCustomizeDialog({
     >
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup className={styles.popup} aria-label="Customize Library">
+        <Dialog.Popup
+          className={styles.popup}
+          aria-label={t("Customize Library")}
+        >
           <form
             onSubmit={(event) => {
               event.preventDefault();
@@ -285,7 +290,7 @@ export function LibraryCustomizeDialog({
                 />
               </div>
               <Field.Root>
-                <Field.Label>Name</Field.Label>
+                <Field.Label>{t("Name")}</Field.Label>
                 <Input.Root>
                   <Field.Control
                     render={<Input.Field />}
@@ -321,7 +326,7 @@ export function LibraryCustomizeDialog({
                 loading={busy}
                 disabled={!changed || !nextName}
               >
-                Save
+                {t("Save")}
               </Dialog.Confirm>
             </Dialog.Footer>
           </form>
@@ -354,6 +359,7 @@ function swatchDelay(index: number): number {
 }
 
 function ColorField({ value, disabled, onChange }: ColorFieldProps) {
+  const t = useTranslate();
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
@@ -364,11 +370,11 @@ function ColorField({ value, disabled, onChange }: ColorFieldProps) {
       transition={reduceMotion ? { duration: 0 } : gentleSpring}
     >
       <Field.Root>
-        <Field.Label>Color</Field.Label>
+        <Field.Label>{t("Color")}</Field.Label>
         <div
           className={styles.swatches}
           role="radiogroup"
-          aria-label="Color"
+          aria-label={t("Color")}
           style={cssVars({ "--swatch-columns": String(LIBRARY_HUE_COUNT) })}
         >
           {LIBRARY_SWATCHES.map((swatch, index) => (
@@ -450,6 +456,7 @@ function MarkMenu({
   onUpload,
   onReset,
 }: MarkMenuProps) {
+  const t = useTranslate();
   return (
     <Menu.Root>
       <Menu.Trigger
@@ -458,7 +465,7 @@ function MarkMenu({
         variant="secondary"
         rounding="full"
         disabled={disabled}
-        aria-label="Edit Logo"
+        aria-label={t("Edit Logo")}
       >
         <IconDots size={12} />
       </Menu.Trigger>
@@ -469,25 +476,25 @@ function MarkMenu({
               <Menu.ItemIcon>
                 <LibraryIcon name="pond" />
               </Menu.ItemIcon>
-              <Menu.ItemLabel>Choose Pond Logo</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("Choose Pond Logo")}</Menu.ItemLabel>
             </Menu.Item>
             <Menu.Item onClick={() => onPick("emoji")}>
               <Menu.ItemIcon>
                 <IconFaceSmile />
               </Menu.ItemIcon>
-              <Menu.ItemLabel>Choose Emoji</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("Choose Emoji")}</Menu.ItemLabel>
             </Menu.Item>
             <Menu.Item onClick={() => onPick("icon")}>
               <Menu.ItemIcon>
                 <IconStar />
               </Menu.ItemIcon>
-              <Menu.ItemLabel>Choose Icon</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("Choose Icon")}</Menu.ItemLabel>
             </Menu.Item>
             <Menu.Item onClick={onUpload}>
               <Menu.ItemIcon>
                 <IconImage />
               </Menu.ItemIcon>
-              <Menu.ItemLabel>Upload Image</Menu.ItemLabel>
+              <Menu.ItemLabel>{t("Upload Image")}</Menu.ItemLabel>
             </Menu.Item>
             {customized ? (
               <>
@@ -496,7 +503,7 @@ function MarkMenu({
                   <Menu.ItemIcon>
                     <IconArrowRotateAnticlockwise />
                   </Menu.ItemIcon>
-                  <Menu.ItemLabel>Reset Logo</Menu.ItemLabel>
+                  <Menu.ItemLabel>{t("Reset Logo")}</Menu.ItemLabel>
                 </Menu.Item>
               </>
             ) : null}

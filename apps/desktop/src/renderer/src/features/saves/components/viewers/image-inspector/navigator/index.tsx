@@ -1,4 +1,5 @@
 import type { ImagePose } from "@/features/saves/lib/viewer-memory";
+import { useTranslate } from "@/shared/lib/i18n";
 import {
   poseFromNavigatorPoint,
   viewportFraction,
@@ -25,16 +26,19 @@ export function Navigator({
   bounds,
   onPose,
 }: NavigatorProps) {
+  const t = useTranslate();
   const box = viewportFraction(pose, stage, bounds);
   if (!viewportOverflows(box)) {
     return null;
   }
   return (
-    <section className={styles.root} aria-label="Navigator">
+    <section className={styles.root} aria-label={t("Navigator")}>
       <button
         type="button"
         className={styles.map}
-        aria-label="Move view. Use arrow keys to pan, Shift for larger steps, or Enter to center."
+        aria-label={t(
+          "Move view. Use arrow keys to pan, Shift for larger steps, or Enter to center.",
+        )}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing) return;
           const direction = {

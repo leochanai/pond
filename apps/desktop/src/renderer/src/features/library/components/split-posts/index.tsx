@@ -16,6 +16,7 @@ import { MatchesEmpty } from "@/shared/components/matches-empty";
 import { SearchChrome } from "@/shared/components/search-chrome";
 import { useResolvedTheme } from "@/shared/hooks/use-resolved-theme";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { onSyncRefetch } from "@/shared/lib/sync-refetch";
 import { usePrefs } from "@/shared/state/prefs";
 import { SplitPostsIntro } from "./intro";
@@ -71,6 +72,7 @@ function PostCard({
 }
 
 export function SplitPostsPage() {
+  const t = useTranslate();
   const [q, setQ] = useState("");
   const [viewer] = usePrefs("viewer");
   const gap = useLibrarySaveGap();
@@ -108,7 +110,7 @@ export function SplitPostsPage() {
         <SearchChrome.Field
           value={q}
           onChange={(event) => setQ(event.target.value)}
-          aria-label="Search Split Posts"
+          aria-label={t("Search Split Posts")}
         />
       </SearchChrome.Root>
       <div className={styles.body} data-scroll-fade="vertical">
@@ -127,15 +129,15 @@ export function SplitPostsPage() {
                 </EmptyPreview.Column>
               </EmptyPreview.Root>
             </Empty.Media>
-            <Empty.Title>Couldn&apos;t Load Split Posts</Empty.Title>
-            <Empty.Description>Try again in a moment.</Empty.Description>
+            <Empty.Title>{t("Couldn't Load Split Posts")}</Empty.Title>
+            <Empty.Description>{t("Try again in a moment.")}</Empty.Description>
             <Empty.Action>
               <Button
                 variant="secondary"
                 size="sm"
                 onClick={() => void refetch()}
               >
-                Try Again
+                {t("Try Again")}
               </Button>
             </Empty.Action>
           </Empty.Root>

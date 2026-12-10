@@ -17,6 +17,7 @@ import {
 } from "@/features/saves/pool";
 import { errorCopy } from "@/shared/lib/error-copy";
 import { formatPlural } from "@/shared/lib/format";
+import { useTranslate } from "@/shared/lib/i18n";
 import { canConvert, formatLabel, sizeModeFor } from "./export-plan";
 import type { SizeMode } from "./export-plan";
 import { ExportSettings } from "./export-settings";
@@ -46,6 +47,7 @@ export function ConversionDialog({
   initialMode: ExportMode;
   open: boolean;
 }) {
+  const t = useTranslate();
   const [mode, setMode] = useState<ExportMode>(initialMode);
   const [preset, setPreset] = useState<ConversionPreset>(() =>
     ConversionPresetSchema.parse({
@@ -150,7 +152,7 @@ export function ConversionDialog({
         <Dialog.Backdrop />
         <Dialog.Popup className={styles.popup}>
           <Dialog.Header>
-            <Dialog.Title>Export</Dialog.Title>
+            <Dialog.Title>{t("Export")}</Dialog.Title>
           </Dialog.Header>
           <Dialog.Description>{`Choose how to export ${count}, then select a destination.`}</Dialog.Description>
           <div className={styles.body}>
@@ -192,7 +194,7 @@ export function ConversionDialog({
                         : job.status === "cancelled"
                           ? "Export Canceled"
                           : "Export Failed"}
-                    : {job.completed} of {job.total} files.
+                    : {job.completed} {t("of")} {job.total} {t("files.")}
                   </p>
                   <progress value={job.progress} max={1} />
                   <p className={styles.hint}>{job.directory}</p>
@@ -201,7 +203,7 @@ export function ConversionDialog({
                   ) : null}
                   {job.status !== "complete" && job.completed > 0 ? (
                     <p className={styles.hint}>
-                      Completed files remain in the export folder.
+                      {t("Completed files remain in the export folder.")}
                     </p>
                   ) : null}
                 </div>
@@ -246,9 +248,9 @@ export function ConversionDialog({
               ) : undefined
             }
           >
-            <Dialog.Cancel>Close</Dialog.Cancel>
+            <Dialog.Cancel>{t("Close")}</Dialog.Cancel>
             {running ? (
-              <Button onClick={() => void cancel()}>Cancel</Button>
+              <Button onClick={() => void cancel()}>{t("Cancel")}</Button>
             ) : (
               <Button
                 variant="primary"
@@ -256,7 +258,7 @@ export function ConversionDialog({
                 loading={busy}
                 onClick={submitExport}
               >
-                Export
+                {t("Export")}
               </Button>
             )}
           </Dialog.Footer>

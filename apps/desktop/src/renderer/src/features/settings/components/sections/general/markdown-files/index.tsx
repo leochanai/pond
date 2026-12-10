@@ -1,8 +1,10 @@
 import { Button, Settings } from "@pond/ui";
 import { useState } from "react";
+import { useTranslate } from "@/shared/lib/i18n";
 import { notify } from "@/shared/lib/toast";
 
 export function MarkdownDefaultAppRow() {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
 
   async function setDefault() {
@@ -27,9 +29,11 @@ export function MarkdownDefaultAppRow() {
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Open Markdown Files with Pond</Settings.ItemTitle>
+        <Settings.ItemTitle>
+          {t("Open Markdown Files with Pond")}
+        </Settings.ItemTitle>
         <Settings.ItemDescription>
-          Makes Pond the default app for .md and .markdown files.
+          {t("Makes Pond the default app for .md and .markdown files.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>
@@ -40,7 +44,7 @@ export function MarkdownDefaultAppRow() {
           loading={busy}
           onClick={() => void setDefault()}
         >
-          Set as Default
+          {t("Set as Default")}
         </Button>
       </Settings.ItemControl>
     </>
@@ -48,6 +52,7 @@ export function MarkdownDefaultAppRow() {
 }
 
 export function MarkdownQuickLookRow() {
+  const t = useTranslate();
   const [busy, setBusy] = useState(false);
 
   async function openSettingsPane() {
@@ -70,9 +75,9 @@ export function MarkdownQuickLookRow() {
   return (
     <>
       <Settings.ItemDetails>
-        <Settings.ItemTitle>Markdown Quick Look</Settings.ItemTitle>
+        <Settings.ItemTitle>{t("Markdown Quick Look")}</Settings.ItemTitle>
         <Settings.ItemDescription>
-          The default app does not override preview precedence.
+          {t("The default app does not override preview precedence.")}
         </Settings.ItemDescription>
       </Settings.ItemDetails>
       <Settings.ItemControl>
@@ -83,7 +88,7 @@ export function MarkdownQuickLookRow() {
           loading={busy}
           onClick={() => void openSettingsPane()}
         >
-          Open Extension Settings
+          {t("Open Extension Settings")}
         </Button>
       </Settings.ItemControl>
     </>

@@ -3,6 +3,7 @@ import { Popover } from "@pond/ui";
 import type { AssistantSource } from "@shared/assistant";
 import { useEffect, useRef } from "react";
 import { SaveTile } from "@/features/saves";
+import { useTranslate } from "@/shared/lib/i18n";
 import { SavePreview, toReferenceItems } from "../consulted-saves";
 import { SaveMenu, SourceThumbnail, useSourceCovers } from "../save-preview";
 import styles from "./styles.module.css";
@@ -59,6 +60,7 @@ export function SaveCards({
   onOpenSave: (id: string) => void;
   onAttach: (sources: Array<AssistantSource>) => void;
 }) {
+  const t = useTranslate();
   const items = toReferenceItems(
     saveIds ?? sources.map((source) => source.id),
     sources,
@@ -71,7 +73,7 @@ export function SaveCards({
     <section
       ref={strip}
       className={styles.cards}
-      aria-label="Consulted Saves"
+      aria-label={t("Consulted Saves")}
       data-scroll-fade="horizontal"
     >
       {items.map((item) => (

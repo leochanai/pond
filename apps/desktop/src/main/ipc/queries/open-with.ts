@@ -11,6 +11,7 @@ import type { QueryResult } from "../../../shared/query-contracts";
 import { runLibraryTransfer } from "../../core/library-transfers";
 import { savesPrompt } from "../../core/save-prompt";
 import { getDb } from "../../db";
+import { tMain } from "../../lib/i18n";
 import {
   openWithListingKey,
   parseOpenWithPayload,
@@ -261,8 +262,8 @@ export const openWithQueries = {
             return await openFilesWith(files, application);
           }
           const picked = await dialog.showOpenDialog({
-            title: "Open With",
-            buttonLabel: "Open",
+            title: tMain("Open With"),
+            buttonLabel: tMain("Open"),
             defaultPath: "/Applications",
             properties: ["openFile"],
             filters: [{ name: "Applications", extensions: ["app"] }],
